@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Optimization Advisor - Maximize Your Tax Savings</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="login-simple.html" class="btn-primary">Let's Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Unlock <span class="highlight">Maximum Tax Savings</span> with AI-Powered Optimization
+                    </h1>
+                    <p class="hero-subtitle">
+                        Stop overpaying on taxes. Get personalized strategies from our advanced AI advisor and save thousands every year.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" id="averageSavings">₹0</div>
+                            <div class="stat-label">Average Savings</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15 Min</div>
+                            <div class="stat-label">Setup Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="clientSatisfaction">0%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-form">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <h2>Get Your Free Tax Analysis</h2>
+                            <p>Discover hidden tax savings opportunities in minutes</p>
+                        </div>
+                        <form id="leadCaptureForm" class="lead-form">
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i> Full Name *
+                                </label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Your full name">
+                                <span class="error-message"></span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">
+                                        <i class="fas fa-envelope"></i> Email *
+                                    </label>
+                                    <input type="email" id="email" name="email" required placeholder="your.email@gmail.com">
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">
+                                        <i class="fas fa-phone"></i> Phone *
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+91 98765 43210">
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="annualIncome">
+                                        <i class="fas fa-rupee-sign"></i> Annual Income *
+                                    </label>
+                                    <select id="annualIncome" name="annualIncome" required>
+                                        <option value="">Select range</option>
+                                        <option value="<50k">Less than ₹50,000</option>
+                                        <option value="50k-100k">₹50,000 - ₹100,000</option>
+                                        <option value="100k-200k">₹100,000 - ₹200,000</option>
+                                        <option value="200k+">₹200,000+</option>
+                                    </select>
+                                    <span class="error-message"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="filingStatus">
+                                        <i class="fas fa-users"></i> Filing Status *
+                                    </label>
+                                    <select id="filingStatus" name="filingStatus" required>
+                                        <option value="">Select status</option>
+                                        <option value="individual">Individual</option>
+                                        <option value="huf">Hindu Undivided Family (HUF)</option>
+                                        <option value="company">Company</option>
+                                        <option value="partnership">Partnership Firm</option>
+                                        <option value="llp">Limited Liability Partnership (LLP)</option>
+                                    </select>
+                                    <span class="error-message"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dependents">
+                                        <i class="fas fa-child"></i> Number of Dependents
+                                    </label>
+                                    <select id="dependents" name="dependents">
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4+">4 or more</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="urgency">
+                                        <i class="fas fa-clock"></i> Tax Urgency
+                                    </label>
+                                    <select id="urgency" name="urgency">
+                                        <option value="low">Planning Ahead</option>
+                                        <option value="medium">Filing Soon</option>
+                                        <option value="high">Urgent - Deadline Approaching</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit" id="submitBtn">
+                                <span class="btn-text">Get My Free Analysis</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i> Processing...
+                                </span>
+                            </button>
+
+                            <div class="form-footer">
+                                <i class="fas fa-lock"></i> Your information is secure and never shared
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Tax Wise Advisor?</h2>
+                <p>Powerful AI-driven features to maximize your tax savings</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI-Powered Recommendations</h3>
+                    <p>Get personalized tax strategies based on your unique financial situation using advanced machine learning algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor your tax optimization progress and potential savings in real-time with interactive dashboards.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100% Compliant</h3>
+                    <p>All recommendations are IRS-compliant and backed by certified tax professionals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Smart Deduction Finder</h3>
+                    <p>Automatically identify deductions and credits you might be missing with our intelligent scanning system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Expert Support</h3>
+                    <p>Access our team of tax professionals for personalized guidance whenever you need it.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Manage your taxes on the go with our responsive, mobile-optimized platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Get started with tax optimization in 3 simple steps</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Share Your Information</h3>
+                        <p>Complete a quick questionnaire about your financial situation and tax goals.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Get AI Analysis</h3>
+                        <p>Our AI analyzes your data and identifies personalized tax-saving opportunities.</p>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Implement & Save</h3>
+                        <p>Follow our recommendations and track your savings with our intuitive dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Simple, Transparent Pricing</h2>
+                <p>Choose the plan that fits your needs</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">49</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> AI Tax Analysis</li>
+                        <li><i class="fas fa-check"></i> Basic Recommendations</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                        <li><i class="fas fa-times"></i> Priority Support</li>
+                        <li><i class="fas fa-times"></i> Tax Professional Review</li>
+                    </ul>
+                    <button class="btn-pricing">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Professional</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">99</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Basic</li>
+                        <li><i class="fas fa-check"></i> Advanced AI Strategies</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Quarterly Tax Reviews</li>
+                        <li><i class="fas fa-times"></i> Dedicated Advisor</li>
+                    </ul>
+                    <button class="btn-pricing">Get Started</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Enterprise</h3>
+                        <div class="price">
+                            <span class="currency">$</span>
+                            <span class="amount">199</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Everything in Professional</li>
+                        <li><i class="fas fa-check"></i> Dedicated Tax Advisor</li>
+                        <li><i class="fas fa-check"></i> Monthly Strategy Sessions</li>
+                        <li><i class="fas fa-check"></i> Audit Protection</li>
+                        <li><i class="fas fa-check"></i> Custom Reports</li>
+                    </ul>
+                    <button class="btn-pricing">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Optimize Your Taxes?</h2>
+                <p>Join thousands of satisfied clients who have maximized their tax savings</p>
+                <button class="btn-cta" onclick="scrollToForm()">Get Your Free Tax Analysis</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Tax Wise Advisor</span>
+                    </div>
+                    <p>AI-powered tax optimization for smarter financial decisions.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html">Terms of Service</a></li>
+                        <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@taxwise.com</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt"></i> San Francisco, CA</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Tax Wise Advisor. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <button class="modal-close" onclick="closeSuccessModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Thank You!</h2>
+            <p>Your free tax analysis request has been submitted successfully.</p>
+            <p>Our team will review your information and send personalized recommendations to your email within 24 hours.</p>
+            <button class="btn-primary" onclick="closeSuccessModal()">Got It</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-database-compat.js"></script>
+    <script src="./js/firebase.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

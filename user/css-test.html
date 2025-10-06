@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Test - Tax Wise</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name">Test User</span>
+                    <img src="https://ui-avatars.com/api/?name=Test&background=2563eb&color=fff" alt="User" class="user-avatar">
+                </div>
+                <button class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-content">
+                <h1>Welcome back, Test User!</h1>
+                <p>Here's your tax optimization overview for today.</p>
+            </div>
+            <div class="quick-actions">
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i> New Service
+                </button>
+                <button class="btn btn-outline">
+                    <i class="fas fa-upload"></i> Upload Document
+                </button>
+            </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon savings">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Tax Savings</h3>
+                    <div class="metric-value">$12,450</div>
+                    <div class="metric-label">This year</div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon analysis">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Analysis Score</h3>
+                    <div class="metric-value">94%</div>
+                    <div class="metric-label">Optimization</div>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-icon profile">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Profile Complete</h3>
+                    <div class="metric-value">85%</div>
+                    <div class="metric-label">Progress</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-3 gap-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Services</h3>
+                    <button class="btn btn-sm btn-outline">View All</button>
+                </div>
+                <div class="card-body">
+                    <p>Your recent tax optimization services and recommendations.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Documents</h3>
+                    <button class="btn btn-sm btn-outline">Manage</button>
+                </div>
+                <div class="card-body">
+                    <p>Upload and manage your tax documents securely.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Referrals</h3>
+                    <button class="btn btn-sm btn-outline">Invite</button>
+                </div>
+                <div class="card-body">
+                    <p>Earn credits by referring friends and family.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons Test -->
+        <div class="section">
+            <h2>Button Styles Test</h2>
+            <div class="flex gap-4 mb-6">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-outline">Outline Button</button>
+                <button class="btn btn-success">Success Button</button>
+                <button class="btn btn-danger">Danger Button</button>
+            </div>
+            
+            <div class="flex gap-4 mb-6">
+                <button class="btn btn-sm btn-primary">Small Primary</button>
+                <button class="btn btn-lg btn-primary">Large Primary</button>
+                <button class="btn btn-block btn-primary">Block Button</button>
+            </div>
+        </div>
+
+        <!-- Form Test -->
+        <div class="section">
+            <h2>Form Elements Test</h2>
+            <div class="card">
+                <form class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="input" placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="input" placeholder="Enter your email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" class="textarea" rows="4" placeholder="Enter your message"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" class="select">
+                            <option>Select a category</option>
+                            <option>Tax Planning</option>
+                            <option>Document Review</option>
+                            <option>Consultation</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-paper-plane"></i> Submit Form
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Alerts Test -->
+        <div class="section">
+            <h2>Alert Styles Test</h2>
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>Success!</strong> Your tax optimization has been completed successfully.
+                </div>
+            </div>
+            
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <strong>Warning!</strong> Please review your tax documents before submission.
+                </div>
+            </div>
+            
+            <div class="alert alert-error">
+                <i class="fas fa-times-circle"></i>
+                <div>
+                    <strong>Error!</strong> There was a problem processing your request.
+                </div>
+            </div>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>Info!</strong> New tax optimization features are now available.
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges Test -->
+        <div class="section">
+            <h2>Badge Styles Test</h2>
+            <div class="flex gap-4 mb-6">
+                <span class="badge badge-primary">Primary</span>
+                <span class="badge badge-success">Success</span>
+                <span class="badge badge-warning">Warning</span>
+                <span class="badge badge-error">Error</span>
+                <span class="badge badge-info">Info</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('🎨 CSS Test Page Loaded');
+        console.log('✅ Modern UI system is working!');
+        
+        // Test button interactions
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Button clicked:', this.textContent.trim());
+            });
+        });
+    </script>
+</body>
+</html>

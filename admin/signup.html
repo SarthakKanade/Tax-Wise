@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Signup - Tax Wise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .signup-container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 100%; max-width: 400px; }
+        .signup-header { text-align: center; margin-bottom: 2rem; }
+        .signup-header h1 { color: #333; margin-bottom: 0.5rem; }
+        .signup-header p { color: #666; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; }
+        .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .btn-primary { width: 100%; padding: 0.75rem; background: #667eea; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn-primary:hover { background: #5a67d8; }
+        .error-message { color: #e53e3e; margin-top: 1rem; text-align: center; }
+        .success-message { color: #38a169; margin-top: 1rem; text-align: center; }
+        .login-link { text-align: center; margin-top: 1rem; }
+        .login-link a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1><i class="fas fa-user-plus"></i> Admin Signup</h1>
+            <p>Create Tax Wise Admin Account</p>
+        </div>
+        
+        <form id="signupForm" onsubmit="handleSignup(event)">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="accessKey">Access Key</label>
+                <input type="text" id="accessKey" placeholder="TAXWISE2024" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Create Admin Account
+            </button>
+        </form>
+        
+        <div id="message"></div>
+        
+        <div class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const accessKey = document.getElementById('accessKey').value;
+            const messageDiv = document.getElementById('message');
+            
+            // Validate inputs
+            if (password !== confirmPassword) {
+                messageDiv.innerHTML = '<div class="error-message">Passwords do not match!</div>';
+                return;
+            }
+            
+            if (accessKey !== 'TAXWISE2024') {
+                messageDiv.innerHTML = '<div class="error-message">Invalid Access Key!</div>';
+                return;
+            }
+            
+            try {
+                messageDiv.innerHTML = '<div class="success-message">Creating admin account...</div>';
+                
+                // Create user account
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Update profile
+                await user.updateProfile({
+                    displayName: name
+                });
+                
+                // Create admin document in Firestore (AUTOMATIC ADMIN ACCESS)
+                await firebase.firestore().collection('admins').doc(user.uid).set({
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    role: 'admin',
+                    accessKey: accessKey,
+                    adminAccess: true,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                // Create adminUsers document for admin verification
+                await firebase.firestore().collection('adminUsers').doc(user.uid).set({
+                    name: name,
+                    email: email,
+                    role: 'admin',
+                    status: 'active',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                // Create session (AUTOMATIC LOGIN)
+                const adminSession = {
+                    email: email,
+                    name: name,
+                    role: 'admin',
+                    loggedInAt: new Date().toISOString(),
+                    uid: user.uid,
+                    adminAccess: true
+                };
+                
+                localStorage.setItem('taxwise_admin_session', JSON.stringify(adminSession));
+                localStorage.setItem('taxwise_admin_authenticated', 'true');
+                
+                messageDiv.innerHTML = '<div class="success-message">Admin account created! Auto-login successful! Redirecting...</div>';
+                
+                setTimeout(() => {
+                    window.location.href = 'analytics.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                let errorMessage = 'Signup failed. Please try again.';
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'Email already registered. Try logging in instead.';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password should be at least 6 characters.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'Invalid email address format.';
+                }
+                
+                messageDiv.innerHTML = `<div class="error-message">${errorMessage}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

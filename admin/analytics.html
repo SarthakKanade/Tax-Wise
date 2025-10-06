@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Analytics - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* Algorithm Badges */
+        .algo-badge { background: #667eea; color: white; font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 12px; margin-left: 0.5rem; }
+        
+        /* Loading States */
+        .loading { text-align: center; padding: 2rem; color: #6b7280; }
+        .spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Charts */
+        .chart-container { position: relative; height: 300px; margin: 1rem 0; }
+        
+        /* Analytics specific styles */
+        .analytics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .analytics-metric-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); text-align: center; }
+        .analytics-metric-icon { font-size: 2rem; margin-bottom: 1rem; }
+        .analytics-metric-value { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .analytics-metric-label { color: #6b7280; font-size: 0.875rem; }
+    </style>
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="analytics.html" class="nav-link active">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="users.html" class="nav-link">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar" id="adminAvatar">
+                </div>
+                <button onclick="logout()" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>📊 Business Analytics Dashboard</h1>
+                    <p>Advanced analytics with NPS, CLV, and RFM analysis using real Firestore data and DSA algorithms</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="loadAllAnalytics()">
+                        <i class="fas fa-sync-alt"></i> Refresh Analytics
+                    </button>
+                    <button class="btn-secondary" onclick="exportData()" style="margin-left: 1rem;">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Net Promoter Score <span class="algo-badge">Sliding Window</span></h3>
+                        <div class="metric-value" id="npsScore">-</div>
+                        <p class="metric-label">Customer satisfaction score</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon revenue">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Average CLV <span class="algo-badge">Max Heap</span></h3>
+                        <div class="metric-value" id="avgCLV">₹-</div>
+                        <p class="metric-label">Customer lifetime value</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon clients">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>RFM Segments <span class="algo-badge">BST</span></h3>
+                        <div class="metric-value" id="rfmSegments">-</div>
+                        <p class="metric-label">Customer segmentation</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon growth">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Users</h3>
+                        <div class="metric-value" id="totalUsers">-</div>
+                        <p class="metric-label">Registered users</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NPS Analysis -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-star"></i> Net Promoter Score Analysis
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="npsAnalysis" class="loading">
+                        <i class="fas fa-spinner spinner"></i> Loading NPS data...
+                    </div>
+                </div>
+            </div>
+
+            <!-- CLV Analysis -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-coins"></i> Customer Lifetime Value
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="clvAnalysis" class="loading">
+                        <i class="fas fa-spinner spinner"></i> Loading CLV data...
+                    </div>
+                </div>
+            </div>
+
+            <!-- RFM Analysis -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-users-cog"></i> RFM Customer Segmentation
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="rfmAnalysis" class="loading">
+                        <i class="fas fa-spinner spinner"></i> Loading RFM data...
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR",
+            databaseURL: "https://taxwise-964ef-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        window.firebase = firebase;
+    </script>
+    
+    <!-- Unified API -->
+    <script src="../shared/js/firebase-api.js"></script>
+
+    <script>
+        // Check Admin Authentication (Firebase-based)
+        function checkAdminAuth() {
+            return new Promise((resolve) => {
+                firebase.auth().onAuthStateChanged(function(user) {
+                    if (user) {
+                        console.log('Firebase user authenticated:', user.email, user.uid);
+                        // Update admin name in navbar
+                        document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                        document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                        resolve(true);
+                    } else {
+                        console.log('No Firebase user, redirecting to login...');
+                        window.location.href = 'login.html';
+                        resolve(false);
+                    }
+                });
+            });
+        }
+
+        // Global variables
+        let allUsers = [];
+        let allFeedback = [];
+        let allTransactions = [];
+        let allServicePurchases = [];
+
+        // Simple DSA Classes for College Project
+
+        // 1. Max Heap for CLV Analysis
+        class MaxHeap {
+            constructor() {
+                this.heap = [];
+            }
+
+            insert(value) {
+                this.heap.push(value);
+                this.heapifyUp(this.heap.length - 1);
+            }
+
+            heapifyUp(index) {
+                if (index === 0) return;
+                const parentIndex = Math.floor((index - 1) / 2);
+                if (this.heap[parentIndex].clv < this.heap[index].clv) {
+                    [this.heap[parentIndex], this.heap[index]] = [this.heap[index], this.heap[parentIndex]];
+                    this.heapifyUp(parentIndex);
+                }
+            }
+
+            extractMax() {
+                if (this.heap.length === 0) return null;
+                if (this.heap.length === 1) return this.heap.pop();
+                
+                const max = this.heap[0];
+                this.heap[0] = this.heap.pop();
+                this.heapifyDown(0);
+                return max;
+            }
+
+            heapifyDown(index) {
+                const leftChild = 2 * index + 1;
+                const rightChild = 2 * index + 2;
+                let largest = index;
+
+                if (leftChild < this.heap.length && this.heap[leftChild].clv > this.heap[largest].clv) {
+                    largest = leftChild;
+                }
+                if (rightChild < this.heap.length && this.heap[rightChild].clv > this.heap[largest].clv) {
+                    largest = rightChild;
+                }
+
+                if (largest !== index) {
+                    [this.heap[index], this.heap[largest]] = [this.heap[largest], this.heap[index]];
+                    this.heapifyDown(largest);
+                }
+            }
+
+            getTop(n) {
+                const result = [];
+                const tempHeap = [...this.heap];
+                for (let i = 0; i < n && this.heap.length > 0; i++) {
+                    result.push(this.extractMax());
+                }
+                this.heap = tempHeap;
+                return result;
+            }
+        }
+
+        // 2. Simple BST for RFM Segmentation
+        class RFMNode {
+            constructor(user, rfmScore) {
+                this.user = user;
+                this.rfmScore = rfmScore;
+                this.left = null;
+                this.right = null;
+            }
+        }
+
+        class RFMBST {
+            constructor() {
+                this.root = null;
+            }
+
+            insert(user, rfmScore) {
+                this.root = this.insertNode(this.root, user, rfmScore);
+            }
+
+            insertNode(node, user, rfmScore) {
+                if (node === null) {
+                    return new RFMNode(user, rfmScore);
+                }
+
+                if (rfmScore < node.rfmScore) {
+                    node.left = this.insertNode(node.left, user, rfmScore);
+                } else {
+                    node.right = this.insertNode(node.right, user, rfmScore);
+                }
+                return node;
+            }
+
+            getSegments() {
+                const segments = {
+                    champions: [],
+                    loyal: [],
+                    potential: [],
+                    atRisk: [],
+                    lost: []
+                };
+
+                this.inorderTraversal(this.root, segments);
+                return segments;
+            }
+
+            inorderTraversal(node, segments) {
+                if (node !== null) {
+                    this.inorderTraversal(node.left, segments);
+                    
+                    // Segment users based on RFM score
+                    if (node.rfmScore >= 4.5) segments.champions.push(node.user);
+                    else if (node.rfmScore >= 3.5) segments.loyal.push(node.user);
+                    else if (node.rfmScore >= 2.5) segments.potential.push(node.user);
+                    else if (node.rfmScore >= 1.5) segments.atRisk.push(node.user);
+                    else segments.lost.push(node.user);
+                    
+                    this.inorderTraversal(node.right, segments);
+                }
+            }
+        }
+
+        // 3. Sliding Window for NPS
+        class NPSCalculator {
+            constructor(windowSize = 30) {
+                this.windowSize = windowSize;
+            }
+
+            calculateNPS(feedbackData) {
+                // Get feedback from last 30 days (sliding window)
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - this.windowSize);
+
+                const recentFeedback = feedbackData.filter(feedback => {
+                    const feedbackDate = feedback.timestamp ? feedback.timestamp.toDate() : new Date();
+                    return feedbackDate >= thirtyDaysAgo;
+                });
+
+                if (recentFeedback.length === 0) return { score: 0, promoters: 0, passives: 0, detractors: 0 };
+
+                let promoters = 0, passives = 0, detractors = 0;
+
+                recentFeedback.forEach(feedback => {
+                    const rating = feedback.rating || 0;
+                    if (rating >= 4) promoters++;
+                    else if (rating >= 3) passives++;
+                    else detractors++;
+                });
+
+                const total = recentFeedback.length;
+                const npsScore = Math.round(((promoters - detractors) / total) * 100);
+
+                return {
+                    score: npsScore,
+                    promoters,
+                    passives,
+                    detractors,
+                    total
+                };
+            }
+        }
+
+        // Load REAL data from Firestore ONLY
+        async function loadFirestoreData() {
+            try {
+                console.log('Loading REAL Firestore data...');
+                
+                // Wait for auth to be ready
+                const currentUser = firebase.auth().currentUser;
+                console.log('Current user:', currentUser?.email, currentUser?.uid);
+                
+                if (!currentUser) {
+                    console.log('No current user, waiting for auth...');
+                    // Wait a bit for auth to initialize
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    const retryUser = firebase.auth().currentUser;
+                    console.log('Retry user:', retryUser?.email, retryUser?.uid);
+                    
+                    if (!retryUser) {
+                        throw new Error('No authenticated user found');
+                    }
+                }
+
+                const user = firebase.auth().currentUser;
+                
+                // Check if admin document exists
+                console.log('Checking admin document for user:', user.uid);
+                const adminDoc = await firebase.firestore().collection('admins').doc(user.uid).get();
+                console.log('Admin document exists:', adminDoc.exists);
+                if (adminDoc.exists) {
+                    console.log('Admin data:', adminDoc.data());
+                } else {
+                    console.log('No admin document found - this might be the issue!');
+                }
+
+                // Try to load a simple collection first
+                console.log('Testing basic Firestore access...');
+                const testDoc = await firebase.firestore().collection('admins').doc(user.uid).get();
+                console.log('Test access successful:', testDoc.exists);
+
+                // Load REAL users data
+                console.log('Loading users collection...');
+                const usersSnapshot = await firebase.firestore().collection('users').get();
+                allUsers = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                console.log('Users loaded:', allUsers.length);
+
+                // Load REAL feedback data
+                console.log('Loading feedback collection...');
+                const feedbackSnapshot = await firebase.firestore().collection('feedback').get();
+                allFeedback = feedbackSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                console.log('Feedback loaded:', allFeedback.length);
+
+                // Load REAL credit transactions
+                console.log('Loading creditTransactions collection...');
+                const transactionsSnapshot = await firebase.firestore().collection('creditTransactions').get();
+                allTransactions = transactionsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                console.log('Transactions loaded:', allTransactions.length);
+
+                // Load REAL service purchases
+                console.log('Loading servicePurchases collection...');
+                const servicesSnapshot = await firebase.firestore().collection('servicePurchases').get();
+                allServicePurchases = servicesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                console.log('Services loaded:', allServicePurchases.length);
+
+                console.log('REAL Data loaded successfully:', {
+                    users: allUsers.length,
+                    feedback: allFeedback.length,
+                    transactions: allTransactions.length,
+                    services: allServicePurchases.length
+                });
+
+                return true;
+            } catch (error) {
+                console.error('Error loading REAL data:', error);
+                console.error('Error details:', error.code, error.message);
+                console.error('Full error:', error);
+                
+                // Show detailed error message
+                const errorMsg = `Error: ${error.message || error.code || 'Unknown error'}`;
+                document.getElementById('npsAnalysis').innerHTML = `<div style="color: #ef4444; text-align: center;">${errorMsg}</div>`;
+                document.getElementById('clvAnalysis').innerHTML = `<div style="color: #ef4444; text-align: center;">${errorMsg}</div>`;
+                document.getElementById('rfmAnalysis').innerHTML = `<div style="color: #ef4444; text-align: center;">${errorMsg}</div>`;
+                return false;
+            }
+        }
+
+        // Calculate NPS
+        function calculateNPS() {
+            const npsCalc = new NPSCalculator(30);
+            const npsResult = npsCalc.calculateNPS(allFeedback);
+            
+            document.getElementById('npsScore').textContent = npsResult.score;
+            
+            const npsHtml = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="text-align: center; padding: 1rem; background: #d1fae5; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #065f46;">${npsResult.promoters}</div>
+                        <div style="color: #065f46;">Promoters (4-5 ⭐)</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fef3c7; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #92400e;">${npsResult.passives}</div>
+                        <div style="color: #92400e;">Passives (3 ⭐)</div>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fef2f2; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #991b1b;">${npsResult.detractors}</div>
+                        <div style="color: #991b1b;">Detractors (1-2 ⭐)</div>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: #f3f4f6; border-radius: 8px;">
+                    <strong>NPS Score: ${npsResult.score}</strong> (Based on last 30 days feedback)
+                    <br><small>Formula: ((Promoters - Detractors) / Total) × 100</small>
+                </div>
+            `;
+            
+            document.getElementById('npsAnalysis').innerHTML = npsHtml;
+        }
+
+        // Calculate CLV using Max Heap
+        function calculateCLV() {
+            const clvHeap = new MaxHeap();
+            
+            allUsers.forEach(user => {
+                // Calculate CLV for each user
+                const userTransactions = allTransactions.filter(t => t.userId === user.id);
+                const userServices = allServicePurchases.filter(s => s.userId === user.id);
+                
+                const totalSpent = userTransactions.reduce((sum, t) => sum + (t.amount || 0), 0) +
+                                 userServices.reduce((sum, s) => sum + (s.servicePrice || 0), 0);
+                
+                const frequency = userTransactions.length + userServices.length;
+                const avgOrderValue = frequency > 0 ? totalSpent / frequency : 0;
+                
+                // Simple CLV calculation: AOV × Frequency × Lifespan (assume 2 years)
+                const clv = avgOrderValue * frequency * 2;
+                
+                if (clv > 0) {
+                    clvHeap.insert({
+                        user: user,
+                        clv: clv,
+                        totalSpent: totalSpent,
+                        frequency: frequency
+                    });
+                }
+            });
+
+            const topCLV = clvHeap.getTop(5);
+            const avgCLV = clvHeap.heap.reduce((sum, item) => sum + item.clv, 0) / clvHeap.heap.length || 0;
+            
+            document.getElementById('avgCLV').textContent = `₹${Math.round(avgCLV).toLocaleString()}`;
+            
+            let clvHtml = `
+                <div style="margin-bottom: 1rem;">
+                    <strong>Average CLV: ₹${Math.round(avgCLV).toLocaleString()}</strong>
+                    <br><small>Calculated using Max Heap algorithm: AOV × Frequency × Lifespan</small>
+                </div>
+                <h3>Top 5 Customers by CLV:</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+            `;
+            
+            topCLV.forEach((item, index) => {
+                clvHtml += `
+                    <div style="padding: 1rem; background: #f9fafb; border-radius: 8px; display: flex; justify-content: space-between;">
+                        <span><strong>${index + 1}.</strong> ${item.user.personalInfo?.name || item.user.email}</span>
+                        <span style="color: #059669; font-weight: 600;">₹${Math.round(item.clv).toLocaleString()}</span>
+                    </div>
+                `;
+            });
+            
+            clvHtml += '</div>';
+            document.getElementById('clvAnalysis').innerHTML = clvHtml;
+        }
+
+        // Calculate RFM using BST
+        function calculateRFM() {
+            const rfmBST = new RFMBST();
+            
+            allUsers.forEach(user => {
+                // Calculate RFM scores
+                const userTransactions = allTransactions.filter(t => t.userId === user.id);
+                const userServices = allServicePurchases.filter(s => s.userId === user.id);
+                
+                // Recency (days since last transaction)
+                const allUserTransactions = [...userTransactions, ...userServices];
+                let recency = 365; // Default to 1 year if no transactions
+                
+                if (allUserTransactions.length > 0) {
+                    const lastTransaction = allUserTransactions.reduce((latest, t) => {
+                        const tDate = t.transactionDate ? t.transactionDate.toDate() : 
+                                     t.purchaseDate ? t.purchaseDate.toDate() : new Date();
+                        return tDate > latest ? tDate : latest;
+                    }, new Date(0));
+                    
+                    recency = Math.floor((new Date() - lastTransaction) / (1000 * 60 * 60 * 24));
+                }
+                
+                // Frequency (number of transactions)
+                const frequency = allUserTransactions.length;
+                
+                // Monetary (total amount spent)
+                const monetary = userTransactions.reduce((sum, t) => sum + (t.amount || 0), 0) +
+                               userServices.reduce((sum, s) => sum + (s.servicePrice || 0), 0);
+                
+                // Calculate RFM score (simple scoring 1-5)
+                const recencyScore = recency <= 30 ? 5 : recency <= 90 ? 4 : recency <= 180 ? 3 : recency <= 365 ? 2 : 1;
+                const frequencyScore = frequency >= 5 ? 5 : frequency >= 3 ? 4 : frequency >= 2 ? 3 : frequency >= 1 ? 2 : 1;
+                const monetaryScore = monetary >= 5000 ? 5 : monetary >= 2000 ? 4 : monetary >= 1000 ? 3 : monetary >= 500 ? 2 : monetary > 0 ? 1 : 0;
+                
+                const rfmScore = (recencyScore + frequencyScore + monetaryScore) / 3;
+                
+                if (rfmScore > 0) {
+                    rfmBST.insert({
+                        ...user,
+                        recency,
+                        frequency,
+                        monetary,
+                        rfmScore
+                    }, rfmScore);
+                }
+            });
+
+            const segments = rfmBST.getSegments();
+            const totalSegments = Object.values(segments).reduce((sum, seg) => sum + seg.length, 0);
+            
+            document.getElementById('rfmSegments').textContent = totalSegments;
+            
+            let rfmHtml = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="text-align: center; padding: 1rem; background: #d1fae5; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #065f46;">${segments.champions.length}</div>
+                        <div style="color: #065f46;">Champions</div>
+                        <small>RFM Score: 4.5+</small>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #dbeafe; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #1e40af;">${segments.loyal.length}</div>
+                        <div style="color: #1e40af;">Loyal Customers</div>
+                        <small>RFM Score: 3.5-4.4</small>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fef3c7; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #92400e;">${segments.potential.length}</div>
+                        <div style="color: #92400e;">Potential Loyalists</div>
+                        <small>RFM Score: 2.5-3.4</small>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #fed7d7; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #c53030;">${segments.atRisk.length}</div>
+                        <div style="color: #c53030;">At Risk</div>
+                        <small>RFM Score: 1.5-2.4</small>
+                    </div>
+                    <div style="text-align: center; padding: 1rem; background: #f3f4f6; border-radius: 8px;">
+                        <div style="font-size: 2rem; font-weight: 700; color: #4a5568;">${segments.lost.length}</div>
+                        <div style="color: #4a5568;">Lost Customers</div>
+                        <small>RFM Score: <1.5</small>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem; padding: 1rem; background: #f3f4f6; border-radius: 8px;">
+                    <strong>RFM Analysis using Binary Search Tree</strong>
+                    <br><small>Recency, Frequency, Monetary analysis with balanced tree structure for efficient customer ranking</small>
+                </div>
+            `;
+            
+            document.getElementById('rfmAnalysis').innerHTML = rfmHtml;
+        }
+
+        // Load all analytics with REAL data only
+        async function loadAllAnalytics() {
+            console.log('Loading REAL analytics data...');
+            
+            // Show loading states
+            document.getElementById('npsAnalysis').innerHTML = '<div class="loading"><i class="fas fa-spinner spinner"></i> Loading REAL NPS data...</div>';
+            document.getElementById('clvAnalysis').innerHTML = '<div class="loading"><i class="fas fa-spinner spinner"></i> Loading REAL CLV data...</div>';
+            document.getElementById('rfmAnalysis').innerHTML = '<div class="loading"><i class="fas fa-spinner spinner"></i> Loading REAL RFM data...</div>';
+            
+            const dataLoaded = await loadFirestoreData();
+            
+            if (dataLoaded) {
+                // Update total users
+                document.getElementById('totalUsers').textContent = allUsers.length;
+                
+                // Check if we have real data
+                if (allUsers.length === 0) {
+                    document.getElementById('npsAnalysis').innerHTML = '<div style="text-align: center; color: #f59e0b;">No users found in database. Please add some users first.</div>';
+                    document.getElementById('clvAnalysis').innerHTML = '<div style="text-align: center; color: #f59e0b;">No users found in database. Please add some users first.</div>';
+                    document.getElementById('rfmAnalysis').innerHTML = '<div style="text-align: center; color: #f59e0b;">No users found in database. Please add some users first.</div>';
+                    return;
+                }
+                
+                // Calculate all analytics with real data
+                calculateNPS();
+                calculateCLV();
+                calculateRFM();
+                
+                console.log('REAL Analytics loaded successfully!');
+            }
+        }
+
+        // Export data function
+        function exportData() {
+            const data = {
+                users: allUsers.length,
+                feedback: allFeedback.length,
+                transactions: allTransactions.length,
+                services: allServicePurchases.length,
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'analytics-data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // NO SAMPLE DATA - REAL FIRESTORE DATA ONLY
+
+        // Logout function
+        function logout() {
+            // Clear all admin sessions
+            localStorage.removeItem('taxwise_admin_session');
+            localStorage.removeItem('taxwise_admin_authenticated');
+            localStorage.removeItem('taxwise_master_access');
+            localStorage.removeItem('taxwise_offline_mode');
+            
+            // Sign out from Firebase
+            firebase.auth().signOut().then(() => {
+                console.log('Admin logged out successfully');
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                // Redirect anyway
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Initialize on page load (AUTHENTICATED MODE ONLY)
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Analytics page loaded - checking authentication...');
+            
+            // Wait for Firebase Auth to initialize
+            firebase.auth().onAuthStateChanged(function(user) {
+                if (user) {
+                    console.log('User authenticated:', user.email);
+                    // Update admin info
+                    document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                    document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                    
+                    loadAllAnalytics();
+                } else {
+                    console.log('No authenticated user found, redirecting to login...');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

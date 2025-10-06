@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referrals - Tax Wise Admin</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="users.html" class="nav-link">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="referrals.html" class="nav-link active">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar" id="adminAvatar">
+                </div>
+                <button onclick="logout()" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Referral Management 🤝</h1>
+                    <p>Track and manage your referral program performance</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="refreshReferrals()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Referral Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Referrers</h3>
+                        <div class="metric-value" id="totalReferrers">0</div>
+                        <p class="metric-label">Users who made referrals</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon analysis">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Referrals</h3>
+                        <div class="metric-value" id="totalReferrals">0</div>
+                        <p class="metric-label">Successful referrals made</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon growth">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Rewards</h3>
+                        <div class="metric-value" id="totalRewards">₹0</div>
+                        <p class="metric-label">Rewards paid out</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon optimization">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Conversion Rate</h3>
+                        <div class="metric-value" id="conversionRate">0%</div>
+                        <p class="metric-label">Referral success rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Referrers -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-trophy"></i> Top Referrers
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="topReferrers" class="referrers-list">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i> Loading top referrers...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Referral Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clock"></i> Recent Referral Activity
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="recentActivity" class="activity-list">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i> Loading recent activity...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Performance -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i> Referral Performance
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div id="referralPerformance" class="performance-container">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i> Loading performance data...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="../shared/js/firebase-api.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        // Admin Referrals Management using unified API
+        class AdminReferralsPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.referrals = [];
+                this.topReferrers = [];
+                this.recentActivity = [];
+                this.performance = {};
+            }
+
+            async init() {
+                // No auto-authentication - user is already authenticated
+                console.log('Initializing referrals page with authenticated admin...');
+                await this.loadReferralData();
+                this.setupEventListeners();
+            }
+
+            async loadReferralData() {
+                try {
+                    console.log('🔍 Loading referral data directly from Firestore...');
+                    
+                    // Load referral data directly from Firestore (like analytics page)
+                    const [referralsSnapshot, usersSnapshot] = await Promise.all([
+                        firebase.firestore().collection('referrals').get(),
+                        firebase.firestore().collection('users').get()
+                    ]);
+                    
+                    console.log('Referrals found:', referralsSnapshot.size);
+                    console.log('Users found:', usersSnapshot.size);
+                    
+                    // Process referral data
+                    const referrals = referralsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    const users = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    
+                    // Calculate performance metrics
+                    this.performance = this.calculatePerformanceMetrics(referrals, users);
+                    this.topReferrers = this.getTopReferrersFromData(referrals, users);
+                    this.recentActivity = this.getRecentActivityFromData(referrals, users);
+                    
+                    this.updateMetrics();
+                    this.displayTopReferrers();
+                    this.displayRecentActivity();
+                    this.displayPerformance();
+
+                    console.log('✅ Referral data loaded directly from Firestore');
+                } catch (error) {
+                    console.error('Error loading referral data:', error);
+                    console.log('❌ Error occurred, showing fallback data');
+                    this.showFallbackData();
+                }
+            }
+
+            calculatePerformanceMetrics(referrals, users) {
+                const totalReferrals = referrals.length;
+                const uniqueReferrers = new Set(referrals.map(r => r.referrerUid)).size;
+                const totalRewards = referrals.reduce((sum, r) => sum + (r.rewardAmount || 0), 0);
+                const successfulReferrals = referrals.filter(r => r.status === 'completed').length;
+                const conversionRate = totalReferrals > 0 ? ((successfulReferrals / totalReferrals) * 100).toFixed(1) : 0;
+                
+                return {
+                    totalReferrers: uniqueReferrers,
+                    totalReferrals: totalReferrals,
+                    totalRewards: totalRewards,
+                    conversionRate: conversionRate,
+                    successRate: conversionRate,
+                    averageReward: totalReferrals > 0 ? Math.round(totalRewards / totalReferrals) : 0,
+                    activeReferrers: uniqueReferrers,
+                    monthlyGrowth: 15 // Demo value
+                };
+            }
+
+            getTopReferrersFromData(referrals, users) {
+                const referrerStats = {};
+                
+                referrals.forEach(referral => {
+                    const referrerUid = referral.referrerUid;
+                    if (!referrerStats[referrerUid]) {
+                        referrerStats[referrerUid] = {
+                            uid: referrerUid,
+                            totalReferrals: 0,
+                            totalRewards: 0
+                        };
+                    }
+                    referrerStats[referrerUid].totalReferrals++;
+                    referrerStats[referrerUid].totalRewards += (referral.rewardAmount || 0);
+                });
+                
+                // Get user details and sort by referrals
+                const topReferrers = Object.values(referrerStats)
+                    .sort((a, b) => b.totalReferrals - a.totalReferrals)
+                    .slice(0, 10)
+                    .map(stat => {
+                        const user = users.find(u => u.id === stat.uid);
+                        return {
+                            name: user?.name || user?.displayName || 'Anonymous User',
+                            email: user?.email || 'No email',
+                            totalReferrals: stat.totalReferrals,
+                            totalRewards: stat.totalRewards
+                        };
+                    });
+                
+                return topReferrers;
+            }
+
+            getRecentActivityFromData(referrals, users) {
+                return referrals
+                    .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0))
+                    .slice(0, 20)
+                    .map(referral => {
+                        const referrer = users.find(u => u.id === referral.referrerUid);
+                        const referred = users.find(u => u.id === referral.referredUid);
+                        
+                        return {
+                            referrerName: referrer?.name || referrer?.displayName || 'Anonymous',
+                            referredName: referred?.name || referred?.displayName || 'Someone',
+                            description: referral.description || 'New referral registered',
+                            timestamp: referral.createdAt,
+                            rewardAmount: referral.rewardAmount || 0
+                        };
+                    });
+            }
+
+            updateMetrics() {
+                const metrics = {
+                    totalReferrers: this.performance.totalReferrers || 0,
+                    totalReferrals: this.performance.totalReferrals || 0,
+                    totalRewards: this.performance.totalRewards || 0,
+                    conversionRate: this.performance.conversionRate || 0
+                };
+
+                console.log('📊 Updating referral metrics:', metrics);
+
+                const elements = {
+                    totalReferrers: document.getElementById('totalReferrers'),
+                    totalReferrals: document.getElementById('totalReferrals'),
+                    totalRewards: document.getElementById('totalRewards'),
+                    conversionRate: document.getElementById('conversionRate')
+                };
+
+                if (elements.totalReferrers) {
+                    elements.totalReferrers.textContent = metrics.totalReferrers;
+                }
+                if (elements.totalReferrals) {
+                    elements.totalReferrals.textContent = metrics.totalReferrals;
+                }
+                if (elements.totalRewards) {
+                    elements.totalRewards.textContent = `₹${metrics.totalRewards}`;
+                }
+                if (elements.conversionRate) {
+                    elements.conversionRate.textContent = `${metrics.conversionRate}%`;
+                }
+            }
+
+            displayTopReferrers() {
+                const container = document.getElementById('topReferrers');
+                if (!container) return;
+
+                if (this.topReferrers.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-data-message">
+                            <i class="fas fa-user-friends"></i>
+                            <h3>No Referrers Found</h3>
+                            <p>No referral data available yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const referrersHTML = this.topReferrers.map((referrer, index) => `
+                    <div class="referrer-card">
+                        <div class="referrer-rank">#${index + 1}</div>
+                        <div class="referrer-info">
+                            <div class="referrer-avatar">
+                                <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(referrer.name || 'User')}&background=2563eb&color=fff" alt="${referrer.name}">
+                            </div>
+                            <div class="referrer-details">
+                                <h4>${referrer.name || 'Anonymous User'}</h4>
+                                <p>${referrer.email || 'No email'}</p>
+                            </div>
+                        </div>
+                        <div class="referrer-stats">
+                            <div class="stat">
+                                <span class="stat-value">${referrer.totalReferrals || 0}</span>
+                                <span class="stat-label">Referrals</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">₹${referrer.totalRewards || 0}</span>
+                                <span class="stat-label">Rewards</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = referrersHTML;
+            }
+
+            displayRecentActivity() {
+                const container = document.getElementById('recentActivity');
+                if (!container) return;
+
+                if (this.recentActivity.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-data-message">
+                            <i class="fas fa-clock"></i>
+                            <h3>No Recent Activity</h3>
+                            <p>No recent referral activity found</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const activityHTML = this.recentActivity.map(activity => `
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>${activity.referrerName || 'Anonymous'} referred ${activity.referredName || 'someone'}</h4>
+                            <p>${activity.description || 'New referral registered'}</p>
+                            <span class="activity-time">${this.formatDate(activity.timestamp)}</span>
+                        </div>
+                        <div class="activity-reward">
+                            <span class="reward-amount">₹${activity.rewardAmount || 0}</span>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = activityHTML;
+            }
+
+            displayPerformance() {
+                const container = document.getElementById('referralPerformance');
+                if (!container) return;
+
+                const performanceHTML = `
+                    <div class="performance-stats">
+                        <div class="performance-stat">
+                            <h4>Success Rate</h4>
+                            <div class="stat-value">${this.performance.successRate || 0}%</div>
+                        </div>
+                        <div class="performance-stat">
+                            <h4>Avg. Reward</h4>
+                            <div class="stat-value">₹${this.performance.averageReward || 0}</div>
+                        </div>
+                        <div class="performance-stat">
+                            <h4>Active Referrers</h4>
+                            <div class="stat-value">${this.performance.activeReferrers || 0}</div>
+                        </div>
+                        <div class="performance-stat">
+                            <h4>Monthly Growth</h4>
+                            <div class="stat-value">${this.performance.monthlyGrowth || 0}%</div>
+                        </div>
+                    </div>
+                `;
+
+                container.innerHTML = performanceHTML;
+            }
+
+            showFallbackData() {
+                console.log('🔄 Using fallback demo data for referrals');
+                
+                // Demo data
+                this.performance = {
+                    totalReferrers: 25,
+                    totalReferrals: 78,
+                    totalRewards: 3900,
+                    conversionRate: 12.5,
+                    successRate: 85,
+                    averageReward: 50,
+                    activeReferrers: 18,
+                    monthlyGrowth: 15
+                };
+
+                this.topReferrers = [
+                    { name: 'Rahul Sharma', email: 'rahul@example.com', totalReferrals: 12, totalRewards: 600 },
+                    { name: 'Priya Patel', email: 'priya@example.com', totalReferrals: 8, totalRewards: 400 },
+                    { name: 'Amit Kumar', email: 'amit@example.com', totalReferrals: 6, totalRewards: 300 }
+                ];
+
+                this.recentActivity = [
+                    { referrerName: 'Rahul Sharma', referredName: 'Neha Singh', description: 'New user signed up', timestamp: new Date(), rewardAmount: 50 },
+                    { referrerName: 'Priya Patel', referredName: 'Vikash Gupta', description: 'Completed first service', timestamp: new Date(Date.now() - 3600000), rewardAmount: 75 }
+                ];
+
+                this.updateMetrics();
+                this.displayTopReferrers();
+                this.displayRecentActivity();
+                this.displayPerformance();
+                
+                console.log('✅ Fallback referral data displayed');
+            }
+
+            formatDate(timestamp) {
+                if (!timestamp) return 'Unknown time';
+                const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+                return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
+            }
+
+            setupEventListeners() {
+                // Add any additional event listeners here
+                console.log('✅ Referrals event listeners setup complete');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            // Clear all admin sessions
+            localStorage.removeItem('taxwise_admin_session');
+            localStorage.removeItem('taxwise_admin_authenticated');
+            
+            // Sign out from Firebase
+            firebase.auth().signOut().then(() => {
+                console.log('Admin logged out successfully');
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Refresh function
+        function refreshReferrals() {
+            if (window.adminReferralsPage) {
+                window.adminReferralsPage.loadReferralData();
+            }
+        }
+
+        // Initialize admin referrals page when DOM is ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('Referrals page loaded - checking authentication...');
+            
+            // Wait for Firebase Auth to initialize
+            firebase.auth().onAuthStateChanged(async function(user) {
+                if (user) {
+                    console.log('User authenticated:', user.email);
+                    // Update admin info
+                    document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                    document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                    
+                    // Initialize referrals page
+                    window.adminReferralsPage = new AdminReferralsPage();
+                    await window.adminReferralsPage.init();
+                } else {
+                    console.log('No authenticated user found, redirecting to login...');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

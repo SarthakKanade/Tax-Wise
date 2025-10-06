@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Management - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="users.html" class="nav-link">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link active">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar" id="adminAvatar">
+                </div>
+                <button onclick="logout()" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Tax Services Management 🛍️</h1>
+                    <p>Manage your tax advisory services marketplace and pricing</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="addService()">
+                        <i class="fas fa-plus"></i> Add Service
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service Performance Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Services</h3>
+                        <div class="metric-value" id="totalServices">0</div>
+                        <p class="metric-label">Available services from Firestore</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon analysis">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Orders This Month</h3>
+                        <div class="metric-value" id="totalOrders">0</div>
+                        <p class="metric-label">Services purchased this month</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Service Performance -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i> Service Performance
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="service-performance" id="servicePerformance">
+                        <!-- Service performance will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:8b8f8f8f8f8f8f8f8f8f8f",
+            measurementId: "G-XXXXXXXXXX"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        
+        // Make Firebase globally available
+        window.firebase = firebase;
+        window.fb = firebase;
+    </script>
+    
+    <!-- Unified API -->
+    <script src="../shared/js/firebase-api.js"></script>
+
+    <script>
+        // Admin Services Management using unified API - Simplified & Powerful
+        class AdminServicesPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.services = [];
+            }
+
+            async init() {
+                // No auto-authentication - user is already authenticated
+                console.log('Initializing services page with authenticated admin...');
+                await this.loadServices();
+                this.setupEventListeners();
+            }
+
+            async loadServices() {
+                try {
+                    console.log('🔍 Loading services from backend...');
+                    
+                    const servicesResult = await this.api.getAvailableServices();
+                    console.log('Services result:', servicesResult);
+                    
+                    if (servicesResult.success) {
+                        this.services = servicesResult.services || [];
+                        console.log('✅ Real data loaded - Services:', this.services.length);
+                        this.displayServices();
+                        this.updateMetrics();
+                        console.log('✅ Services loaded with unified Firebase backend');
+                    } else {
+                        console.log('❌ Backend returned unsuccessful, showing empty data');
+                        this.services = [];
+                        this.displayServices();
+                        this.updateMetrics();
+                    }
+                } catch (error) {
+                    console.error('Error loading services:', error);
+                    console.error('Error details:', error.message, error.code);
+                    console.log('❌ Error occurred, showing empty data instead of fallback');
+                    
+                    // Show empty data instead of fallback
+                    this.services = [];
+                    this.displayServices();
+                    this.updateMetrics();
+                }
+            }
+
+            displayServices() {
+                const container = document.getElementById('servicePerformance');
+                if (!container) return;
+
+                if (this.services.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-data-message">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>No Services Found</h3>
+                            <p>No services have been created yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const servicesHTML = this.services.map(service => `
+                    <div class="performance-card">
+                        <div class="performance-header">
+                            <h4>${service.name || 'Service'}</h4>
+                            <div class="performance-rating">
+                                <span class="rating-stars">${this.generateStars(service.averageRating || 0)}</span>
+                                <span class="rating-value">${(service.averageRating || 0).toFixed(1)}</span>
+                            </div>
+                        </div>
+                        <div class="performance-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Price</span>
+                                <span class="metric-value">₹${service.price || 0}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Times Purchased</span>
+                                <span class="metric-value">${service.totalOrders || 0}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Avg Rating</span>
+                                <span class="metric-value">${(service.averageRating || 0).toFixed(1)}/5</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = servicesHTML;
+            }
+
+            showFallbackServices() {
+                console.log('🔄 Using fallback demo services instead of real data');
+                // Show demo services for college project
+                const demoServices = [
+                    {
+                        id: 'tax-consultation',
+                        name: 'Tax Consultation',
+                        price: 100,
+                        totalOrders: 45,
+                        totalRevenue: 4500,
+                        averageRating: 4.8
+                    },
+                    {
+                        id: 'tax-filing',
+                        name: 'Tax Filing Assistance',
+                        price: 150,
+                        totalOrders: 32,
+                        totalRevenue: 4800,
+                        averageRating: 4.6
+                    },
+                    {
+                        id: 'business-advisory',
+                        name: 'Business Tax Advisory',
+                        price: 200,
+                        totalOrders: 12,
+                        totalRevenue: 2400,
+                        averageRating: 4.9
+                    }
+                ];
+
+                this.services = demoServices;
+                this.displayServices();
+                this.updateMetrics();
+                console.log('✅ Fallback demo services displayed');
+            }
+
+            generateStars(rating) {
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 >= 0.5;
+                const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+                
+                return '★'.repeat(fullStars) + 
+                       (hasHalfStar ? '☆' : '') + 
+                       '☆'.repeat(emptyStars);
+            }
+
+            updateMetrics() {
+                const totalServices = this.services.length;
+
+                console.log('📊 Updating metrics - Services:', totalServices);
+
+                const elements = {
+                    totalServices: document.getElementById('totalServices')
+                };
+
+                if (elements.totalServices) {
+                    elements.totalServices.textContent = totalServices;
+                    console.log('✅ Total services updated in DOM to:', totalServices);
+                } else {
+                    console.error('❌ totalServices element not found!');
+                }
+            }
+
+            editService(serviceId) {
+                const service = this.services.find(s => s.id === serviceId);
+                if (!service) return;
+
+                alert(`Edit Service: ${service.name}\n\nPrice: ₹${service.price}\nOrders: ${service.totalOrders || 0}\nRevenue: ₹${service.totalRevenue || 0}\n\n(Demo functionality for college project)`);
+            }
+
+            viewServiceDetails(serviceId) {
+                const service = this.services.find(s => s.id === serviceId);
+                if (!service) return;
+
+                alert(`Service Analytics: ${service.name}\n\nPrice: ₹${service.price}\nTotal Orders: ${service.totalOrders || 0}\nTotal Revenue: ₹${service.totalRevenue || 0}\nAverage Rating: ${service.averageRating || 0}/5\n\n(Demo functionality for college project)`);
+            }
+
+            setupEventListeners() {
+                // Home button (no logout needed)
+                const homeBtn = document.getElementById('homeBtn');
+                if (homeBtn) {
+                    homeBtn.addEventListener('click', () => {
+                        window.location.href = 'index.html';
+                    });
+                }
+            }
+        }
+
+        // Logout function
+        function logout() {
+            // Clear all admin sessions
+            localStorage.removeItem('taxwise_admin_session');
+            localStorage.removeItem('taxwise_admin_authenticated');
+            localStorage.removeItem('taxwise_master_access');
+            localStorage.removeItem('taxwise_offline_mode');
+            
+            // Sign out from Firebase
+            firebase.auth().signOut().then(() => {
+                console.log('Admin logged out successfully');
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                // Redirect anyway
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Initialize admin services page when DOM is ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('Services page loaded - checking authentication...');
+            
+            // Wait for Firebase Auth to initialize
+            firebase.auth().onAuthStateChanged(async function(user) {
+                if (user) {
+                    console.log('User authenticated:', user.email);
+                    // Update admin info
+                    document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                    document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                    
+                    // Initialize services page
+                    window.adminServicesPage = new AdminServicesPage();
+                    await window.adminServicesPage.init();
+                } else {
+                    console.log('No authenticated user found, redirecting to login...');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+
+        // Global functions for compatibility
+        function addService() {
+            alert('Add Service functionality - Demo for college project');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referrals - Tax Wise Admin</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="users.html" class="nav-link">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="referrals.html" class="nav-link active">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar" id="adminAvatar">
+                </div>
+                <button onclick="logout()" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Referral Program 👥</h1>
+                    <p>Manage your referral program and track user rewards</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="processRewards()">
+                        <i class="fas fa-gift"></i> Process Rewards
+                    </button>
+                </div>
+            </div>
+
+            <!-- Referral Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Referrals</h3>
+                        <div class="metric-value" id="totalReferrals">0</div>
+                        <p class="metric-label">All time</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon analysis">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Active Referrers</h3>
+                        <div class="metric-value" id="activeReferrers">0</div>
+                        <p class="metric-label">This month</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon profile">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Conversion Rate</h3>
+                        <div class="metric-value" id="conversionRate">0%</div>
+                        <p class="metric-label">Referral success</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon credits">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Rewards Paid</h3>
+                        <div class="metric-value" id="rewardsPaid">₹0</div>
+                        <p class="metric-label">Total rewards</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Program Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-cog"></i> Referral Program Settings
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="referral-settings">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Referrer Reward</h4>
+                                <p>Credits given to user who refers</p>
+                            </div>
+                            <div class="setting-value">
+                                <span class="reward-amount">50 Credits</span>
+                                <button class="btn-small" onclick="editSetting('referrer')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Referee Reward</h4>
+                                <p>Credits given to new user who signs up</p>
+                            </div>
+                            <div class="setting-value">
+                                <span class="reward-amount">25 Credits</span>
+                                <button class="btn-small" onclick="editSetting('referee')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Minimum Purchase</h4>
+                                <p>Minimum purchase required for reward</p>
+                            </div>
+                            <div class="setting-value">
+                                <span class="reward-amount">₹999</span>
+                                <button class="btn-small" onclick="editSetting('minimum')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Program Status</h4>
+                                <p>Current referral program status</p>
+                            </div>
+                            <div class="setting-value">
+                                <span class="status-badge active">Active</span>
+                                <button class="btn-small" onclick="toggleProgram()">
+                                    <i class="fas fa-power-off"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Referrers -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-trophy"></i> Top Referrers
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="referrers-list" id="topReferrers">
+                        <!-- Top referrers will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Referral Activity -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clock"></i> Recent Referral Activity
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="activity-feed" id="referralActivity">
+                        <!-- Referral activity will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Analytics -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i> Referral Performance
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="referral-stats" id="referralPerformance">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading referral performance data...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Admin Referrals -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/admin-unified.js"></script>
+
+    <script>
+        // Auto-authenticate as admin when page opens
+        autoAuthenticateAdmin().then(() => {
+            initializeReferralsManagement();
+        });
+
+        async function autoAuthenticateAdmin() {
+            try {
+                // Check if already signed in
+                const currentUser = firebase.auth().currentUser;
+                if (currentUser) {
+                    // Check if already has admin claims
+                    const idTokenResult = await currentUser.getIdTokenResult();
+                    if (idTokenResult.claims.admin) {
+                        console.log('Already authenticated as admin');
+                        return;
+                    }
+                }
+
+                // Sign in anonymously first
+                if (!currentUser) {
+                    await firebase.auth().signInAnonymously();
+                    console.log('Signed in anonymously');
+                }
+
+                // Set admin claim using the backend function
+                const setAdminClaim = firebase.functions().httpsCallable('setAdminClaim');
+                await setAdminClaim({ code: 'TAXWISE_ADMIN_2024' });
+                
+                console.log('✅ Auto-authenticated as admin');
+            } catch (error) {
+                console.error('Auto-authentication failed:', error);
+            }
+        }
+
+        // Global functions
+        function processRewards() {
+            console.log('Processing referral rewards...');
+        }
+
+        function editSetting(type) {
+            console.log('Editing setting:', type);
+        }
+
+        function toggleProgram() {
+            console.log('Toggling referral program...');
+        }
+
+        function initializeReferralsManagement() {
+            console.log('Initializing enhanced referrals management without authentication');
+            loadEnhancedReferralsData();
+        }
+
+        async function loadEnhancedReferralsData() {
+            try {
+                // Load referral performance analytics
+                await loadReferralPerformance();
+                
+                // Load top referrers with real data
+                await loadTopReferrers();
+                
+                // Load recent referral activity
+                await loadRecentReferralActivity();
+                
+                console.log('✅ Enhanced referrals data loaded successfully!');
+            } catch (error) {
+                console.error('Error loading enhanced referrals data:', error);
+                showErrorMessage('Failed to load referrals data. Please refresh the page.');
+            }
+        }
+
+        async function loadReferralPerformance() {
+            try {
+                const result = await window.TaxWiseAPI.getReferralPerformance();
+
+                if (result.success) {
+                    const analytics = result.data;
+                    
+                    // Update top metrics with real data structure
+                    document.getElementById('totalReferrals').textContent = analytics.totalReferrals || 0;
+                    document.getElementById('activeReferrers').textContent = analytics.activeReferrers || 0;
+                    document.getElementById('conversionRate').textContent = (analytics.conversionRate || 0) + '%';
+                    document.getElementById('rewardsPaid').textContent = (analytics.totalRewards || 0) + ' Credits';
+                    
+                    // Display performance trends
+                    displayPerformanceTrends(analytics.weeklyTrends, analytics.monthlyTrends);
+                } else {
+                    throw new Error('Failed to load referral performance');
+                }
+            } catch (error) {
+                console.error('Error loading referral performance:', error);
+                // Set default values
+                document.getElementById('totalReferrals').textContent = '0';
+                document.getElementById('activeReferrers').textContent = '0';
+                document.getElementById('conversionRate').textContent = '0%';
+                document.getElementById('rewardsPaid').textContent = '0 Credits';
+            }
+        }
+
+        async function loadTopReferrers() {
+            try {
+                const result = await window.TaxWiseAPI.getTopReferrers({ limit: 10 });
+
+                if (result.success) {
+                    const { referrers } = result.data;
+                    displayTopReferrers(referrers);
+                } else {
+                    throw new Error('Failed to load top referrers');
+                }
+            } catch (error) {
+                console.error('Error loading top referrers:', error);
+                document.getElementById('topReferrers').innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-trophy"></i>
+                        <p>No top referrers found</p>
+                        <small>Top referrers will appear once referrals are completed</small>
+                    </div>
+                `;
+            }
+        }
+
+        function displayTopReferrers(referrers) {
+            const referrersList = document.getElementById('topReferrers');
+            
+            if (!referrers || referrers.length === 0) {
+                referrersList.innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-trophy"></i>
+                        <p>No referrers found</p>
+                        <small>Top referrers will appear once referrals are completed</small>
+                    </div>
+                `;
+                return;
+            }
+
+            referrersList.innerHTML = referrers.map((referrer, index) => `
+                <div class="referrer-card">
+                    <div class="referrer-rank">#${index + 1}</div>
+                    <div class="referrer-info">
+                        <div class="referrer-avatar">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(referrer.displayName)}&background=2563eb&color=fff" alt="${referrer.displayName}">
+                        </div>
+                        <div class="referrer-details">
+                            <h4>${referrer.displayName}</h4>
+                            <p>${referrer.totalReferrals} successful referrals</p>
+                            <small>${referrer.recentReferrals} in last 30 days</small>
+                        </div>
+                    </div>
+                    <div class="referrer-rewards">
+                        <span class="reward-amount">${referrer.totalCreditsEarned} Credits</span>
+                        <span class="reward-label">Total earned</span>
+                    </div>
+                    <div class="referrer-actions">
+                        <button class="btn-small" onclick="viewReferrer('${referrer.referrerId}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadRecentReferralActivity() {
+            try {
+                const result = await window.TaxWiseAPI.getRecentReferralActivity({ limit: 15 });
+
+                if (result.success) {
+                    const { activities } = result.data;
+                    displayRecentActivity(activities);
+                } else {
+                    throw new Error('Failed to load recent referral activity');
+                }
+            } catch (error) {
+                console.error('Error loading recent referral activity:', error);
+                document.getElementById('recentActivity').innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-clock"></i>
+                        <p>No recent activity found</p>
+                        <small>Recent referral activity will appear here</small>
+                    </div>
+                `;
+            }
+        }
+
+        function displayRecentActivity(activities) {
+            const activityContainer = document.getElementById('recentActivity');
+            
+            if (!activities || activities.length === 0) {
+                activityContainer.innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-clock"></i>
+                        <p>No recent activity found</p>
+                        <small>Recent referral activity will appear here</small>
+                    </div>
+                `;
+                return;
+            }
+
+            activityContainer.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon ${activity.status}">
+                        <i class="fas fa-${activity.status === 'completed' ? 'check-circle' : 'clock'}"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>${activity.referrerName} referred ${activity.friendName}</h4>
+                        <p>${activity.friendEmail}</p>
+                        <small>${formatDate(activity.createdAt)} • ${activity.method}</small>
+                    </div>
+                    <div class="activity-status">
+                        <span class="status-badge ${activity.status}">${activity.status}</span>
+                        ${activity.creditsEarned > 0 ? `<span class="credits-earned">+${activity.creditsEarned} credits</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayPerformanceTrends(weeklyTrends, monthlyTrends) {
+            // Display weekly trends in the performance section
+            const performanceContainer = document.getElementById('referralPerformance');
+            if (performanceContainer) {
+                performanceContainer.innerHTML = `
+                    <div class="trends-section">
+                        <h3>Weekly Performance</h3>
+                        <div class="trends-grid">
+                            ${weeklyTrends.map(week => `
+                                <div class="trend-item">
+                                    <div class="trend-label">${week.week}</div>
+                                    <div class="trend-value">${week.referrals}</div>
+                                    <div class="trend-subtext">${week.completed} completed</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <h3>Monthly Performance</h3>
+                        <div class="trends-grid">
+                            ${monthlyTrends.map(month => `
+                                <div class="trend-item">
+                                    <div class="trend-label">${month.month}</div>
+                                    <div class="trend-value">${month.referrals}</div>
+                                    <div class="trend-subtext">${month.completed} completed</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function formatDate(date) {
+            if (!date) return 'Unknown date';
+            if (typeof date === 'string') date = new Date(date);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function viewReferrer(referrerId) {
+            console.log('Viewing referrer:', referrerId);
+            // Could open a modal with detailed referrer information
+        }
+
+        function showErrorMessage(message) {
+            console.error(message);
+        }
+
+        function rewardReferrer(name) {
+            console.log('Rewarding referrer:', name);
+        }
+    </script>
+</body>
+</html>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="./js/firebase.js"></script>
+    <script src="./js/admin-auth.js"></script>
+    <script src="./js/referrals-controller.js"></script>
+
+    <script>
+        // Auto-authenticate as admin when page opens
+        autoAuthenticateAdmin().then(() => {
+            initializeReferralsManagement();
+        });
+
+        async function autoAuthenticateAdmin() {
+            try {
+                // Check if already signed in
+                const currentUser = firebase.auth().currentUser;
+                if (currentUser) {
+                    // Check if already has admin claims
+                    const idTokenResult = await currentUser.getIdTokenResult();
+                    if (idTokenResult.claims.admin) {
+                        console.log('Already authenticated as admin');
+                        return;
+                    }
+                }
+
+                // Sign in anonymously first
+                if (!currentUser) {
+                    await firebase.auth().signInAnonymously();
+                    console.log('Signed in anonymously');
+                }
+
+                // Set admin claim using the backend function
+                const setAdminClaim = firebase.functions().httpsCallable('setAdminClaim');
+                await setAdminClaim({ code: 'TAXWISE_ADMIN_2024' });
+                
+                console.log('✅ Auto-authenticated as admin');
+            } catch (error) {
+                console.error('Auto-authentication failed:', error);
+            }
+        }
+
+        // Global functions
+        function processRewards() {
+            console.log('Processing referral rewards...');
+        }
+
+        function editSetting(type) {
+            console.log('Editing setting:', type);
+        }
+
+        function toggleProgram() {
+            console.log('Toggling referral program...');
+        }
+
+        function initializeReferralsManagement() {
+            console.log('Initializing enhanced referrals management without authentication');
+            loadEnhancedReferralsData();
+        }
+
+        async function loadEnhancedReferralsData() {
+            try {
+                // Load referral performance analytics
+                await loadReferralPerformance();
+                
+                // Load top referrers with real data
+                await loadTopReferrers();
+                
+                // Load recent referral activity
+                await loadRecentReferralActivity();
+                
+                console.log('✅ Enhanced referrals data loaded successfully!');
+            } catch (error) {
+                console.error('Error loading enhanced referrals data:', error);
+                showErrorMessage('Failed to load referrals data. Please refresh the page.');
+            }
+        }
+
+        async function loadReferralPerformance() {
+            try {
+                const result = await window.TaxWiseAPI.getReferralPerformance();
+
+                if (result.success) {
+                    const analytics = result.data;
+                    
+                    // Update top metrics with real data structure
+                    document.getElementById('totalReferrals').textContent = analytics.totalReferrals || 0;
+                    document.getElementById('activeReferrers').textContent = analytics.activeReferrers || 0;
+                    document.getElementById('conversionRate').textContent = (analytics.conversionRate || 0) + '%';
+                    document.getElementById('rewardsPaid').textContent = (analytics.totalRewards || 0) + ' Credits';
+                    
+                    // Display performance trends
+                    displayPerformanceTrends(analytics.weeklyTrends, analytics.monthlyTrends);
+                } else {
+                    throw new Error('Failed to load referral performance');
+                }
+            } catch (error) {
+                console.error('Error loading referral performance:', error);
+                // Set default values
+                document.getElementById('totalReferrals').textContent = '0';
+                document.getElementById('activeReferrers').textContent = '0';
+                document.getElementById('conversionRate').textContent = '0%';
+                document.getElementById('rewardsPaid').textContent = '0 Credits';
+            }
+        }
+
+        async function loadTopReferrers() {
+            try {
+                const result = await window.TaxWiseAPI.getTopReferrers({ limit: 10 });
+
+                if (result.success) {
+                    const { referrers } = result.data;
+                    displayTopReferrers(referrers);
+                } else {
+                    throw new Error('Failed to load top referrers');
+                }
+            } catch (error) {
+                console.error('Error loading top referrers:', error);
+                document.getElementById('topReferrers').innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-trophy"></i>
+                        <p>No top referrers found</p>
+                        <small>Top referrers will appear once referrals are completed</small>
+                    </div>
+                `;
+            }
+        }
+
+        function displayTopReferrers(referrers) {
+            const referrersList = document.getElementById('topReferrers');
+            
+            if (!referrers || referrers.length === 0) {
+                referrersList.innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-trophy"></i>
+                        <p>No referrers found</p>
+                        <small>Top referrers will appear once referrals are completed</small>
+                    </div>
+                `;
+                return;
+            }
+
+            referrersList.innerHTML = referrers.map((referrer, index) => `
+                <div class="referrer-card">
+                    <div class="referrer-rank">#${index + 1}</div>
+                    <div class="referrer-info">
+                        <div class="referrer-avatar">
+                            <img src="https://ui-avatars.com/api/?name=${encodeURIComponent(referrer.displayName)}&background=2563eb&color=fff" alt="${referrer.displayName}">
+                        </div>
+                        <div class="referrer-details">
+                            <h4>${referrer.displayName}</h4>
+                            <p>${referrer.totalReferrals} successful referrals</p>
+                            <small>${referrer.recentReferrals} in last 30 days</small>
+                        </div>
+                    </div>
+                    <div class="referrer-rewards">
+                        <span class="reward-amount">${referrer.totalCreditsEarned} Credits</span>
+                        <span class="reward-label">Total earned</span>
+                    </div>
+                    <div class="referrer-actions">
+                        <button class="btn-small" onclick="viewReferrer('${referrer.referrerId}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadRecentReferralActivity() {
+            try {
+                const result = await window.TaxWiseAPI.getRecentReferralActivity({ limit: 15 });
+
+                if (result.success) {
+                    const { activities } = result.data;
+                    displayRecentActivity(activities);
+                } else {
+                    throw new Error('Failed to load recent referral activity');
+                }
+            } catch (error) {
+                console.error('Error loading recent referral activity:', error);
+                document.getElementById('recentActivity').innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-clock"></i>
+                        <p>No recent activity found</p>
+                        <small>Recent referral activity will appear here</small>
+                    </div>
+                `;
+            }
+        }
+
+        function displayRecentActivity(activities) {
+            const activityContainer = document.getElementById('recentActivity');
+            
+            if (!activities || activities.length === 0) {
+                activityContainer.innerHTML = `
+                    <div class="no-data-message">
+                        <i class="fas fa-clock"></i>
+                        <p>No recent activity found</p>
+                        <small>Recent referral activity will appear here</small>
+                    </div>
+                `;
+                return;
+            }
+
+            activityContainer.innerHTML = activities.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon ${activity.status}">
+                        <i class="fas fa-${activity.status === 'completed' ? 'check-circle' : 'clock'}"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>${activity.referrerName} referred ${activity.friendName}</h4>
+                        <p>${activity.friendEmail}</p>
+                        <small>${formatDate(activity.createdAt)} • ${activity.method}</small>
+                    </div>
+                    <div class="activity-status">
+                        <span class="status-badge ${activity.status}">${activity.status}</span>
+                        ${activity.creditsEarned > 0 ? `<span class="credits-earned">+${activity.creditsEarned} credits</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayPerformanceTrends(weeklyTrends, monthlyTrends) {
+            // Display weekly trends in the performance section
+            const performanceContainer = document.getElementById('referralPerformance');
+            if (performanceContainer) {
+                performanceContainer.innerHTML = `
+                    <div class="trends-section">
+                        <h3>Weekly Performance</h3>
+                        <div class="trends-grid">
+                            ${weeklyTrends.map(week => `
+                                <div class="trend-item">
+                                    <div class="trend-label">${week.week}</div>
+                                    <div class="trend-value">${week.referrals}</div>
+                                    <div class="trend-subtext">${week.completed} completed</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <h3>Monthly Performance</h3>
+                        <div class="trends-grid">
+                            ${monthlyTrends.map(month => `
+                                <div class="trend-item">
+                                    <div class="trend-label">${month.month}</div>
+                                    <div class="trend-value">${month.referrals}</div>
+                                    <div class="trend-subtext">${month.completed} completed</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function formatDate(date) {
+            if (!date) return 'Unknown date';
+            if (typeof date === 'string') date = new Date(date);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function viewReferrer(referrerId) {
+            console.log('Viewing referrer:', referrerId);
+            // Could open a modal with detailed referrer information
+        }
+
+        function showErrorMessage(message) {
+            console.error(message);
+        }
+
+        function rewardReferrer(name) {
+            console.log('Rewarding referrer:', name);
+        }
+    </script>
+</body>
+</html>

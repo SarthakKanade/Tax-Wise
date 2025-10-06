@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="services.html" class="nav-link active">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="documents.html" class="nav-link">
+                        <i class="fas fa-folder"></i> Documents
+                    </a>
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i> Credits
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-users"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                </div>
+                <button id="logoutBtn" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Services Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Services Header -->
+            <div class="services-header">
+                <div class="header-content">
+                    <h1>Tax Services Marketplace</h1>
+                    <p>Professional tax services powered by credits. Choose what you need, when you need it.</p>
+                </div>
+                <div class="credit-display">
+                    <div class="credit-balance">
+                        <i class="fas fa-coins"></i>
+                        <span class="balance-label">Available Credits</span>
+                        <span class="balance-amount" id="creditBalance">0</span>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='transactions.html'">
+                        <i class="fas fa-plus"></i> Buy Credits
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service Categories -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-th-large"></i> Service Categories
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="category-grid">
+                        <div class="category-card" onclick="filterServices('consultation')">
+                            <div class="category-icon consultation">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3>Tax Consultation</h3>
+                            <p>Expert advice from certified tax professionals</p>
+                            <span class="service-count" id="consultationCount">0 services</span>
+                        </div>
+                        <div class="category-card" onclick="filterServices('analysis')">
+                            <div class="category-icon analysis">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h3>Tax Analysis</h3>
+                            <p>Comprehensive tax optimization reports</p>
+                            <span class="service-count" id="analysisCount">0 services</span>
+                        </div>
+                        <div class="category-card" onclick="filterServices('filing')">
+                            <div class="category-icon filing">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <h3>Tax Filing</h3>
+                            <p>Complete tax return preparation and submission</p>
+                            <span class="service-count" id="filingCount">0 services</span>
+                        </div>
+                        <div class="category-card" onclick="filterServices('planning')">
+                            <div class="category-icon planning">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Tax Planning</h3>
+                            <p>Strategic planning for future tax optimization</p>
+                            <span class="service-count" id="planningCount">0 services</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Filters -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-shopping-cart"></i> Available Services
+                    </h2>
+                    <div class="service-filters">
+                        <button class="filter-btn active" onclick="filterServices('all')">All Services</button>
+                        <button class="filter-btn" onclick="filterServices('consultation')">Consultation</button>
+                        <button class="filter-btn" onclick="filterServices('analysis')">Analysis</button>
+                        <button class="filter-btn" onclick="filterServices('filing')">Filing</button>
+                        <button class="filter-btn" onclick="filterServices('planning')">Planning</button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="services-grid" id="servicesGrid">
+                        <!-- Services will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Purchased Services -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-check-circle"></i> My Purchased Services
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="purchased-services" id="purchasedServices">
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>No services purchased yet</h3>
+                            <p>Browse our marketplace and purchase services to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Service Purchase Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Service Purchase</h2>
+                <button class="modal-close" onclick="closePurchaseModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="service-preview" id="servicePreview">
+                    <!-- Service details will be loaded here -->
+                </div>
+                <div class="purchase-summary">
+                    <div class="summary-row">
+                        <span>Service Cost:</span>
+                        <span class="cost-amount" id="serviceCost">0 Credits</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Current Balance:</span>
+                        <span class="balance-amount" id="currentBalance">0 Credits</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Balance After Purchase:</span>
+                        <span class="remaining-amount" id="remainingBalance">0 Credits</span>
+                    </div>
+                </div>
+                <div class="purchase-actions">
+                    <button class="btn-secondary" onclick="closePurchaseModal()">Cancel</button>
+                    <button class="btn-primary" id="confirmPurchaseBtn" onclick="confirmPurchase()">
+                        <i class="fas fa-shopping-cart"></i> Confirm Purchase
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="serviceModalTitle">Service Details</h2>
+                <button class="modal-close" onclick="closeServiceModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="service-details" id="serviceDetails">
+                    <!-- Service details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Rate Service</h2>
+                <button class="modal-close" onclick="closeRatingModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="rating-service-info" id="ratingServiceInfo">
+                    <!-- Service info will be loaded here -->
+                </div>
+                <div class="rating-section">
+                    <h3>How would you rate this service?</h3>
+                    <div class="star-rating" id="starRating">
+                        <i class="far fa-star" data-rating="1"></i>
+                        <i class="far fa-star" data-rating="2"></i>
+                        <i class="far fa-star" data-rating="3"></i>
+                        <i class="far fa-star" data-rating="4"></i>
+                        <i class="far fa-star" data-rating="5"></i>
+                    </div>
+                    <div class="rating-text" id="ratingText">Click stars to rate</div>
+                </div>
+                <div class="feedback-section">
+                    <h3>Additional Feedback (Optional)</h3>
+                    <textarea id="feedbackText" placeholder="Share your experience with this service..." rows="4"></textarea>
+                </div>
+                <div class="rating-actions">
+                    <button class="btn-secondary" onclick="closeRatingModal()">Cancel</button>
+                    <button class="btn-primary" id="submitRatingBtn" onclick="submitRating()" disabled>
+                        <i class="fas fa-star"></i> Submit Rating
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Services -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/dashboard-unified.js"></script>
+
+    <script>
+        // Services page functionality using unified API
+        class ServicesPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.services = [];
+                this.userBalance = 0;
+            }
+
+            async init() {
+                if (!this.api.isAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                await this.loadServices();
+                await this.loadCreditBalance();
+            }
+
+            async loadServices() {
+                try {
+                    const result = await this.api.getAvailableServices();
+                    if (result.success) {
+                        this.services = result.services;
+                        this.displayServices();
+                    }
+                } catch (error) {
+                    console.error('Error loading services:', error);
+                }
+            }
+
+            async loadCreditBalance() {
+                try {
+                    const result = await this.api.getCreditBalance();
+                    if (result.success) {
+                        this.userBalance = result.balance;
+                        const balanceElement = document.getElementById('creditBalance');
+                        if (balanceElement) {
+                            balanceElement.textContent = this.userBalance;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading balance:', error);
+                }
+            }
+
+            displayServices() {
+                const container = document.getElementById('servicesContainer');
+                if (!container) return;
+
+                if (this.services.length === 0) {
+                    container.innerHTML = '<p>No services available at the moment.</p>';
+                    return;
+                }
+
+                const servicesHTML = this.services.map(service => `
+                    <div class="service-card">
+                        <h3>${service.name || 'Service'}</h3>
+                        <p>${service.description || 'Professional service'}</p>
+                        <div class="service-price">${service.creditCost || 50} Credits</div>
+                        <button onclick="servicesPage.purchaseService('${service.id}', '${service.name}', ${service.creditCost || 50})" 
+                                class="btn btn-primary">
+                            Purchase Service
+                        </button>
+                    </div>
+                `).join('');
+
+                container.innerHTML = servicesHTML;
+            }
+
+            async purchaseService(serviceId, serviceName, creditCost) {
+                if (this.userBalance < creditCost) {
+                    alert('Insufficient credits. Please purchase more credits.');
+                    return;
+                }
+
+                try {
+                    const result = await this.api.purchaseService({
+                        serviceId,
+                        serviceName,
+                        creditCost
+                    });
+
+                    if (result.success) {
+                        alert('Service purchased successfully!');
+                        await this.loadCreditBalance(); // Refresh balance
+                    } else {
+                        alert('Failed to purchase service.');
+                    }
+                } catch (error) {
+                    console.error('Error purchasing service:', error);
+                    alert('Error purchasing service.');
+                }
+            }
+        }
+
+        // Initialize services page
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.servicesPage = new ServicesPage();
+            await window.servicesPage.init();
+        });
+
+        // Logout function
+        function logout() {
+            if (window.TaxWiseAPI) {
+                window.TaxWiseAPI.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

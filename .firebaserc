@@ -1,0 +1,16 @@
+{
+  "projects": {},
+  "targets": {
+    "taxwise-964ef": {
+      "hosting": {
+        "admin": [
+          "taxwise-admin"
+        ],
+        "user": [
+          "taxwise-user"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

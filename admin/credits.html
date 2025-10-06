@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Management - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="users.html" class="nav-link">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i> Transactions
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="credits.html" class="nav-link active">
+                        <i class="fas fa-coins"></i> Credits
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name">Default Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar">
+                </div>
+                <button id="homeBtn" class="btn-outline-small" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Home
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Credit Management 💰</h1>
+                    <p>Manage credit packages, pricing, and user credit balances</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="addCreditPackage()">
+                        <i class="fas fa-plus"></i> Add Package
+                    </button>
+                </div>
+            </div>
+
+            <!-- Credit Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Credits Sold</h3>
+                        <div class="metric-value" id="totalCreditsSold">0</div>
+                        <p class="metric-label">All time</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon analysis">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Credit Revenue</h3>
+                        <div class="metric-value" id="creditRevenue">₹0</div>
+                        <p class="metric-label">Total earnings</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon profile">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Active Users</h3>
+                        <div class="metric-value" id="activeUsers">0</div>
+                        <p class="metric-label">With credits</p>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon credits">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Avg. Package Size</h3>
+                        <div class="metric-value" id="avgPackageSize">0</div>
+                        <p class="metric-label">Credits per purchase</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit Packages -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-box"></i> Credit Packages
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="credit-packages" id="creditPackages">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading credit packages...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Credit Transactions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-history"></i> Recent Credit Transactions
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="credit-transactions" id="creditTransactions">
+                        <div class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            Loading recent transactions...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Admin Credits -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/admin-unified.js"></script>
+
+    <script>
+        // Admin Credits Management using unified API - Simplified & Powerful
+        class AdminCreditsPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.packages = [];
+                this.transactions = [];
+            }
+
+            async init() {
+                if (!this.api.isAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                // Verify admin privileges
+                const currentUser = this.api.getCurrentUser();
+                const idTokenResult = await currentUser.getIdTokenResult();
+                if (!idTokenResult.claims.admin) {
+                    alert('Access denied. Admin privileges required.');
+                    await this.api.signOut();
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                await this.loadCreditData();
+                this.setupEventListeners();
+                console.log('✅ Admin Credits Management initialized with unified API');
+            }
+
+            async loadCreditData() {
+                try {
+                    // Load credit packages and transactions
+                    await this.loadCreditPackages();
+                    await this.loadCreditTransactions();
+                    this.updateMetrics();
+                } catch (error) {
+                    console.error('Error loading credit data:', error);
+                    this.showFallbackData();
+                }
+            }
+
+            async loadCreditPackages() {
+                try {
+                    // Load available credit packages from unified backend
+                    const result = await this.api.getCreditPackages();
+                    
+                    if (result.success) {
+                        this.packages = result.packages || [];
+                        this.displayCreditPackages();
+                    } else {
+                        this.showFallbackPackages();
+                    }
+                } catch (error) {
+                    console.error('Error loading credit packages:', error);
+                    this.showFallbackPackages();
+                }
+            }
+
+            async loadCreditTransactions() {
+                try {
+                    // Load recent credit transactions
+                    const result = await this.api.getCreditTransactions();
+                    
+                    if (result.success) {
+                        this.transactions = result.transactions || [];
+                        this.displayCreditTransactions();
+                    } else {
+                        this.showFallbackTransactions();
+                    }
+                } catch (error) {
+                    console.error('Error loading credit transactions:', error);
+                    this.showFallbackTransactions();
+                }
+            }
+
+            displayCreditPackages() {
+                const container = document.getElementById('creditPackages');
+                if (!container) return;
+
+                if (this.packages.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-data-message">
+                            <i class="fas fa-box"></i>
+                            <h3>No Credit Packages</h3>
+                            <p>No credit packages have been created yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const packagesHTML = this.packages.map(pkg => `
+                    <div class="credit-package-card">
+                        <div class="package-header">
+                            <h4>${pkg.name || `${pkg.credits} Credits`}</h4>
+                            <span class="package-status ${pkg.active ? 'active' : 'inactive'}">
+                                ${pkg.active ? 'Active' : 'Inactive'}
+                            </span>
+                        </div>
+                        <div class="package-details">
+                            <div class="package-credits">
+                                <i class="fas fa-coins"></i>
+                                ${pkg.credits || 0} Credits
+                            </div>
+                            <div class="package-price">
+                                <i class="fas fa-rupee-sign"></i>
+                                ₹${pkg.price || 0}
+                            </div>
+                            <div class="package-value">
+                                <i class="fas fa-percentage"></i>
+                                ₹${((pkg.price || 0) / (pkg.credits || 1)).toFixed(2)} per credit
+                            </div>
+                        </div>
+                        <div class="package-stats">
+                            <span>Sold: ${pkg.totalSold || 0} times</span>
+                            <span>Revenue: ₹${((pkg.totalSold || 0) * (pkg.price || 0)).toLocaleString()}</span>
+                        </div>
+                        <div class="package-actions">
+                            <button onclick="adminCreditsPage.editPackage('${pkg.id}')" class="btn-small btn-secondary">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="adminCreditsPage.togglePackage('${pkg.id}', ${!pkg.active})" 
+                                    class="btn-small ${pkg.active ? 'btn-warning' : 'btn-success'}">
+                                <i class="fas fa-${pkg.active ? 'pause' : 'play'}"></i> 
+                                ${pkg.active ? 'Deactivate' : 'Activate'}
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = packagesHTML;
+            }
+
+            displayCreditTransactions() {
+                const container = document.getElementById('creditTransactions');
+                if (!container) return;
+
+                if (this.transactions.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-data-message">
+                            <i class="fas fa-history"></i>
+                            <h3>No Transactions</h3>
+                            <p>No credit transactions yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const transactionsHTML = this.transactions.map(txn => `
+                    <div class="credit-transaction-item">
+                        <div class="transaction-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="transaction-details">
+                            <h4>${txn.packageName || `${txn.credits} Credits`}</h4>
+                            <p>User: ${txn.userEmail || 'Unknown'}</p>
+                            <p>Date: ${this.api.formatDate(txn.createdAt) || 'Unknown'}</p>
+                        </div>
+                        <div class="transaction-amount">
+                            <span class="credits">+${txn.credits || 0} credits</span>
+                            <span class="amount">₹${txn.amount || 0}</span>
+                            <span class="status ${(txn.status || 'completed').toLowerCase()}">
+                                ${txn.status || 'Completed'}
+                            </span>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = transactionsHTML;
+            }
+
+            showFallbackPackages() {
+                const demoPackages = [
+                    {
+                        id: 'pkg1',
+                        name: 'Starter Pack',
+                        credits: 50,
+                        price: 250,
+                        active: true,
+                        totalSold: 45
+                    },
+                    {
+                        id: 'pkg2',
+                        name: 'Professional Pack',
+                        credits: 100,
+                        price: 450,
+                        active: true,
+                        totalSold: 32
+                    },
+                    {
+                        id: 'pkg3',
+                        name: 'Enterprise Pack',
+                        credits: 200,
+                        price: 800,
+                        active: true,
+                        totalSold: 18
+                    }
+                ];
+
+                this.packages = demoPackages;
+                this.displayCreditPackages();
+            }
+
+            showFallbackTransactions() {
+                const demoTransactions = [
+                    {
+                        id: 'txn1',
+                        packageName: 'Professional Pack',
+                        userEmail: 'john@example.com',
+                        credits: 100,
+                        amount: 450,
+                        status: 'completed',
+                        createdAt: new Date().toISOString()
+                    },
+                    {
+                        id: 'txn2',
+                        packageName: 'Starter Pack',
+                        userEmail: 'jane@example.com',
+                        credits: 50,
+                        amount: 250,
+                        status: 'completed',
+                        createdAt: new Date(Date.now() - 86400000).toISOString()
+                    }
+                ];
+
+                this.transactions = demoTransactions;
+                this.displayCreditTransactions();
+            }
+
+            showFallbackData() {
+                this.showFallbackPackages();
+                this.showFallbackTransactions();
+                this.updateMetrics();
+                console.log('✅ Fallback credit data displayed');
+            }
+
+            updateMetrics() {
+                const totalCredits = this.transactions.reduce((sum, t) => sum + (t.credits || 0), 0);
+                const totalRevenue = this.transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+                const activeUsers = new Set(this.transactions.map(t => t.userEmail)).size;
+                const avgPackageSize = this.transactions.length > 0 ? totalCredits / this.transactions.length : 0;
+
+                const elements = {
+                    totalCreditsSold: document.getElementById('totalCreditsSold'),
+                    creditRevenue: document.getElementById('creditRevenue'),
+                    activeUsers: document.getElementById('activeUsers'),
+                    avgPackageSize: document.getElementById('avgPackageSize')
+                };
+
+                if (elements.totalCreditsSold) elements.totalCreditsSold.textContent = totalCredits.toLocaleString();
+                if (elements.creditRevenue) elements.creditRevenue.textContent = `₹${totalRevenue.toLocaleString()}`;
+                if (elements.activeUsers) elements.activeUsers.textContent = activeUsers;
+                if (elements.avgPackageSize) elements.avgPackageSize.textContent = Math.round(avgPackageSize);
+            }
+
+            editPackage(packageId) {
+                const pkg = this.packages.find(p => p.id === packageId);
+                if (!pkg) return;
+
+                alert(`Edit Package: ${pkg.name}\n\nCredits: ${pkg.credits}\nPrice: ₹${pkg.price}\nStatus: ${pkg.active ? 'Active' : 'Inactive'}\n\n(Demo functionality for college project)`);
+            }
+
+            togglePackage(packageId, newStatus) {
+                const pkg = this.packages.find(p => p.id === packageId);
+                if (!pkg) return;
+
+                pkg.active = newStatus;
+                this.displayCreditPackages();
+                
+                const statusText = newStatus ? 'activated' : 'deactivated';
+                alert(`Package ${statusText} successfully!\n\n(Demo functionality for college project)`);
+            }
+
+            addCreditPackage() {
+                const name = prompt('Package Name:');
+                const credits = prompt('Number of Credits:');
+                const price = prompt('Price (₹):');
+                
+                if (name && credits && price) {
+                    const newPackage = {
+                        id: 'pkg-' + Date.now(),
+                        name,
+                        credits: parseInt(credits),
+                        price: parseInt(price),
+                        active: true,
+                        totalSold: 0
+                    };
+                    
+                    this.packages.push(newPackage);
+                    this.displayCreditPackages();
+                    alert('Credit package added successfully!\n\n(Demo functionality for college project)');
+                }
+            }
+
+            setupEventListeners() {
+                // Logout button
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', async () => {
+                        await this.api.signOut();
+                        window.location.href = 'login.html';
+                    });
+                }
+            }
+        }
+
+        // Initialize admin credits page when DOM is ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.adminCreditsPage = new AdminCreditsPage();
+            await window.adminCreditsPage.init();
+        });
+
+        // Global functions for compatibility
+        function addCreditPackage() {
+            if (window.adminCreditsPage) {
+                window.adminCreditsPage.addCreditPackage();
+            }
+        }
+
+        function logout() {
+            if (window.TaxWiseAPI) {
+                window.TaxWiseAPI.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

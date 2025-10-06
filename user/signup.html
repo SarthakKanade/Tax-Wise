@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tax Wise</title>
+    <meta http-equiv="refresh" content="0; url=signup-simple.html">
+    <script>window.location.replace('signup-simple.html');</script>
+    <noscript><meta http-equiv="refresh" content="0; url=signup-simple.html"></noscript>
+    <link rel="stylesheet" href="../css/taxwise-simple.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            margin: 0;
+        }
+        
+        .signup-container {
+            max-width: 500px;
+            width: 100%;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+        
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .signup-title {
+            color: #1e40af;
+            margin: 0 0 0.5rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        
+        .signup-subtitle {
+            color: #6b7280;
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .btn:hover {
+            background: #2563eb;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+        
+        .text-sm {
+            font-size: 0.875rem;
+        }
+        
+        .text-blue-600 {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .text-blue-600:hover {
+            text-decoration: underline;
+        }
+        
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .strength-meter {
+            height: 100%;
+            width: 0%;
+            background: #ef4444;
+            transition: width 0.3s, background 0.3s;
+        }
+        
+        .password-requirements {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+        
+        .requirement i {
+            margin-right: 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        .requirement.valid {
+            color: #10b981;
+        }
+        
+        .requirement.valid i {
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-header">
+            <h1 class="signup-title">Create Account</h1>
+            <p class="signup-subtitle">Join Tax Wise and optimize your taxes</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" id="firstName" class="form-input" placeholder="John" required>
+                    <div id="firstNameError" class="error-message">Please enter your first name</div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" id="lastName" class="form-input" placeholder="Doe" required>
+                    <div id="lastNameError" class="error-message">Please enter your last name</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="john@example.com" required>
+                <div id="emailError" class="error-message">Please enter a valid email address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-input" placeholder="Create a strong password" required>
+                <div class="password-strength">
+                    <div class="strength-meter" id="passwordStrength"></div>
+                </div>
+                <div class="password-requirements">
+                    <div class="requirement" id="lengthReq">
+                        <i class="fas fa-circle"></i>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="requirement" id="numberReq">
+                        <i class="fas fa-circle"></i>
+                        <span>At least 1 number</span>
+                    </div>
+                    <div class="requirement" id="specialReq">
+                        <i class="fas fa-circle"></i>
+                        <span>At least 1 special character</span>
+                    </div>
+                </div>
+                <div id="passwordError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm your password" required>
+                <div id="confirmPasswordError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <div class="form-check">
+                    <input type="checkbox" id="terms" class="form-checkbox" required>
+                    <label for="terms" class="text-sm">
+                        I agree to the <a href="terms.html" class="text-blue-600">Terms of Service</a> and 
+                        <a href="privacy.html" class="text-blue-600">Privacy Policy</a>
+                    </label>
+                </div>
+                <div id="termsError" class="error-message">You must agree to the terms and conditions</div>
+            </div>
+            
+            <button type="submit" class="btn">Create Account</button>
+            
+            <div class="text-center mt-4 text-sm text-gray-600">
+                Already have an account? <a href="login.html" class="text-blue-600">Sign in</a>
+            </div>
+
+                <div class="auth-form-group">
+                    <label for="email">Email Address</label>
+                    <div class="auth-input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" class="auth-input" placeholder="john@example.com" required>
+                    </div>
+                    <div id="emailError" class="auth-error"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+                    <div class="auth-input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="auth-input" placeholder="Create a strong password" required>
+                    </div>
+                    <div id="passwordError" class="auth-error"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="auth-input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" class="auth-input" placeholder="+91 9876543210" required>
+                    </div>
+                    <div id="phoneError" class="auth-error"></div>
+                </div>
+
+                <button type="submit" class="auth-btn" id="signupBtn">
+                    <span class="btn-text">Send OTP</span>
+                    <span class="btn-loader" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Sending OTP...
+                    </span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="login.html">Already have an account? Sign in</a>
+            </div>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div id="step2" class="auth-step">
+            <button class="auth-back-btn" onclick="backToStep1()">
+                <i class="fas fa-arrow-left"></i> Back
+            </button>
+            
+            <div class="auth-header">
+                <div class="auth-badge">
+                    <i class="fas fa-shield-alt"></i> Verification
+                </div>
+                <h1 class="auth-title">Verify Phone</h1>
+                <p class="auth-subtitle">We sent a code to <span id="displayPhone"></span></p>
+            </div>
+
+            <form id="otpForm">
+                <div class="auth-form-group">
+                    <label>Enter 6-digit code</label>
+                    <div class="auth-otp-inputs">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="0">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="1">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="2">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="3">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="4">
+                        <input type="text" class="auth-otp-input" maxlength="1" data-index="5">
+                    </div>
+                    <div id="otpError" class="auth-error"></div>
+                </div>
+
+                <button type="submit" class="auth-btn" id="verifyOtpBtn">
+                    <span class="btn-text">Verify & Create Account</span>
+                    <span class="btn-loader" style="display: none;">
+                        <i class="fas fa-spinner fa-spin"></i> Creating Account...
+                    </span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="#" onclick="resendOtp()">Didn't receive code? Resend</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        
+        // Initialize Firestore
+        const db = firebase.firestore();
+        
+        // DOM Elements
+        const signupForm = document.getElementById('signupForm');
+        const firstNameInput = document.getElementById('firstName');
+        const lastNameInput = document.getElementById('lastName');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const termsCheckbox = document.getElementById('terms');
+        
+        // Error elements
+        const firstNameError = document.getElementById('firstNameError');
+        const lastNameError = document.getElementById('lastNameError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const termsError = document.getElementById('termsError');
+        
+        // Password strength elements
+        const passwordStrength = document.getElementById('passwordStrength');
+        const lengthReq = document.getElementById('lengthReq');
+        const numberReq = document.getElementById('numberReq');
+        const specialReq = document.getElementById('specialReq');
+        
+        // Show error message
+        function showError(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+        
+        // Hide error message
+        function hideError(element) {
+            element.style.display = 'none';
+        }
+        
+        // Validate email format
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+        
+        // Check password strength
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            let requirements = {
+                hasLength: false,
+                hasNumber: false,
+                hasSpecial: false
+            };
+            
+            // Check length
+            if (password.length >= 8) {
+                strength += 33;
+                requirements.hasLength = true;
+            }
+            
+            // Check for numbers
+            if (/\d/.test(password)) {
+                strength += 33;
+                requirements.hasNumber = true;
+            }
+            
+            // Check for special characters
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                strength += 34;
+                requirements.hasSpecial = true;
+            }
+            
+            // Update UI
+            updatePasswordStrength(strength, requirements);
+            
+            return requirements;
+        }
+        
+        // Update password strength UI
+        function updatePasswordStrength(strength, requirements) {
+            // Update strength meter
+            passwordStrength.style.width = `${strength}%`;
+            
+            // Update color based on strength
+            if (strength < 50) {
+                passwordStrength.style.background = '#ef4444'; // Red
+            } else if (strength < 80) {
+                passwordStrength.style.background = '#f59e0b'; // Yellow
+            } else {
+                passwordStrength.style.background = '#10b981'; // Green
+            }
+            
+            // Update requirement indicators
+            if (requirements.hasLength) {
+                lengthReq.classList.add('valid');
+                lengthReq.innerHTML = '<i class="fas fa-check"></i><span>At least 8 characters</span>';
+            } else {
+                lengthReq.classList.remove('valid');
+                lengthReq.innerHTML = '<i class="fas fa-circle"></i><span>At least 8 characters</span>';
+            }
+            
+            if (requirements.hasNumber) {
+                numberReq.classList.add('valid');
+                numberReq.innerHTML = '<i class="fas fa-check"></i><span>At least 1 number</span>';
+            } else {
+                numberReq.classList.remove('valid');
+                numberReq.innerHTML = '<i class="fas fa-circle"></i><span>At least 1 number</span>';
+            }
+            
+            if (requirements.hasSpecial) {
+                specialReq.classList.add('valid');
+                specialReq.innerHTML = '<i class="fas fa-check"></i><span>At least 1 special character</span>';
+            } else {
+                specialReq.classList.remove('valid');
+                specialReq.innerHTML = '<i class="fas fa-circle"></i><span>At least 1 special character</span>';
+            }
+        }
+        
+        // Password input event listener
+        passwordInput.addEventListener('input', (e) => {
+            const password = e.target.value;
+            if (password) {
+                checkPasswordStrength(password);
+            } else {
+                passwordStrength.style.width = '0%';
+            }
+        });
+        
+        // Form submission
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            hideError(firstNameError);
+            hideError(lastNameError);
+            hideError(emailError);
+            hideError(passwordError);
+            hideError(confirmPasswordError);
+            hideError(termsError);
+            
+            // Get form values
+            const firstName = firstNameInput.value.trim();
+            const lastName = lastNameInput.value.trim();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            const termsAccepted = termsCheckbox.checked;
+            
+            // Validate form
+            let isValid = true;
+            
+            if (!firstName) {
+                showError(firstNameError, 'First name is required');
+                isValid = false;
+            }
+            
+            if (!lastName) {
+                showError(lastNameError, 'Last name is required');
+                isValid = false;
+            }
+            
+            if (!email) {
+                showError(emailError, 'Email is required');
+                isValid = false;
+            } else if (!isValidEmail(email)) {
+                showError(emailError, 'Please enter a valid email');
+                isValid = false;
+            }
+            
+            const passwordRequirements = checkPasswordStrength(password);
+            if (!password) {
+                showError(passwordError, 'Password is required');
+                isValid = false;
+            } else if (password.length < 8) {
+                showError(passwordError, 'Password must be at least 8 characters long');
+                isValid = false;
+            } else if (!passwordRequirements.hasNumber) {
+                showError(passwordError, 'Password must contain at least 1 number');
+                isValid = false;
+            } else if (!passwordRequirements.hasSpecial) {
+                showError(passwordError, 'Password must contain at least 1 special character');
+                isValid = false;
+            }
+            
+            if (password !== confirmPassword) {
+                showError(confirmPasswordError, 'Passwords do not match');
+                isValid = false;
+            }
+            
+            if (!termsAccepted) {
+                showError(termsError, 'You must agree to the terms and conditions');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Disable submit button
+            const submitButton = signupForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Creating Account...';
+            
+            try {
+                // Create user with email and password
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Save additional user data to Firestore
+                await db.collection('users').doc(user.uid).set({
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: email,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    role: 'user',
+                    credits: 0
+                });
+                
+                // Send email verification
+                await user.sendEmailVerification({
+                    url: window.location.origin + '/user/dashboard.html'
+                });
+                
+                // Redirect to dashboard
+                window.location.href = 'verification-sent.html';
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                
+                // Handle errors
+                let errorMessage = 'Signup failed. Please try again.';
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'An account with this email already exists.';
+                    showError(emailError, errorMessage);
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password is too weak. Please choose a stronger password.';
+                    showError(passwordError, errorMessage);
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'The email address is not valid.';
+                    showError(emailError, errorMessage);
+                } else {
+                    showError(passwordError, errorMessage);
+                }
+                
+                // Re-enable submit button
+                submitButton.disabled = false;
+                submitButton.textContent = 'Create Account';
+            }
+        });
+        
+        // Check if user is already logged in
+        firebase.auth().onAuthStateChanged((user) => {
+            if (user) {
+                // User is signed in, redirect to dashboard
+                window.location.href = 'dashboard.html';
+            }
+        });
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR",
+            databaseURL: "https://taxwise-964ef-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        window.fb = {
+            auth: firebase.auth(),
+            firestore: firebase.firestore(),
+            functions: firebase.functions()
+        };
+
+        let recaptchaVerifier, confirmationResult, userDetails = {};
+
+        // Simple utility functions
+        function showError(msg, elementId) {
+            const errorEl = document.getElementById(elementId);
+            if (errorEl) {
+                errorEl.textContent = msg;
+                errorEl.style.display = 'block';
+            }
+        }
+
+        function hideError(elementId) {
+            const errorEl = document.getElementById(elementId);
+            if (errorEl) errorEl.style.display = 'none';
+        }
+
+        function moveToNext(current, nextId) {
+            document.getElementById(current).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validatePhone(phone) {
+            const cleaned = phone.replace(/\D/g, '');
+            return cleaned.length >= 10;
+        }
+
+        // Initialize reCAPTCHA
+        window.addEventListener('load', () => {
+            recaptchaVerifier = new firebase.auth.RecaptchaVerifier('signupBtn', {
+                'size': 'invisible'
+            });
+        });
+
+        // Step 1: Send OTP
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const phone = document.getElementById('phone').value.trim();
+            
+            // Clear errors
+            hideError('fullNameError');
+            hideError('emailError');
+            hideError('passwordError');
+            hideError('phoneError');
+            
+            // Simple validation
+            if (!fullName) {
+                showError('Please enter your full name', 'fullNameError');
+                return;
+            }
+            if (!validateEmail(email)) {
+                showError('Please enter a valid email address', 'emailError');
+                return;
+            }
+            if (password.length < 6) {
+                showError('Password must be at least 6 characters', 'passwordError');
+                return;
+            }
+            if (!validatePhone(phone)) {
+                showError('Please enter a valid phone number', 'phoneError');
+                return;
+            }
+
+            // Show loading
+            const signupBtn = document.getElementById('signupBtn');
+            signupBtn.querySelector('.btn-text').style.display = 'none';
+            signupBtn.querySelector('.btn-loader').style.display = 'inline-flex';
+            signupBtn.disabled = true;
+
+            try {
+                // Store user details
+                userDetails = { fullName, email, password, phone };
+                
+                // Format phone number
+                const formattedPhone = phone.startsWith('+') ? phone : `+91${phone.replace(/\D/g, '')}`;
+                userDetails.phoneNumber = formattedPhone;
+
+                // Send OTP
+                confirmationResult = await firebase.auth().signInWithPhoneNumber(formattedPhone, recaptchaVerifier);
+                
+                document.getElementById('displayPhone').textContent = formattedPhone.replace(/(\+\d{1,3})(\d{3})(\d{3})(\d{4})/, '$1 ***-***-$4');
+                moveToNext('step1', 'step2');
+                document.querySelector('.auth-otp-input').focus();
+                
+            } catch (error) {
+                console.error('Error sending OTP:', error);
+                showError('Failed to send OTP. Please try again.', 'phoneError');
+            } finally {
+                signupBtn.querySelector('.btn-text').style.display = 'inline';
+                signupBtn.querySelector('.btn-loader').style.display = 'none';
+                signupBtn.disabled = false;
+            }
+        });
+
+        function backToStep1() {
+            moveToNext('step2', 'step1');
+            document.querySelectorAll('.auth-otp-input').forEach(input => input.value = '');
+        }
+
+        // OTP input handling
+        document.querySelectorAll('.auth-otp-input').forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                if (e.target.value.length === 1) {
+                    const nextInput = document.querySelector(`.auth-otp-input[data-index="${index + 1}"]`);
+                    if (nextInput) nextInput.focus();
+                }
+            });
+
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Backspace' && e.target.value === '') {
+                    const prevInput = document.querySelector(`.auth-otp-input[data-index="${index - 1}"]`);
+                    if (prevInput) prevInput.focus();
+                }
+            });
+        });
+
+        // Step 2: Verify OTP and create account
+        document.getElementById('otpForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const otpInputs = document.querySelectorAll('.auth-otp-input');
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+            
+            if (otp.length !== 6) {
+                showError('Please enter the complete 6-digit code', 'otpError');
+                return;
+            }
+
+            // Show loading
+            verifyOtpBtn.querySelector('.btn-text').style.display = 'none';
+            verifyOtpBtn.querySelector('.btn-loader').style.display = 'inline-flex';
+            verifyOtpBtn.disabled = true;
+
+            try {
+                // Verify OTP
+                const result = await confirmationResult.confirm(otp);
+                await firebase.auth().signOut();
+                
+                // Create account with email and password
+                const userCredential = await firebase.auth().createUserWithEmailAndPassword(userDetails.email, userDetails.password);
+                const user = userCredential.user;
+                
+                // Link phone credential
+                const phoneCredential = firebase.auth.PhoneAuthProvider.credential(confirmationResult.verificationId, otp);
+                await user.linkWithCredential(phoneCredential);
+                
+                // Update profile
+                await user.updateProfile({ displayName: userDetails.fullName });
+                
+                // Store user data in Firestore
+                const userDocData = {
+                    personalInfo: {
+                        name: userDetails.fullName,
+                        email: userDetails.email,
+                        phone: userDetails.phoneNumber,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    },
+                    taxInfo: {
+                        filingStatus: 'individual',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    },
+                    creditBalance: 100, // Welcome credits
+                    totalCreditsEarned: 100,
+                    totalCreditsSpent: 0,
+                    role: 'user',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+                
+                await firebase.firestore().collection('users').doc(user.uid).set(userDocData, { merge: true });
+                
+                // Create session
+                const userSession = {
+                    email: userDetails.email,
+                    phone: userDetails.phoneNumber,
+                    name: userDetails.fullName,
+                    role: 'user',
+                    loggedInAt: new Date().toISOString(),
+                    uid: user.uid
+                };
+                
+                localStorage.setItem('taxwise_user_session', JSON.stringify(userSession));
+                localStorage.removeItem('taxwise_admin_session');
+                
+                // Show success and redirect
+                alert('Account created successfully! Welcome to Tax Wise!');
+                window.location.href = 'dashboard.html';
+                
+            } catch (error) {
+                console.error('Error verifying OTP:', error);
+                showError('Invalid code. Please try again.', 'otpError');
+                otpInputs.forEach(input => input.value = '');
+                otpInputs[0].focus();
+            } finally {
+                verifyOtpBtn.querySelector('.btn-text').style.display = 'inline';
+                verifyOtpBtn.querySelector('.btn-loader').style.display = 'none';
+                verifyOtpBtn.disabled = false;
+            }
+        });
+
+        async function resendOtp() {
+            try {
+                confirmationResult = await firebase.auth().signInWithPhoneNumber(userDetails.phoneNumber, recaptchaVerifier);
+                alert('OTP sent successfully!');
+            } catch (error) {
+                showError('Failed to resend OTP. Please try again.', 'otpError');
+            }
+        }
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            firebase.auth().onAuthStateChanged(function(user) {
+                if (user) {
+                    user.getIdTokenResult().then(idTokenResult => {
+                        if (!idTokenResult.claims.admin) {
+                            window.location.href = 'dashboard.html';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access - Tax Wise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .access-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        .access-logo {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .access-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .access-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        .access-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .access-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .access-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .access-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .error-message {
+            color: #e53e3e;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        .success-message {
+            color: #38a169;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        .hint {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+    <div class="access-container">
+        <div class="access-logo">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h1 class="access-title">Admin Access</h1>
+        <p class="access-subtitle">Enter Master Access Key</p>
+        
+        <form onsubmit="handleAccess(event)">
+            <input 
+                type="password" 
+                id="accessKey" 
+                class="access-input" 
+                placeholder="Enter Access Key"
+                maxlength="20"
+                required
+            >
+            <button type="submit" class="access-btn">
+                <i class="fas fa-unlock"></i> Access Admin Panel
+            </button>
+        </form>
+        
+        <div id="message"></div>
+        
+        <div class="hint">
+            <i class="fas fa-info-circle"></i>
+            <strong>For College Project Demo:</strong><br>
+            Access Key: <code>TAXWISE2024</code>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // Master Admin Credentials (Pre-created)
+        const MASTER_ADMIN = {
+            email: 'admin@taxwise.com',
+            password: 'TaxWise@2024',
+            accessKey: 'TAXWISE2024',
+            name: 'System Administrator',
+            role: 'master_admin'
+        };
+
+        async function handleAccess(event) {
+            event.preventDefault();
+            
+            const accessKey = document.getElementById('accessKey').value.toUpperCase();
+            const messageDiv = document.getElementById('message');
+            
+            if (accessKey !== MASTER_ADMIN.accessKey) {
+                messageDiv.innerHTML = '<div class="error-message">Invalid Access Key. Please try again.</div>';
+                return;
+            }
+            
+            try {
+                messageDiv.innerHTML = '<div class="success-message">Access Key Valid! Authenticating...</div>';
+                
+                // Sign in with master admin account
+                const userCredential = await firebase.auth().signInWithEmailAndPassword(
+                    MASTER_ADMIN.email, 
+                    MASTER_ADMIN.password
+                );
+                
+                // Create admin session
+                const adminSession = {
+                    email: MASTER_ADMIN.email,
+                    name: MASTER_ADMIN.name,
+                    role: MASTER_ADMIN.role,
+                    accessKey: MASTER_ADMIN.accessKey,
+                    loggedInAt: new Date().toISOString(),
+                    uid: userCredential.user.uid,
+                    masterAdmin: true
+                };
+                
+                localStorage.setItem('taxwise_master_access', 'true');
+                
+                messageDiv.innerHTML = '<div class="success-message">Authentication Successful! Redirecting to Admin Panel...</div>';
+                
+                setTimeout(() => {
+                    window.location.href = 'analytics.html';
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Authentication error:', error);
+                
+                // If account doesn't exist, create it
+                if (error.code === 'auth/user-not-found') {
+                    try {
+                        messageDiv.innerHTML = '<div class="success-message">Creating Master Admin Account...</div>';
+                        
+                        const userCredential = await firebase.auth().createUserWithEmailAndPassword(
+                            MASTER_ADMIN.email, 
+                            MASTER_ADMIN.password
+                        );
+                        
+                        await userCredential.user.updateProfile({
+                            displayName: MASTER_ADMIN.name
+                        });
+                        
+                        // Create admin document
+                        await firebase.firestore().collection('admins').doc(userCredential.user.uid).set({
+                            name: MASTER_ADMIN.name,
+                            email: MASTER_ADMIN.email,
+                            role: MASTER_ADMIN.role,
+                            accessKey: MASTER_ADMIN.accessKey,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            masterAdmin: true
+                        });
+                        
+                        // Create session
+                        const adminSession = {
+                            email: MASTER_ADMIN.email,
+                            name: MASTER_ADMIN.name,
+                            role: MASTER_ADMIN.role,
+                            accessKey: MASTER_ADMIN.accessKey,
+                            loggedInAt: new Date().toISOString(),
+                            uid: userCredential.user.uid,
+                            masterAdmin: true
+                        };
+                        
+                        localStorage.setItem('taxwise_admin_session', JSON.stringify(adminSession));
+                        localStorage.setItem('taxwise_master_access', 'true');
+                        
+                        messageDiv.innerHTML = '<div class="success-message">Master Admin Account Created! Redirecting...</div>';
+                        
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                        
+                    } catch (createError) {
+                        console.error('Account creation error:', createError);
+                        messageDiv.innerHTML = '<div class="error-message">Failed to create admin account. Please try again.</div>';
+                    }
+                } else {
+                    messageDiv.innerHTML = '<div class="error-message">Authentication failed. Please try again.</div>';
+                }
+            }
+        }
+
+        // Check if already authenticated
+        document.addEventListener('DOMContentLoaded', function() {
+            const adminSession = localStorage.getItem('taxwise_admin_session');
+            const masterAccess = localStorage.getItem('taxwise_master_access');
+            
+            if (adminSession && masterAccess) {
+                window.location.href = 'analytics.html';
+            }
+        });
+    </script>
+</body>
+</html>

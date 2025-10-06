@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referrals - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="documents.html" class="nav-link">
+                        <i class="fas fa-folder"></i> Documents
+                    </a>
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i> Credits
+                    </a>
+                    <a href="referrals.html" class="nav-link active">
+                        <i class="fas fa-users"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                </div>
+                <button id="logoutBtn" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Referrals Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Referrals Header -->
+            <div class="referrals-header">
+                <div class="header-content">
+                    <h1>Referral Program</h1>
+                    <p>Earn credits by referring friends and family to Tax Wise Advisor</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openShareModal()">
+                        <i class="fas fa-share-alt"></i> Share & Earn
+                    </button>
+                </div>
+            </div>
+
+            <!-- Referral Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-trophy"></i> Your Referral Stats
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="referral-stats">
+                        <div class="stat-card primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Referrals</h3>
+                                <div class="stat-value" id="totalReferrals">0</div>
+                                <p>Friends referred</p>
+                            </div>
+                        </div>
+                        <div class="stat-card success">
+                            <div class="stat-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Credits Earned</h3>
+                                <div class="stat-value" id="creditsEarned">0</div>
+                                <p>From referrals</p>
+                            </div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending</h3>
+                                <div class="stat-value" id="pendingReferrals">0</div>
+                                <p>Awaiting signup</p>
+                            </div>
+                        </div>
+                        <div class="stat-card info">
+                            <div class="stat-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Success Rate</h3>
+                                <div class="stat-value" id="successRate">0%</div>
+                                <p>Conversion rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-lightbulb"></i> How It Works
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="how-it-works">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Share Your Link</h3>
+                                <p>Share your unique referral link with friends and family through email, social media, or messaging apps.</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Friend Signs Up</h3>
+                                <p>When someone uses your link to sign up and makes their first purchase, you both get rewarded!</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Earn Credits</h3>
+                                <p>You earn 50 credits for each successful referral, and your friend gets 25 bonus credits on signup.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral Link -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-link"></i> Your Referral Link
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="referral-link-section">
+                        <div class="link-container">
+                            <input type="text" id="referralLink" readonly class="referral-input" value="https://taxwiseadvisor.com/signup?ref=loading...">
+                            <button class="btn-primary copy-btn" onclick="copyReferralLink()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <div class="share-options">
+                            <h4>Quick Share</h4>
+                            <div class="share-buttons">
+                                <button class="share-btn whatsapp" onclick="shareViaWhatsApp()">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </button>
+                                <button class="share-btn email" onclick="shareViaEmail()">
+                                    <i class="fas fa-envelope"></i> Email
+                                </button>
+                                <button class="share-btn twitter" onclick="shareViaTwitter()">
+                                    <i class="fab fa-twitter"></i> Twitter
+                                </button>
+                                <button class="share-btn linkedin" onclick="shareViaLinkedIn()">
+                                    <i class="fab fa-linkedin"></i> LinkedIn
+                                </button>
+                                <button class="share-btn facebook" onclick="shareViaFacebook()">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referral History -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-history"></i> Referral History
+                    </h2>
+                    <div class="referral-filters">
+                        <select id="statusFilter" onchange="filterReferrals()">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                            <option value="expired">Expired</option>
+                        </select>
+                        <select id="periodFilter" onchange="filterReferrals()">
+                            <option value="all">All Time</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="referrals-container" id="referralsContainer">
+                        <!-- Referrals will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-medal"></i> Top Referrers This Month
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="leaderboard" id="leaderboard">
+                        <!-- Leaderboard will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Share & Earn Credits</h2>
+                <button class="modal-close" onclick="closeShareModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="share-preview">
+                    <div class="preview-card">
+                        <div class="preview-header">
+                            <img src="https://ui-avatars.com/api/?name=Tax+Wise&background=2563eb&color=fff&size=60" alt="Tax Wise">
+                            <div class="preview-info">
+                                <h3>Tax Wise Advisor</h3>
+                                <p>Professional Tax Advisory Services</p>
+                            </div>
+                        </div>
+                        <div class="preview-content">
+                            <h4>🎉 Join me on Tax Wise Advisor!</h4>
+                            <p>I've been using Tax Wise Advisor for my tax planning and it's amazing! Join using my referral link and we both get bonus credits. 💰</p>
+                            <div class="preview-benefits">
+                                <div class="benefit">
+                                    <i class="fas fa-gift"></i>
+                                    <span>Get 25 bonus credits on signup</span>
+                                </div>
+                                <div class="benefit">
+                                    <i class="fas fa-star"></i>
+                                    <span>Professional tax consultation</span>
+                                </div>
+                                <div class="benefit">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure document storage</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="custom-message">
+                    <label for="customMessage">Customize Your Message (Optional)</label>
+                    <textarea id="customMessage" placeholder="Add a personal message to make your referral more effective..."></textarea>
+                </div>
+                <div class="share-actions">
+                    <button class="btn-secondary" onclick="closeShareModal()">Cancel</button>
+                    <button class="btn-primary" onclick="shareWithCustomMessage()">
+                        <i class="fas fa-share-alt"></i> Share Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Referral Details Modal -->
+    <div id="referralModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Referral Details</h2>
+                <button class="modal-close" onclick="closeReferralModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="referral-details" id="referralDetails">
+                    <!-- Referral details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Referrals -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/dashboard-unified.js"></script>
+
+    <script>
+        // Referrals page functionality using unified API
+        class ReferralsPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+            }
+
+            async init() {
+                if (!this.api.isAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                await this.loadReferralStats();
+                await this.loadReferralLeaderboard();
+                this.setupEventListeners();
+            }
+
+            async loadReferralStats() {
+                try {
+                    const result = await this.api.getUserReferralStats();
+                    if (result.success) {
+                        this.displayReferralStats(result);
+                    }
+                } catch (error) {
+                    console.error('Error loading referral stats:', error);
+                }
+            }
+
+            async loadReferralLeaderboard() {
+                try {
+                    const result = await this.api.getReferralLeaderboard();
+                    if (result.success) {
+                        this.displayLeaderboard(result.leaderboard);
+                    }
+                } catch (error) {
+                    console.error('Error loading leaderboard:', error);
+                }
+            }
+
+            displayReferralStats(stats) {
+                const elements = {
+                    totalReferrals: document.getElementById('totalReferrals'),
+                    creditsEarned: document.getElementById('creditsEarned'),
+                    successRate: document.getElementById('successRate')
+                };
+
+                if (elements.totalReferrals) elements.totalReferrals.textContent = stats.totalReferrals || 0;
+                if (elements.creditsEarned) elements.creditsEarned.textContent = stats.creditsEarned || 0;
+                if (elements.successRate) elements.successRate.textContent = `${stats.successRate || 0}%`;
+            }
+
+            displayLeaderboard(leaderboard) {
+                const container = document.getElementById('leaderboardContainer');
+                if (!container || !leaderboard) return;
+
+                if (leaderboard.length === 0) {
+                    container.innerHTML = '<p>No leaderboard data available.</p>';
+                    return;
+                }
+
+                const leaderboardHTML = leaderboard.map((user, index) => `
+                    <div class="leaderboard-item">
+                        <span class="rank">#${index + 1}</span>
+                        <span class="name">${user.name}</span>
+                        <span class="referrals">${user.referrals} referrals</span>
+                        <span class="credits">${user.credits} credits</span>
+                    </div>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="algorithm-info">
+                        <i class="fas fa-code"></i> Powered by Max Heap DSA Algorithm
+                    </div>
+                    ${leaderboardHTML}
+                `;
+            }
+
+            setupEventListeners() {
+                const referralForm = document.getElementById('referralForm');
+                if (referralForm) {
+                    referralForm.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        await this.createReferral(e);
+                    });
+                }
+            }
+
+            async createReferral(event) {
+                const formData = new FormData(event.target);
+                const referralData = {
+                    referredEmail: formData.get('email'),
+                    referredName: formData.get('name')
+                };
+
+                if (!referralData.referredEmail || !referralData.referredName) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                try {
+                    const result = await this.api.createReferral(referralData);
+                    if (result.success) {
+                        alert('Referral created successfully!');
+                        event.target.reset();
+                        await this.loadReferralStats(); // Refresh stats
+                    } else {
+                        alert('Failed to create referral');
+                    }
+                } catch (error) {
+                    console.error('Error creating referral:', error);
+                    alert('Error creating referral');
+                }
+            }
+        }
+
+        // Initialize referrals page
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.referralsPage = new ReferralsPage();
+            await window.referralsPage.init();
+        });
+
+        // Logout function
+        function logout() {
+            if (window.TaxWiseAPI) {
+                window.TaxWiseAPI.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }

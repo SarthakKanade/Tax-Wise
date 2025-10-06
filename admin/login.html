@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Tax Wise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-container { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); width: 100%; max-width: 400px; }
+        .login-header { text-align: center; margin-bottom: 2rem; }
+        .login-header h1 { color: #333; margin-bottom: 0.5rem; }
+        .login-header p { color: #666; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333; }
+        .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .btn-primary { width: 100%; padding: 0.75rem; background: #667eea; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+        .btn-primary:hover { background: #5a67d8; }
+        .error-message { color: #e53e3e; margin-top: 1rem; text-align: center; }
+        .success-message { color: #38a169; margin-top: 1rem; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1><i class="fas fa-user-shield"></i> Admin Login</h1>
+            <p>Access Tax Wise Admin Panel</p>
+        </div>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+        
+        <div id="message"></div>
+        
+        <div style="text-align: center; margin-top: 1rem;">
+            Don't have an account? <a href="signup.html" style="color: #667eea; text-decoration: none;">Sign up here</a>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+            
+            try {
+                messageDiv.innerHTML = '<div class="success-message">Logging in...</div>';
+                
+                // Simple email/password login
+                const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Check if user is in admins collection
+                const adminDoc = await firebase.firestore().collection('admins').doc(user.uid).get();
+                if (!adminDoc.exists) {
+                    await firebase.auth().signOut();
+                    throw new Error('Access denied. This account does not have admin privileges.');
+                }
+                
+                const adminData = adminDoc.data();
+                
+                // Create admin session (AUTOMATIC ACCESS)
+                const adminSession = {
+                    email: email,
+                    name: adminData.name || user.displayName || email.split('@')[0],
+                    role: 'admin',
+                    loggedInAt: new Date().toISOString(),
+                    uid: user.uid,
+                    adminAccess: true
+                };
+                
+                localStorage.setItem('taxwise_admin_session', JSON.stringify(adminSession));
+                localStorage.setItem('taxwise_admin_authenticated', 'true');
+                
+                messageDiv.innerHTML = '<div class="success-message">Login successful! Redirecting...</div>';
+                
+                setTimeout(() => {
+                    window.location.href = 'analytics.html';
+                }, 1000);
+                
+            } catch (error) {
+                console.error('Login error:', error);
+                let errorMessage = 'Login failed. Please try again.';
+                
+                if (error.code === 'auth/user-not-found') {
+                    errorMessage = 'No account found. Please sign up first.';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMessage = 'Incorrect password.';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'Invalid email address.';
+                } else if (error.message && error.message.includes('Access denied')) {
+                    errorMessage = 'Access denied. Please sign up for admin access.';
+                }
+                
+                messageDiv.innerHTML = `<div class="error-message">${errorMessage}</div>`;
+            }
+        }
+
+        // Check if already logged in
+        firebase.auth().onAuthStateChanged(function(user) {
+            if (user) {
+                user.getIdTokenResult().then(idTokenResult => {
+                    if (idTokenResult.claims.admin) {
+                        window.location.href = 'analytics.html';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

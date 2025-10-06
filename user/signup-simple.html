@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up - Tax Wise</title>
+  <link rel="stylesheet" href="../css/taxwise-simple.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f8fafc; min-height:100vh; margin:0; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { width:100%; max-width:520px; background:#fff; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.08); padding:28px; }
+    .header { text-align:center; margin-bottom:20px; }
+    .title { margin:0 0 6px; color:#1e40af; font-weight:800; font-size:1.75rem; }
+    .subtitle { margin:0; color:#6b7280; }
+    .row { display:flex; gap:12px; }
+    .group { margin:16px 0; flex:1; }
+    .label { display:block; margin:0 0 6px; font-weight:600; color:#374151; }
+    .input { width:100%; padding:14px 16px; border:1px solid #e5e7eb; border-radius:10px; font-size:1rem; }
+    .input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.2); }
+    .btn { width:100%; padding:14px 16px; background:#3b82f6; color:#fff; border:none; border-radius:10px; font-weight:600; cursor:pointer; font-size:1rem; }
+    .btn:hover { background:#2563eb; }
+    .error { color:#ef4444; font-size:0.9rem; margin-top:8px; display:none; }
+    .muted { text-align:center; margin-top:14px; font-size:0.9rem; color:#6b7280; }
+    .muted a { color:#2563eb; text-decoration:none; font-weight:600; }
+    .muted a:hover { text-decoration:underline; }
+    .bar { margin-top:8px; height:4px; background:#e5e7eb; border-radius:2px; overflow:hidden; }
+    .meter { height:100%; width:0%; background:#ef4444; transition:width .3s, background .3s; }
+    .req { display:flex; align-items:center; gap:8px; font-size:.8rem; color:#6b7280; margin-top:6px; }
+    .req.valid { color:#10b981; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1 class="title">Create Account</h1>
+      <p class="subtitle">Join Tax Wise and optimize your taxes</p>
+    </div>
+
+    <form id="signupForm">
+      <div class="row">
+        <div class="group">
+          <label for="firstName" class="label">First Name</label>
+          <input id="firstName" type="text" class="input" placeholder="John" required />
+          <div id="firstNameError" class="error"></div>
+        </div>
+        <div class="group">
+          <label for="lastName" class="label">Last Name</label>
+          <input id="lastName" type="text" class="input" placeholder="Doe" required />
+          <div id="lastNameError" class="error"></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <label for="email" class="label">Email Address</label>
+        <input id="email" type="email" class="input" placeholder="john@example.com" required />
+        <div id="emailError" class="error"></div>
+      </div>
+
+      <div class="group">
+        <label for="password" class="label">Password</label>
+        <input id="password" type="password" class="input" placeholder="Create a strong password" required />
+        <div class="bar"><div id="meter" class="meter"></div></div>
+        <div class="req" id="reqLen"><i class="fas fa-circle"></i> At least 8 characters</div>
+        <div class="req" id="reqNum"><i class="fas fa-circle"></i> At least 1 number</div>
+        <div class="req" id="reqSpec"><i class="fas fa-circle"></i> At least 1 special character</div>
+        <div id="passwordError" class="error"></div>
+      </div>
+
+      <div class="group">
+        <label for="confirmPassword" class="label">Confirm Password</label>
+        <input id="confirmPassword" type="password" class="input" placeholder="Confirm your password" required />
+        <div id="confirmPasswordError" class="error"></div>
+      </div>
+
+      <div class="group">
+        <label class="label" style="display:flex; gap:8px; align-items:center; font-weight:400; color:#374151;">
+          <input id="terms" type="checkbox" /> I agree to the
+          <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>
+        </label>
+        <div id="termsError" class="error"></div>
+      </div>
+
+      <button type="submit" class="btn">Create Account</button>
+      <div class="muted">Already have an account? <a href="login-simple.html">Sign in</a></div>
+    </form>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+      authDomain: "taxwise-964ef.firebaseapp.com",
+      projectId: "taxwise-964ef",
+      storageBucket: "taxwise-964ef.appspot.com",
+      messagingSenderId: "186815207803",
+      appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const form = document.getElementById('signupForm');
+    const firstEl = document.getElementById('firstName');
+    const lastEl = document.getElementById('lastName');
+    const emailEl = document.getElementById('email');
+    const passEl = document.getElementById('password');
+    const pass2El = document.getElementById('confirmPassword');
+    const termsEl = document.getElementById('terms');
+    const emailErr = document.getElementById('emailError');
+    const firstErr = document.getElementById('firstNameError');
+    const lastErr = document.getElementById('lastNameError');
+    const passErr = document.getElementById('passwordError');
+    const pass2Err = document.getElementById('confirmPasswordError');
+    const termsErr = document.getElementById('termsError');
+    const meter = document.getElementById('meter');
+    const reqLen = document.getElementById('reqLen');
+    const reqNum = document.getElementById('reqNum');
+    const reqSpec = document.getElementById('reqSpec');
+
+    function show(el,msg){ el.textContent = msg; el.style.display = 'block'; }
+    function hide(el){ el.style.display = 'none'; }
+    function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function updateStrength(p){
+      let s=0; const hasLen=p.length>=8, hasNum=/\d/.test(p), hasSpec=/[!@#$%^&*(),.?":{}|<>]/.test(p);
+      if(hasLen)s+=33; if(hasNum)s+=33; if(hasSpec)s+=34; meter.style.width=s+'%';
+      meter.style.background = s<50?'#ef4444':(s<80?'#f59e0b':'#10b981');
+      reqLen.classList.toggle('valid',hasLen); reqNum.classList.toggle('valid',hasNum); reqSpec.classList.toggle('valid',hasSpec);
+      return {hasLen,hasNum,hasSpec};
+    }
+    passEl.addEventListener('input', e=>updateStrength(e.target.value));
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      hide(firstErr); hide(lastErr); hide(emailErr); hide(passErr); hide(pass2Err); hide(termsErr);
+      const first = firstEl.value.trim();
+      const last = lastEl.value.trim();
+      const email = emailEl.value.trim();
+      const pass = passEl.value;
+      const pass2 = pass2El.value;
+      const termsOk = termsEl.checked;
+      let ok = true;
+      if(!first){ show(firstErr,'First name is required'); ok=false; }
+      if(!last){ show(lastErr,'Last name is required'); ok=false; }
+      if(!email){ show(emailErr,'Email is required'); ok=false; } else if(!validEmail(email)){ show(emailErr,'Please enter a valid email'); ok=false; }
+      const req = updateStrength(pass);
+      if(!pass){ show(passErr,'Password is required'); ok=false; }
+      else if(!req.hasLen){ show(passErr,'Password must be at least 8 characters long'); ok=false; }
+      else if(!req.hasNum){ show(passErr,'Password must contain at least 1 number'); ok=false; }
+      else if(!req.hasSpec){ show(passErr,'Password must contain at least 1 special character'); ok=false; }
+      if(pass!==pass2){ show(pass2Err,'Passwords do not match'); ok=false; }
+      if(!termsOk){ show(termsErr,'You must agree to the terms and conditions'); ok=false; }
+      if(!ok) return;
+
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Creating Account...';
+      try{
+        const cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
+        const user = cred.user;
+        const name = `${first} ${last}`.trim();
+        await user.updateProfile({ displayName: name });
+        await db.collection('users').doc(user.uid).set({
+          personalInfo: { name, email },
+          role: 'user',
+          creditBalance: 0,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        window.location.href = 'dashboard.html';
+      } catch(err){
+        let msg='Signup failed. Please try again.';
+        if(err.code==='auth/email-already-in-use') msg='An account with this email already exists.';
+        else if(err.code==='auth/weak-password') msg='Password is too weak.';
+        else if(err.code==='auth/invalid-email') msg='Email address is not valid.';
+        show(passErr,msg);
+        btn.disabled=false; btn.textContent='Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

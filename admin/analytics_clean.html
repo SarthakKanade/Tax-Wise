@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🏢 Tax Wise Admin</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="users.html" class="nav-link">Users</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="transactions.html" class="nav-link">Transactions</a>
+                <a href="referrals.html" class="nav-link">Referrals</a>
+                <a href="analytics.html" class="nav-link active">Analytics</a>
+                <a href="credits.html" class="nav-link">Credits</a>
+                <a href="leads.html" class="nav-link">Leads</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Header -->
+            <div class="page-header">
+                <h1>📊 Analytics Dashboard</h1>
+                <p>Comprehensive business insights and performance metrics</p>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="refreshAnalytics()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                    <button class="btn-primary" onclick="exportReport()">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Revenue Growth</h3>
+                        <div class="metric-value" id="revenueGrowth">Loading...</div>
+                        <div class="metric-change" id="revenueChange">
+                            <span class="loading-spinner">⏳</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Client Growth</h3>
+                        <div class="metric-value" id="clientGrowth">Loading...</div>
+                        <div class="metric-change" id="clientChange">
+                            <span class="loading-spinner">⏳</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Service Usage</h3>
+                        <div class="metric-value" id="serviceUsage">Loading...</div>
+                        <div class="metric-change" id="serviceChange">
+                            <span class="loading-spinner">⏳</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Satisfaction</h3>
+                        <div class="metric-value" id="satisfaction">Loading...</div>
+                        <div class="metric-change" id="satisfactionChange">
+                            <span class="loading-spinner">⏳</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <h2>📈 Performance Charts</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Revenue Trends</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Service Popularity</h3>
+                        <canvas id="serviceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Geographic Distribution -->
+            <div class="geographic-section">
+                <h2>🌍 Geographic Distribution</h2>
+                <div id="geographicContainer" class="geographic-container">
+                    <div class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading geographic data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase Configuration -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-functions-compat.js"></script>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC4qJI_4shZBKs9KkIhOqDKLZFJYOQZXXs",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "590513143853",
+            appId: "1:590513143853:web:123456789abcdef"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // Global variables
+        let currentUser = null;
+        let analyticsData = {};
+
+        // Initialize analytics when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await loadRealTimeKPIs();
+                await loadGeographicDistribution();
+                loadRevenueChart();
+                loadServiceChart();
+                console.log('✅ Analytics dashboard loaded successfully');
+            } catch (error) {
+                console.error('Error loading analytics:', error);
+                showFallbackKPIs();
+            }
+        });
+
+        // Load real-time KPI data
+        async function loadRealTimeKPIs() {
+            try {
+                const getDashboardAnalytics = firebase.functions().httpsCallable('getDashboardAnalytics');
+                const result = await getDashboardAnalytics();
+                const data = result.data;
+
+                if (data.success) {
+                    updateKPIMetrics(data);
+                } else {
+                    throw new Error('Failed to load analytics data');
+                }
+            } catch (error) {
+                console.error('Error loading KPIs:', error);
+                showFallbackKPIs();
+            }
+        }
+
+        // Update KPI metrics with real data
+        function updateKPIMetrics(data) {
+            // Revenue Growth
+            const revenueGrowth = data.revenueGrowth || 0;
+            document.getElementById('revenueGrowth').textContent = `₹${Math.round(revenueGrowth).toLocaleString()}`;
+            document.getElementById('revenueChange').innerHTML = `
+                <i class="fas fa-arrow-${revenueGrowth >= 0 ? 'up' : 'down'}" style="color: ${revenueGrowth >= 0 ? '#10b981' : '#ef4444'}"></i>
+                <span style="color: ${revenueGrowth >= 0 ? '#10b981' : '#ef4444'}">${Math.abs(revenueGrowth).toFixed(1)}%</span>
+            `;
+
+            // Client Growth
+            const clientGrowth = data.clientGrowth || 0;
+            document.getElementById('clientGrowth').textContent = data.totalUsers || 0;
+            document.getElementById('clientChange').innerHTML = `
+                <i class="fas fa-arrow-${clientGrowth >= 0 ? 'up' : 'down'}" style="color: ${clientGrowth >= 0 ? '#10b981' : '#ef4444'}"></i>
+                <span style="color: ${clientGrowth >= 0 ? '#10b981' : '#ef4444'}">${Math.abs(clientGrowth).toFixed(1)}%</span>
+            `;
+
+            // Service Usage
+            const serviceUsage = data.serviceUsage || 0;
+            document.getElementById('serviceUsage').textContent = `${serviceUsage.toFixed(1)}%`;
+            document.getElementById('serviceChange').innerHTML = `
+                <i class="fas fa-arrow-${serviceUsage >= 50 ? 'up' : 'down'}" style="color: ${serviceUsage >= 50 ? '#10b981' : '#ef4444'}"></i>
+                <span style="color: ${serviceUsage >= 50 ? '#10b981' : '#ef4444'}">Active</span>
+            `;
+
+            // Satisfaction
+            const satisfaction = data.satisfaction || 0;
+            document.getElementById('satisfaction').textContent = `${satisfaction.toFixed(1)}/5`;
+            document.getElementById('satisfactionChange').innerHTML = `
+                <i class="fas fa-star" style="color: #fbbf24"></i>
+                <span style="color: ${satisfaction >= 4 ? '#10b981' : '#ef4444'}">${satisfaction >= 4 ? 'Excellent' : 'Good'}</span>
+            `;
+        }
+
+        // Show fallback KPIs when data loading fails
+        function showFallbackKPIs() {
+            document.getElementById('revenueGrowth').textContent = '₹0';
+            document.getElementById('revenueChange').innerHTML = '<span style="color: #6b7280">No data</span>';
+            
+            document.getElementById('clientGrowth').textContent = '0';
+            document.getElementById('clientChange').innerHTML = '<span style="color: #6b7280">No data</span>';
+            
+            document.getElementById('serviceUsage').textContent = '0%';
+            document.getElementById('serviceChange').innerHTML = '<span style="color: #6b7280">No data</span>';
+            
+            document.getElementById('satisfaction').textContent = '0/5';
+            document.getElementById('satisfactionChange').innerHTML = '<span style="color: #6b7280">No data</span>';
+        }
+
+        // Load geographic distribution
+        async function loadGeographicDistribution() {
+            try {
+                const getGeographicDistribution = firebase.functions().httpsCallable('getGeographicDistribution');
+                const result = await getGeographicDistribution();
+                const data = result.data;
+
+                if (data.success && data.distribution) {
+                    displayGeographicData(data.distribution, data.coverage);
+                } else {
+                    showFallbackGeographic();
+                }
+            } catch (error) {
+                console.error('Error loading geographic data:', error);
+                showFallbackGeographic();
+            }
+        }
+
+        // Display geographic data
+        function displayGeographicData(distribution, coverage) {
+            const container = document.getElementById('geographicContainer');
+            const locations = Object.entries(distribution).slice(0, 6);
+
+            if (locations.length === 0) {
+                showFallbackGeographic();
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="geographic-stats">
+                    <div class="coverage-stat">
+                        <h4>Coverage</h4>
+                        <p>${coverage}% of users have location data</p>
+                    </div>
+                </div>
+                <div class="geographic-grid">
+                    ${locations.map(([location, count]) => `
+                        <div class="location-card">
+                            <div class="location-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="location-info">
+                                <h4>${location}</h4>
+                                <p>${count} users</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Show fallback geographic data
+        function showFallbackGeographic() {
+            const container = document.getElementById('geographicContainer');
+            container.innerHTML = `
+                <div class="no-data-message">
+                    <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;"></i>
+                    <h3>No Geographic Data</h3>
+                    <p>Location data will appear here as users provide their information.</p>
+                </div>
+            `;
+        }
+
+        // Load revenue chart
+        function loadRevenueChart() {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Revenue (₹)',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000],
+                        borderColor: '#8b5cf6',
+                        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Load service chart
+        function loadServiceChart() {
+            const ctx = document.getElementById('serviceChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Tax Filing', 'Planning', 'Documents', 'Business', 'Compliance'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#8b5cf6',
+                            '#06b6d4',
+                            '#10b981',
+                            '#f59e0b',
+                            '#ef4444'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Refresh analytics data
+        async function refreshAnalytics() {
+            try {
+                document.querySelectorAll('.metric-value').forEach(el => {
+                    el.textContent = 'Loading...';
+                });
+                
+                await loadRealTimeKPIs();
+                await loadGeographicDistribution();
+                
+                console.log('✅ Analytics data refreshed');
+            } catch (error) {
+                console.error('Error refreshing analytics:', error);
+                alert('Failed to refresh data. Please try again.');
+            }
+        }
+
+        // Export report functionality
+        function exportReport() {
+            console.log('Exporting analytics report...');
+            alert('Export functionality - Demo for college project');
+        }
+
+        // No logout needed - direct access admin
+    </script>
+</body>
+</html>

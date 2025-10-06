@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits & Transactions - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="documents.html" class="nav-link">
+                        <i class="fas fa-folder"></i> Documents
+                    </a>
+                    <a href="transactions.html" class="nav-link active">
+                        <i class="fas fa-credit-card"></i> Credits
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-users"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                </div>
+                <button id="logoutBtn" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Transactions Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Transactions Header -->
+            <div class="transactions-header">
+                <div class="header-content">
+                    <h1>Credits & Transactions</h1>
+                    <p>Manage your credits, view transaction history, and purchase credit packages</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openBuyCreditsModal()">
+                        <i class="fas fa-plus"></i> Buy Credits
+                    </button>
+                </div>
+            </div>
+
+            <!-- Credit Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-wallet"></i> Credit Balance
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="credit-overview">
+                        <div class="balance-display">
+                            <div class="balance-card main-balance">
+                                <div class="balance-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="balance-info">
+                                    <h3>Current Balance</h3>
+                                    <div class="balance-amount" id="currentBalance">0</div>
+                                    <p>Available Credits</p>
+                                </div>
+                            </div>
+                            <div class="balance-stats">
+                                <div class="stat-item">
+                                    <div class="stat-icon earned">
+                                        <i class="fas fa-arrow-up"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="totalEarned">0</span>
+                                        <span class="stat-label">Total Earned</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon spent">
+                                        <i class="fas fa-arrow-down"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="totalSpent">0</span>
+                                        <span class="stat-label">Total Spent</span>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon purchased">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div class="stat-info">
+                                        <span class="stat-value" id="totalPurchased">0</span>
+                                        <span class="stat-label">Total Purchased</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit Packages -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-gift"></i> Credit Packages
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="packages-grid" id="packagesGrid">
+                        <!-- Credit packages will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-history"></i> Transaction History
+                    </h2>
+                    <div class="transaction-filters">
+                        <select id="filterType" onchange="filterTransactions()">
+                            <option value="all">All Transactions</option>
+                            <option value="credit_purchase">Credit Purchases</option>
+                            <option value="service_purchase">Service Purchases</option>
+                            <option value="referral_bonus">Referral Bonuses</option>
+                            <option value="refund">Refunds</option>
+                        </select>
+                        <select id="filterPeriod" onchange="filterTransactions()">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="transactions-container" id="transactionsContainer">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Buy Credits Modal -->
+    <div id="buyCreditsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Purchase Credits</h2>
+                <button class="modal-close" onclick="closeBuyCreditsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="purchase-options">
+                    <div class="payment-methods">
+                        <h3>Select Payment Method</h3>
+                        <div class="payment-grid">
+                            <div class="payment-option" onclick="selectPaymentMethod('card')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <span>Credit/Debit Card</span>
+                                <div class="payment-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('upi')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <span>UPI Payment</span>
+                                <div class="payment-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('netbanking')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <span>Net Banking</span>
+                                <div class="payment-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('wallet')">
+                                <div class="payment-icon">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <span>Digital Wallet</span>
+                                <div class="payment-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-package" id="selectedPackage">
+                        <!-- Selected package details will appear here -->
+                    </div>
+                    
+                    <div class="payment-summary">
+                        <div class="summary-row">
+                            <span>Credits</span>
+                            <span id="summaryCredits">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Amount</span>
+                            <span id="summaryAmount">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>GST (18%)</span>
+                            <span id="summaryGst">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total Amount</span>
+                            <span id="summaryTotal">₹0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="purchase-actions">
+                    <button class="btn-secondary" onclick="closeBuyCreditsModal()">Cancel</button>
+                    <button class="btn-primary" id="proceedPaymentBtn" onclick="proceedToPayment()" disabled>
+                        <i class="fas fa-lock"></i> Proceed to Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Details Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Transaction Details</h2>
+                <button class="modal-close" onclick="closeTransactionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="transaction-details" id="transactionDetails">
+                    <!-- Transaction details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Transactions -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/dashboard-unified.js"></script>
+
+    <script>
+        // Transactions page functionality using unified API
+        class TransactionsPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.currentBalance = 0;
+            }
+
+            async init() {
+                if (!this.api.isAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                await this.loadCreditBalance();
+                await this.loadTransactionHistory();
+                this.setupEventListeners();
+            }
+
+            async loadCreditBalance() {
+                try {
+                    const result = await this.api.getCreditBalance();
+                    if (result.success) {
+                        this.currentBalance = result.balance;
+                        const balanceElement = document.getElementById('currentBalance');
+                        if (balanceElement) {
+                            balanceElement.textContent = this.currentBalance;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading balance:', error);
+                }
+            }
+
+            async loadTransactionHistory() {
+                try {
+                    const result = await this.api.getTransactionHistory();
+                    if (result.success) {
+                        this.displayTransactions(result.transactions);
+                    }
+                } catch (error) {
+                    console.error('Error loading transactions:', error);
+                }
+            }
+
+            displayTransactions(transactions) {
+                const container = document.getElementById('transactionHistory');
+                if (!container) return;
+
+                if (!transactions || transactions.length === 0) {
+                    container.innerHTML = '<p>No transactions found.</p>';
+                    return;
+                }
+
+                const transactionsHTML = transactions.map(transaction => `
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <h4>${transaction.description || transaction.type || 'Transaction'}</h4>
+                            <p>${this.api.formatDate(transaction.createdAt)}</p>
+                        </div>
+                        <div class="transaction-amount ${transaction.type === 'credit_purchase' ? 'credit' : 'debit'}">
+                            ${transaction.type === 'credit_purchase' ? '+' : '-'}${transaction.credits || transaction.amount || 0} credits
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = transactionsHTML;
+            }
+
+            setupEventListeners() {
+                // Credit purchase buttons
+                const purchaseButtons = document.querySelectorAll('.purchase-btn');
+                purchaseButtons.forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        const credits = parseInt(e.target.dataset.credits);
+                        await this.purchaseCredits(credits);
+                    });
+                });
+
+                // Credit package cards
+                const packageCards = document.querySelectorAll('.credit-package');
+                packageCards.forEach(card => {
+                    card.addEventListener('click', async (e) => {
+                        const credits = parseInt(card.dataset.credits);
+                        if (credits) {
+                            await this.purchaseCredits(credits);
+                        }
+                    });
+                });
+            }
+
+            async purchaseCredits(credits) {
+                if (!credits || credits <= 0) {
+                    alert('Invalid credit amount');
+                    return;
+                }
+
+                try {
+                    const result = await this.api.purchaseCredits(credits);
+                    if (result.success) {
+                        alert(`Successfully purchased ${credits} credits!`);
+                        await this.loadCreditBalance(); // Refresh balance
+                        await this.loadTransactionHistory(); // Refresh history
+                    } else {
+                        alert('Failed to purchase credits');
+                    }
+                } catch (error) {
+                    console.error('Error purchasing credits:', error);
+                    alert('Error purchasing credits');
+                }
+            }
+        }
+
+        // Initialize transactions page
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.transactionsPage = new TransactionsPage();
+            await window.transactionsPage.init();
+        });
+
+        // Logout function
+        function logout() {
+            if (window.TaxWiseAPI) {
+                window.TaxWiseAPI.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }

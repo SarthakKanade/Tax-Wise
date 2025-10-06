@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Tax Wise</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f8fafc; min-height:100vh; margin:0; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .card { width:100%; max-width:420px; background:#fff; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.08); padding:28px; }
+    .header { text-align:center; margin-bottom:20px; }
+    .title { margin:0 0 6px; color:#1e40af; font-weight:800; font-size:1.75rem; }
+    .subtitle { margin:0; color:#6b7280; }
+    .group { margin:16px 0; }
+    .input { width:100%; padding:14px 16px; border:1px solid #e5e7eb; border-radius:10px; font-size:1rem; }
+    .input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.2); }
+    .btn { width:100%; padding:14px 16px; background:#3b82f6; color:#fff; border:none; border-radius:10px; font-weight:600; cursor:pointer; font-size:1rem; }
+    .btn:hover { background:#2563eb; }
+    .error { color:#ef4444; font-size:0.9rem; margin-top:8px; display:none; }
+    .muted { text-align:center; margin-top:14px; font-size:0.9rem; color:#6b7280; }
+    .muted a { color:#2563eb; text-decoration:none; font-weight:600; }
+    .muted a:hover { text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1 class="title">Welcome Back</h1>
+      <p class="subtitle">Sign in with your email and password</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="group">
+        <input id="email" type="email" class="input" placeholder="Email address" autocomplete="email" required />
+        <div id="emailError" class="error"></div>
+      </div>
+      <div class="group">
+        <input id="password" type="password" class="input" placeholder="Password" autocomplete="current-password" required />
+        <div id="passwordError" class="error"></div>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Sign In</button>
+    </form>
+
+    <div class="muted">
+      <a href="forgot-password.html">Forgot password?</a>
+    </div>
+    <div class="muted">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+      authDomain: "taxwise-964ef.firebaseapp.com",
+      projectId: "taxwise-964ef",
+      storageBucket: "taxwise-964ef.appspot.com",
+      messagingSenderId: "186815207803",
+      appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+    };
+    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
+    function show(el, msg){ el.textContent = msg; el.style.display = 'block'; }
+    function hide(el){ el.style.display = 'none'; }
+    function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      const emailEl = document.getElementById('email');
+      const passEl = document.getElementById('password');
+      const emailErr = document.getElementById('emailError');
+      const passErr = document.getElementById('passwordError');
+
+      if (!form) {
+        console.error('Login form not found!');
+        return;
+      }
+
+      form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hide(emailErr); hide(passErr);
+      const email = emailEl.value.trim();
+      const password = passEl.value;
+      let ok = true;
+      if (!email) { show(emailErr, 'Email is required'); ok = false; }
+      else if (!validEmail(email)) { show(emailErr, 'Please enter a valid email'); ok = false; }
+      if (!password) { show(passErr, 'Password is required'); ok = false; }
+      if (!ok) return;
+      
+      const btn = document.getElementById('loginBtn');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      
+      try {
+        console.log('Attempting login for:', email);
+        const cred = await firebase.auth().signInWithEmailAndPassword(email, password);
+        const user = cred.user;
+        console.log('Login successful, user:', user.uid);
+        
+        // Optional: block admin claim users from user portal
+        const token = await user.getIdTokenResult(true);
+        if (token.claims.admin) {
+          await firebase.auth().signOut();
+          show(emailErr, 'Admin accounts cannot access the user portal.');
+          btn.disabled = false;
+          btn.textContent = originalText;
+          return;
+        }
+        console.log('Redirecting to dashboard...');
+        // Mark that we just logged in to prevent redirect loop
+        sessionStorage.setItem('just_logged_in', 'true');
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        console.error('Login error:', err);
+        let msg = 'Login failed. Please try again.';
+        if (err.code === 'auth/user-not-found' || err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'Invalid email or password';
+        else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Try again later.';
+        else if (err.code === 'auth/user-disabled') msg = 'This account has been disabled.';
+        else msg = msg + ' (' + (err.code || err.message) + ')';
+        show(passErr, msg);
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
+    }); // End DOMContentLoaded
+  </script>
+</body>
+</html>

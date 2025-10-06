@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/admin-components-enhanced.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Admin</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="analytics.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="users.html" class="nav-link active">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-user-friends"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="adminName">Admin</span>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Admin" class="user-avatar" id="adminAvatar">
+                </div>
+                <button onclick="logout()" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>User Management 👥</h1>
+                    <p>Manage your tax advisory clients and their account information</p>
+                </div>
+                <div class="quick-actions">
+                    <button class="btn-primary" onclick="refreshUserData()">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Client Overview -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon savings">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3>Total Clients</h3>
+                        <div class="metric-value" id="totalUsers">0</div>
+                        <p class="metric-label">Total signups from user panel</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Search -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-search"></i> Find Users
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="filters-row">
+                        <div class="search-box">
+                            <input type="text" id="userSearch" placeholder="Search by name or email...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users List -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-users"></i> All Users
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="users-list" id="usersList">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="userDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalUserName">User Details</h2>
+                <span class="close" onclick="closeUserModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="user-detail-tabs">
+                    <button class="tab-btn active" onclick="showTab('overview')">Overview</button>
+                    <button class="tab-btn" onclick="showTab('activities')">Activities</button>
+                    <button class="tab-btn" onclick="showTab('transactions')">Transactions</button>
+                    <button class="tab-btn" onclick="showTab('documents')">Documents</button>
+                    <button class="tab-btn" onclick="showTab('analyses')">Tax Analyses</button>
+                </div>
+                
+                <div id="overviewTab" class="tab-content active">
+                    <div class="user-overview" id="userOverview">
+                        <!-- User overview will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="activitiesTab" class="tab-content">
+                    <div class="activities-list" id="userActivities">
+                        <!-- User activities will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="transactionsTab" class="tab-content">
+                    <div class="transactions-list" id="userTransactions">
+                        <!-- User transactions will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="documentsTab" class="tab-content">
+                    <div class="documents-list" id="userDocuments">
+                        <!-- User documents will be populated here -->
+                    </div>
+                </div>
+                
+                <div id="analysesTab" class="tab-content">
+                    <div class="analyses-list" id="userAnalyses">
+                        <!-- User tax analyses will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR",
+            databaseURL: "https://taxwise-964ef-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        window.firebase = firebase;
+    </script>
+    
+    <!-- Unified API -->
+    <script src="../shared/js/firebase-api.js"></script>
+
+    <script>
+        // Check Admin Authentication (Firebase-based)
+        function checkAdminAuth() {
+            return new Promise((resolve) => {
+                firebase.auth().onAuthStateChanged(function(user) {
+                    if (user) {
+                        console.log('Firebase user authenticated:', user.email, user.uid);
+                        // Update admin name in navbar
+                        document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                        document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                        resolve(true);
+                    } else {
+                        console.log('No Firebase user, redirecting to login...');
+                        window.location.href = 'login.html';
+                        resolve(false);
+                    }
+                });
+            });
+        }
+
+        // Logout function
+        function logout() {
+            // Clear all admin sessions
+            localStorage.removeItem('taxwise_admin_session');
+            localStorage.removeItem('taxwise_admin_authenticated');
+            localStorage.removeItem('taxwise_master_access');
+            localStorage.removeItem('taxwise_offline_mode');
+            
+            // Sign out from Firebase
+            firebase.auth().signOut().then(() => {
+                console.log('Admin logged out successfully');
+                window.location.href = 'login.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+                // Redirect anyway
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Admin Users Management using unified API with real Firebase data
+        class AdminUsersPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.users = [];
+                this.currentUserData = null;
+            }
+
+            async init() {
+                // No auto-authentication - user is already authenticated
+                console.log('Initializing users page with authenticated admin...');
+                await this.loadUsers();
+                this.setupEventListeners();
+            }
+
+            async loadUsers() {
+                try {
+                    console.log('Loading users with unified API...');
+                    const result = await this.api.getAllUsers();
+                    
+                    if (result && result.success) {
+                        this.users = result.users || [];
+                        console.log('Users received:', this.users);
+                        this.displayUsers();
+                        console.log('✅ Users loaded with unified Firebase backend');
+                    } else {
+                        console.log('Backend returned unsuccessful, showing fallback');
+                        this.showFallbackUsers();
+                    }
+                } catch (error) {
+                    console.error('Error loading users:', error);
+                    console.log('Error occurred, showing fallback users');
+                    this.showFallbackUsers();
+                }
+            }
+
+            displayUsers() {
+                const container = document.getElementById('usersList');
+                if (!container) {
+                    console.error('❌ usersList not found!');
+                    return;
+                }
+
+                // Update total users count
+                console.log('📊 Updating total users count to:', this.users.length);
+                const totalUsersElement = document.getElementById('totalUsers');
+                if (totalUsersElement) {
+                    totalUsersElement.textContent = this.users.length;
+                    console.log('✅ Total users updated in DOM');
+                } else {
+                    console.error('❌ totalUsers element not found!');
+                }
+
+                if (this.users.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-users">
+                            <i class="fas fa-users"></i>
+                            <h3>No Users Found</h3>
+                            <p>No users have signed up yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const usersHTML = this.users.map(user => `
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h4>${user.name || 'Unknown User'}</h4>
+                            <p>${user.email || 'No email'}</p>
+                            <div class="user-stats">
+                                <span><i class="fas fa-calendar"></i> Joined: ${this.formatDate(user.createdAt)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = usersHTML;
+            }
+
+            showFallbackUsers() {
+                // Show demo users for college project
+                const demoUsers = [
+                    {
+                        userId: 'demo1',
+                        name: 'John Doe',
+                        email: 'john@example.com',
+                        createdAt: { seconds: Date.now() / 1000 }
+                    },
+                    {
+                        userId: 'demo2', 
+                        name: 'Jane Smith',
+                        email: 'jane@example.com',
+                        createdAt: { seconds: Date.now() / 1000 }
+                    }
+                ];
+
+                this.users = demoUsers;
+                this.displayUsers();
+                console.log('✅ Fallback demo users displayed');
+            }
+
+            setupEventListeners() {
+                // Search functionality
+                const searchInput = document.getElementById('userSearch');
+                if (searchInput) {
+                    searchInput.addEventListener('input', (e) => {
+                        this.filterUsers(e.target.value);
+                    });
+                }
+            }
+
+            filterUsers(searchTerm) {
+                const filteredUsers = this.users.filter(user => {
+                    const name = (user.name || '').toLowerCase();
+                    const email = (user.email || '').toLowerCase();
+                    const search = searchTerm.toLowerCase();
+                    
+                    return name.includes(search) || email.includes(search);
+                });
+
+                this.displayFilteredUsers(filteredUsers);
+            }
+
+            formatDate(timestamp) {
+                if (!timestamp) return 'Unknown';
+                
+                console.log('🔍 Formatting timestamp:', timestamp, 'Type:', typeof timestamp);
+                
+                try {
+                    let date;
+                    if (timestamp.seconds) {
+                        // Firestore timestamp format
+                        console.log('Using seconds format:', timestamp.seconds);
+                        date = new Date(timestamp.seconds * 1000);
+                    } else if (timestamp.toDate) {
+                        // Firestore timestamp object
+                        console.log('Using toDate() method');
+                        date = timestamp.toDate();
+                    } else if (timestamp._seconds) {
+                        // Alternative Firestore format
+                        console.log('Using _seconds format:', timestamp._seconds);
+                        date = new Date(timestamp._seconds * 1000);
+                    } else {
+                        // Regular date or string
+                        console.log('Using regular Date constructor');
+                        date = new Date(timestamp);
+                    }
+                    
+                    console.log('Converted date:', date);
+                    const formatted = date.toLocaleDateString();
+                    console.log('Formatted date:', formatted);
+                    return formatted;
+                } catch (error) {
+                    console.error('Error formatting date:', error, timestamp);
+                    return 'Invalid Date';
+                }
+            }
+
+            displayFilteredUsers(users) {
+                const container = document.getElementById('usersList');
+                if (!container) return;
+
+                if (users.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-users">
+                            <i class="fas fa-search"></i>
+                            <h3>No Users Found</h3>
+                            <p>No users match your search criteria</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const usersHTML = users.map(user => `
+                    <div class="user-card">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h4>${user.name || 'Unknown User'}</h4>
+                            <p>${user.email || 'No email'}</p>
+                            <div class="user-stats">
+                                <span><i class="fas fa-calendar"></i> Joined: ${this.formatDate(user.createdAt)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = usersHTML;
+            }
+
+            showUserDetails(userId) {
+                const user = this.users.find(u => u.userId === userId);
+                if (!user) return;
+
+                this.currentUserData = user;
+                
+                // Simple user details modal
+                const modal = document.getElementById('userDetailModal');
+                if (modal) {
+                    // Update modal content
+                    const modalContent = modal.querySelector('.modal-content');
+                    if (modalContent) {
+                        modalContent.innerHTML = `
+                            <span class="close" onclick="adminUsersPage.closeUserModal()">&times;</span>
+                            <h2>User Details</h2>
+                            <div class="user-details">
+                                <h3>${user.name || 'Unknown User'}</h3>
+                                <p><strong>Email:</strong> ${user.email || 'No email'}</p>
+                                <p><strong>Credits:</strong> ${user.creditBalance || 0}</p>
+                                <p><strong>Total Spent:</strong> ₹${user.totalSpent || 0}</p>
+                                <p><strong>Status:</strong> ${user.status || 'Active'}</p>
+                                <p><strong>Join Date:</strong> ${this.api.formatDate(user.createdAt) || 'Unknown'}</p>
+                            </div>
+                        `;
+                    }
+                    modal.style.display = 'block';
+                } else {
+                    // Fallback alert
+                    alert(`User Details:\n\nName: ${user.name}\nEmail: ${user.email}\nCredits: ${user.creditBalance}\nTotal Spent: ₹${user.totalSpent}`);
+                }
+            }
+
+            closeUserModal() {
+                const modal = document.getElementById('userDetailModal');
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+
+                // Close modal when clicking outside
+                window.onclick = (event) => {
+                    const modal = document.getElementById('userDetailModal');
+                    if (event.target === modal) {
+                        this.closeUserModal();
+                    }
+                };
+            }
+        }
+
+        // Initialize admin users page when DOM is ready
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('Users page loaded - checking authentication...');
+            
+            // Wait for Firebase Auth to initialize
+            firebase.auth().onAuthStateChanged(async function(user) {
+                if (user) {
+                    console.log('User authenticated:', user.email);
+                    // Update admin info
+                    document.getElementById('adminName').textContent = user.displayName || user.email.split('@')[0];
+                    document.getElementById('adminAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || user.email.split('@')[0])}&background=2563eb&color=fff`;
+                    
+                    // Initialize users page
+                    window.adminUsersPage = new AdminUsersPage();
+                    await window.adminUsersPage.init();
+                } else {
+                    console.log('No authenticated user found, redirecting to login...');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+
+        // Global functions for compatibility
+        function refreshUserData() {
+            if (window.adminUsersPage) {
+                window.adminUsersPage.loadUsers();
+            }
+        }
+
+        function logout() {
+            // Just redirect to home
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

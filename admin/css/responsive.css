@@ -1,0 +1,370 @@
+/* ==========================================================================
+   Tax Wise Advisor - Responsive Styles
+   Mobile-First Approach
+   ========================================================================== */
+
+/* Tablet - 768px and below */
+@media (max-width: 768px) {
+    /* Typography */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.5rem; }
+    
+    /* Container */
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    /* Navigation */
+    .mobile-menu-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+    
+    /* Hero Section */
+    .hero {
+        min-height: auto;
+        padding: var(--spacing-xl) 0;
+    }
+    
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Steps */
+    .steps-container {
+        flex-direction: column;
+    }
+    
+    .step-connector {
+        width: 2px;
+        height: 60px;
+        margin: var(--spacing-md) auto;
+    }
+    
+    /* Pricing */
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .pricing-card.featured {
+        transform: scale(1);
+    }
+    
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Admin Sidebar Mobile */
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        z-index: 1500;
+        transition: left var(--transition-base);
+        box-shadow: var(--shadow-xl);
+        overflow-y: auto;
+    }
+
+    .admin-sidebar.mobile-open {
+        left: 0;
+    }
+
+    .admin-main {
+        width: 100%;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1400;
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-base);
+    }
+
+    .mobile-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--gray-700);
+        cursor: pointer;
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-md);
+        transition: all var(--transition-fast);
+    }
+
+    .mobile-menu-toggle:hover {
+        background: var(--gray-100);
+        color: var(--primary-blue);
+    }
+    
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+    
+    /* Analytics */
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+
+    /* Documents */
+    .documents-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .document-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .document-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Appointments */
+    .appointment-actions {
+        flex-direction: column;
+    }
+
+    .appointment-actions button {
+        width: 100%;
+    }
+
+    .time-slots-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Charts */
+    .charts-row,
+    .analytics-row {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Referral */
+    .referral-content {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Tables */
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .table-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        max-width: 100%;
+    }
+    
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        padding: var(--spacing-md);
+    }
+    
+    .large-modal {
+        max-width: 95%;
+    }
+    
+    .lead-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile - 480px and below */
+@media (max-width: 480px) {
+    /* Typography */
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    
+    /* Hero */
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    /* Cards */
+    .card {
+        padding: var(--spacing-md);
+    }
+    
+    /* Buttons */
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline,
+    .btn-submit {
+        padding: 0.625rem 1rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Dashboard Nav */
+    .user-name {
+        display: none;
+    }
+    
+    /* Recommendations */
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Admin Panel Responsive */
+    .admin-nav .nav-content {
+        padding: 0 var(--spacing-md);
+    }
+
+    .nav-actions {
+        gap: var(--spacing-sm);
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+    }
+
+    .header-filters {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+
+    .filter-select {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .metric-card {
+        padding: var(--spacing-lg);
+    }
+
+    .metric-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.25rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .metric-value {
+        font-size: 1.5rem;
+    }
+
+    .stat-box {
+        padding: var(--spacing-md);
+    }
+
+    .stat-box i {
+        font-size: 1.5rem;
+        width: 35px;
+    }
+
+    .rfm-card {
+        padding: var(--spacing-md);
+    }
+
+    .rfm-count {
+        font-size: 1.5rem;
+    }
+}
+
+/* Desktop - 1024px and above */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1280px;
+    }
+    
+    /* Enhanced hover effects on desktop */
+    .feature-card:hover,
+    .pricing-card:hover {
+        transform: translateY(-8px);
+    }
+}
+
+/* Touch-friendly styles for mobile */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch target sizes */
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
+        min-height: 44px;
+    }
+    
+    .nav-links a {
+        padding: var(--spacing-md);
+    }
+    
+    /* Remove hover effects */
+    .feature-card:hover,
+    .pricing-card:hover {
+        transform: none;
+    }
+}

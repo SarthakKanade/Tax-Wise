@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Tax Wise Advisor</title>
+    <link rel="stylesheet" href="./css/modern-ui.css">
+    <link rel="stylesheet" href="./css/modern-components.css">
+    <link rel="stylesheet" href="./css/modern-layout.css">
+    <link rel="stylesheet" href="./css/modern-responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-content">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Tax Wise Advisor</span>
+                </div>
+                <div class="nav-menu">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="profile.html" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="services.html" class="nav-link">
+                        <i class="fas fa-shopping-cart"></i> Services
+                    </a>
+                    <a href="documents.html" class="nav-link active">
+                        <i class="fas fa-folder"></i> Documents
+                    </a>
+                    <a href="transactions.html" class="nav-link">
+                        <i class="fas fa-credit-card"></i> Credits
+                    </a>
+                    <a href="referrals.html" class="nav-link">
+                        <i class="fas fa-users"></i> Referrals
+                    </a>
+                </div>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <span class="user-name" id="userName">Loading...</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                </div>
+                <button id="logoutBtn" class="btn-outline-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Documents Content -->
+    <div class="dashboard-container single-page">
+        <main class="dashboard-main">
+            <!-- Documents Header -->
+            <div class="documents-header">
+                <div class="header-content">
+                    <h1>Document Manager</h1>
+                    <p>Securely store and manage your tax documents in one place</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-primary" onclick="openUploadModal()">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Documents
+                    </button>
+                </div>
+            </div>
+
+            <!-- Storage Summary -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-pie"></i> Storage Overview
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="storage-stats">
+                        <div class="storage-item">
+                            <div class="storage-icon">
+                                <i class="fas fa-hdd"></i>
+                            </div>
+                            <div class="storage-info">
+                                <h3>Total Storage</h3>
+                                <div class="storage-bar">
+                                    <div class="storage-used" id="storageUsed" style="width: 0%"></div>
+                                </div>
+                                <p><span id="usedStorage">0 MB</span> of <span id="totalStorage">1 GB</span> used</p>
+                            </div>
+                        </div>
+                        <div class="storage-summary">
+                            <div class="summary-item">
+                                <span class="count" id="totalFiles">0</span>
+                                <span class="label">Total Files</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="count" id="totalFolders">0</span>
+                                <span class="label">Folders</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="count" id="sharedFiles">0</span>
+                                <span class="label">Shared</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Categories -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-folder-open"></i> Document Categories
+                    </h2>
+                </div>
+                <div class="card-content">
+                    <div class="category-grid">
+                        <div class="doc-category" onclick="filterDocuments('tax-returns')">
+                            <div class="category-icon tax-returns">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                            <h3>Tax Returns</h3>
+                            <p>Filed tax returns and related documents</p>
+                            <span class="file-count" id="taxReturnsCount">0 files</span>
+                        </div>
+                        <div class="doc-category" onclick="filterDocuments('income-docs')">
+                            <div class="category-icon income-docs">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h3>Income Documents</h3>
+                            <p>Salary slips, Form 16, business income</p>
+                            <span class="file-count" id="incomeDocsCount">0 files</span>
+                        </div>
+                        <div class="doc-category" onclick="filterDocuments('investments')">
+                            <div class="category-icon investments">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Investment Proofs</h3>
+                            <p>80C, 80D, ELSS, PPF, insurance documents</p>
+                            <span class="file-count" id="investmentsCount">0 files</span>
+                        </div>
+                        <div class="doc-category" onclick="filterDocuments('bank-statements')">
+                            <div class="category-icon bank-statements">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <h3>Bank Statements</h3>
+                            <p>Bank statements and financial records</p>
+                            <span class="file-count" id="bankStatementsCount">0 files</span>
+                        </div>
+                        <div class="doc-category" onclick="filterDocuments('receipts')">
+                            <div class="category-icon receipts">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <h3>Receipts & Bills</h3>
+                            <p>Medical bills, donation receipts, expenses</p>
+                            <span class="file-count" id="receiptsCount">0 files</span>
+                        </div>
+                        <div class="doc-category" onclick="filterDocuments('others')">
+                            <div class="category-icon others">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                            <h3>Other Documents</h3>
+                            <p>Miscellaneous tax-related documents</p>
+                            <span class="file-count" id="othersCount">0 files</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document List -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-list"></i> My Documents
+                    </h2>
+                    <div class="document-controls">
+                        <div class="view-toggle">
+                            <button class="view-btn active" onclick="setView('grid')" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" onclick="setView('list')" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                        <div class="sort-dropdown">
+                            <select id="sortBy" onchange="sortDocuments()">
+                                <option value="date-desc">Newest First</option>
+                                <option value="date-asc">Oldest First</option>
+                                <option value="name-asc">Name A-Z</option>
+                                <option value="name-desc">Name Z-A</option>
+                                <option value="size-desc">Largest First</option>
+                                <option value="size-asc">Smallest First</option>
+                            </select>
+                        </div>
+                        <div class="filter-dropdown">
+                            <select id="filterBy" onchange="filterDocuments()">
+                                <option value="all">All Categories</option>
+                                <option value="tax-returns">Tax Returns</option>
+                                <option value="income-docs">Income Documents</option>
+                                <option value="investments">Investment Proofs</option>
+                                <option value="bank-statements">Bank Statements</option>
+                                <option value="receipts">Receipts & Bills</option>
+                                <option value="others">Other Documents</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="documents-container" id="documentsContainer">
+                        <div class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>No documents uploaded yet</h3>
+                            <p>Start by uploading your tax documents to keep them organized and secure</p>
+                            <button class="btn-primary" onclick="openUploadModal()">
+                                <i class="fas fa-cloud-upload-alt"></i> Upload Your First Document
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Upload Documents</h2>
+                <button class="modal-close" onclick="closeUploadModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-zone" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Drag & Drop Files Here</h3>
+                        <p>or click to browse files</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" onchange="handleFileSelect(event)">
+                        <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i> Browse Files
+                        </button>
+                    </div>
+                </div>
+                <div class="upload-options">
+                    <div class="form-group">
+                        <label for="documentCategory">Category</label>
+                        <select id="documentCategory" required>
+                            <option value="">Select category</option>
+                            <option value="tax-returns">Tax Returns</option>
+                            <option value="income-docs">Income Documents</option>
+                            <option value="investments">Investment Proofs</option>
+                            <option value="bank-statements">Bank Statements</option>
+                            <option value="receipts">Receipts & Bills</option>
+                            <option value="others">Other Documents</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="documentDescription">Description (Optional)</label>
+                        <textarea id="documentDescription" placeholder="Add a description for your documents" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="selected-files" id="selectedFiles">
+                    <!-- Selected files will appear here -->
+                </div>
+                <div class="upload-actions">
+                    <button class="btn-secondary" onclick="closeUploadModal()">Cancel</button>
+                    <button class="btn-primary" id="uploadBtn" onclick="uploadFiles()" disabled>
+                        <i class="fas fa-cloud-upload-alt"></i> Upload Files
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="previewTitle">Document Preview</h2>
+                <div class="preview-actions">
+                    <button class="btn-outline" onclick="downloadDocument(currentPreviewDoc)">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="btn-outline" onclick="shareDocument(currentPreviewDoc)">
+                        <i class="fas fa-share"></i> Share
+                    </button>
+                    <button class="modal-close" onclick="closePreviewModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="preview-container" id="previewContainer">
+                    <!-- Document preview will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Actions Modal -->
+    <div id="actionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Document Actions</h2>
+                <button class="modal-close" onclick="closeActionsModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="action-list">
+                    <button class="action-item" onclick="previewDocument(selectedDocument)">
+                        <i class="fas fa-eye"></i>
+                        <span>Preview</span>
+                    </button>
+                    <button class="action-item" onclick="downloadDocument(selectedDocument)">
+                        <i class="fas fa-download"></i>
+                        <span>Download</span>
+                    </button>
+                    <button class="action-item" onclick="shareDocument(selectedDocument)">
+                        <i class="fas fa-share"></i>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-item" onclick="renameDocument(selectedDocument)">
+                        <i class="fas fa-edit"></i>
+                        <span>Rename</span>
+                    </button>
+                    <button class="action-item" onclick="moveDocument(selectedDocument)">
+                        <i class="fas fa-folder"></i>
+                        <span>Move to Category</span>
+                    </button>
+                    <button class="action-item danger" onclick="deleteDocument(selectedDocument)">
+                        <i class="fas fa-trash"></i>
+                        <span>Delete</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="./js/firebase.js"></script>
+    
+    <!-- Unified API & Documents -->
+    <script src="../shared/js/firebase-api.js"></script>
+    <script src="./js/dashboard-unified.js"></script>
+
+    <script>
+        // Documents page functionality using unified API
+        class DocumentsPage {
+            constructor() {
+                this.api = window.TaxWiseAPI;
+                this.documents = [];
+            }
+
+            async init() {
+                if (!this.api.isAuthenticated()) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                await this.loadDocuments();
+                this.setupEventListeners();
+            }
+
+            async loadDocuments() {
+                try {
+                    const result = await this.api.getUserDocuments();
+                    if (result.success) {
+                        this.documents = result.documents || [];
+                        this.displayDocuments();
+                    }
+                } catch (error) {
+                    console.error('Error loading documents:', error);
+                    this.showError('Failed to load documents');
+                }
+            }
+
+            displayDocuments() {
+                const container = document.getElementById('documentsContainer');
+                if (!container) return;
+
+                if (this.documents.length === 0) {
+                    container.innerHTML = `
+                        <div class="no-documents">
+                            <i class="fas fa-folder-open"></i>
+                            <h3>No Documents Yet</h3>
+                            <p>Upload your first document to get started</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const documentsHTML = this.documents.map(doc => `
+                    <div class="document-item">
+                        <div class="document-icon">
+                            <i class="fas fa-${this.getFileIcon(doc.fileType)}"></i>
+                        </div>
+                        <div class="document-info">
+                            <h4>${doc.fileName}</h4>
+                            <p>Category: ${doc.category || 'General'}</p>
+                            <p>Uploaded: ${this.api.formatDate(doc.createdAt)}</p>
+                            ${doc.fileSize ? `<p>Size: ${this.formatFileSize(doc.fileSize)}</p>` : ''}
+                        </div>
+                        <div class="document-actions">
+                            ${doc.downloadURL ? `<a href="${doc.downloadURL}" target="_blank" class="btn btn-sm btn-primary">View</a>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                container.innerHTML = documentsHTML;
+            }
+
+            getFileIcon(fileType) {
+                if (!fileType) return 'file';
+                
+                const type = fileType.toLowerCase();
+                if (type.includes('pdf')) return 'file-pdf';
+                if (type.includes('image') || type.includes('jpg') || type.includes('png')) return 'file-image';
+                if (type.includes('word') || type.includes('doc')) return 'file-word';
+                if (type.includes('excel') || type.includes('sheet')) return 'file-excel';
+                return 'file';
+            }
+
+            formatFileSize(bytes) {
+                if (!bytes) return 'Unknown size';
+                
+                const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                if (bytes === 0) return '0 Bytes';
+                
+                const i = Math.floor(Math.log(bytes) / Math.log(1024));
+                return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
+            }
+
+            setupEventListeners() {
+                // File upload functionality (simplified for college project)
+                const uploadBtn = document.getElementById('uploadBtn');
+                if (uploadBtn) {
+                    uploadBtn.addEventListener('click', () => {
+                        this.showUploadInfo();
+                    });
+                }
+
+                // Refresh button
+                const refreshBtn = document.getElementById('refreshBtn');
+                if (refreshBtn) {
+                    refreshBtn.addEventListener('click', () => {
+                        this.loadDocuments();
+                    });
+                }
+            }
+
+            showUploadInfo() {
+                alert('Document upload feature:\n\nFor the college project demo, documents can be managed through the Firebase Console.\n\nIn a production environment, this would integrate with Firebase Storage for file uploads.');
+            }
+
+            showError(message) {
+                const container = document.getElementById('documentsContainer');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="error-message">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>${message}</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Initialize documents page
+        document.addEventListener('DOMContentLoaded', async () => {
+            window.documentsPage = new DocumentsPage();
+            await window.documentsPage.init();
+        });
+
+        // Logout function
+        function logout() {
+            if (window.TaxWiseAPI) {
+                window.TaxWiseAPI.signOut().then(() => {
+                    window.location.href = 'login.html';
+                });
+            }
+        }
