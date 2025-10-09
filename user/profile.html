@@ -4,44 +4,1133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile - Tax Wise Advisor</title>
-    <link rel="stylesheet" href="./css/modern-ui.css">
-    <link rel="stylesheet" href="./css/modern-components.css">
-    <link rel="stylesheet" href="./css/modern-layout.css">
-    <link rel="stylesheet" href="./css/modern-responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4a6bff;
+            --primary-light: #eef1ff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --border-radius: 16px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.dashboard-body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .dashboard-nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: var(--transition);
+            border-radius: var(--border-radius);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-outline-small {
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* User Header Section */
+        .user-header {
+            background: linear-gradient(135deg, var(--primary), #3a5bd9);
+            color: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .user-header-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .user-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            flex-shrink: 0;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .user-details h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-email {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .user-credits {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .credit-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .credit-display i {
+            font-size: 1.5rem;
+            color: #ffd700;
+        }
+
+        .btn-small-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-small-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .dashboard-container {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid #e1e4e8;
+            padding: 2rem 0;
+            position: fixed;
+            left: 0;
+            top: 70px;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-title i {
+            color: var(--primary);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: var(--gray);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .sidebar-menu i {
+            width: 18px;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            margin-left: 0;
+            padding: 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Profile Content */
+        .profile-header {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .profile-avatar-section {
+            flex-shrink: 0;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-light);
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-email {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Profile Form */
+        .profile-form-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section-title i {
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-label i {
+            color: var(--primary);
+            width: 16px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e1e4e8;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.1);
+        }
+
+        .form-input:disabled {
+            background: #f8f9fa;
+            color: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-save {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover {
+            background: #3a5bd9;
+            transform: translateY(-2px);
+        }
+
+        /* Profile Progress Indicator */
+        .profile-progress {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .progress-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .progress-percentage {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #3a5bd9);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e9ecef;
+        }
+
+        .progress-dot.completed {
+            background: var(--success);
+        }
+
+        .progress-dot.partial {
+            background: var(--warning);
+        }
+
+        /* Profile Sections */
+        .profile-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .completion-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .completion-good {
+            background: var(--success);
+            color: white;
+        }
+
+        .completion-poor {
+            background: var(--danger);
+            color: white;
+        }
+
+        .completion-fair {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Form Styling */
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .field-label i {
+            color: var(--primary);
+            width: 14px;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e1e4e8;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.1);
+        }
+
+        .field-input:disabled {
+            background: #f8f9fa;
+            color: var(--gray);
+            cursor: not-allowed;
+        }
+
+        .field-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e1e4e8;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .field-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 107, 255, 0.1);
+        }
+
+        .field-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .field-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .field-checkbox label {
+            font-size: 0.9rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .field-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Notification Preferences */
+        .notification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+        }
+
+        .notification-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        /* Investment Preferences */
+        .investment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .investment-option {
+            padding: 1rem;
+            border: 2px solid #e1e4e8;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .investment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .investment-option.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .investment-option h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .investment-option p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Tax Information */
+        .tax-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Save Button */
+        .save-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: #3a5bd9;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .status-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .status-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .form-container,
+            .tax-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-group {
+                grid-template-columns: 1fr;
+            }
+
+            .investment-options {
+                grid-template-columns: 1fr;
+            }
+
+            .notification-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Credit Balance Section */
+        .credit-section {
+            background: linear-gradient(135deg, var(--primary), #3a5bd9);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .credit-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .credit-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Recent Activity */
+        .activity-section {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.credit {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .activity-icon.purchase {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-date {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .activity-amount {
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .dashboard-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .dashboard-main {
+                margin-left: 0;
+                max-width: 100vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-user {
+                gap: 10px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .dashboard-main {
+                padding: 1rem;
+            }
+
+            .user-header {
+                padding: 1.5rem;
+            }
+
+            .user-header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .user-details h1 {
+                font-size: 2rem;
+            }
+
+            .user-credits {
+                justify-content: center;
+            }
+
+            .profile-progress,
+            .profile-section,
+            .save-section {
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-main {
+                padding: 0.5rem;
+            }
+
+            .profile-header,
+            .profile-form-section,
+            .credit-section,
+            .activity-section {
+                padding: 1rem;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+
+            .profile-info h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(74, 107, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success/Error Messages */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .alert i {
+            font-size: 1.2rem;
+        }
+
+        /* Hidden class for mobile menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+        }
+    </style>
 </head>
 <body class="dashboard-body">
     <!-- Navigation -->
     <nav class="dashboard-nav">
         <div class="nav-content">
-            <div class="nav-left">
-                <div class="logo">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Tax Wise Advisor</span>
-                </div>
-                <div class="nav-menu">
-                    <a href="dashboard.html" class="nav-link">
-                        <i class="fas fa-home"></i> Dashboard
-                    </a>
-                    <a href="profile.html" class="nav-link active">
-                        <i class="fas fa-user"></i> Profile
-                    </a>
-                    <a href="services.html" class="nav-link">
-                        <i class="fas fa-shopping-cart"></i> Services
-                    </a>
-                    <a href="documents.html" class="nav-link">
-                        <i class="fas fa-folder"></i> Documents
-                    </a>
-                    <a href="transactions.html" class="nav-link">
-                        <i class="fas fa-credit-card"></i> Credits
-                    </a>
-                    <a href="referrals.html" class="nav-link">
-                        <i class="fas fa-users"></i> Referrals
-                    </a>
-                </div>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Tax Wise</span>
+            </div>
+            <div class="nav-menu">
+                <a href="profile.html" class="nav-link active">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="services.html" class="nav-link">
+                    <i class="fas fa-shopping-cart"></i> Services
+                </a>
+                <a href="documents.html" class="nav-link">
+                    <i class="fas fa-folder"></i> Documents
+                </a>
+                <a href="credits.html" class="nav-link">
+                    <i class="fas fa-credit-card"></i> Credits
+                </a>
+                <a href="feedback.html" class="nav-link">
+                    <i class="fas fa-comment"></i> Feedback
+                </a>
             </div>
             <div class="nav-user">
                 <div class="user-info">
@@ -54,442 +1143,1088 @@
             </div>
         </div>
     </nav>
+    <!-- Sidebar for mobile -->
 
-    <!-- Main Profile Content -->
-    <div class="dashboard-container single-page">
+    <!-- Main Content -->
+    <div class="dashboard-container">
         <main class="dashboard-main">
-            <!-- Profile Header -->
-            <div class="profile-header">
-                <div class="profile-info">
-                    <div class="profile-avatar">
-                        <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff&size=80" alt="Profile" id="profileAvatar">
-                        <button class="avatar-edit-btn" onclick="changeAvatar()">
-                            <i class="fas fa-camera"></i>
-                        </button>
+            <!-- User Info Header -->
+            <div class="user-header">
+                <div class="user-header-content">
+                    <div class="user-avatar-large" id="userAvatarLarge">
+                        <i class="fas fa-user"></i>
                     </div>
-                    <div class="profile-details">
-                        <h1 id="profileName">Loading...</h1>
-                        <p id="profileEmail">Loading...</p>
-                        <div class="profile-stats">
-                            <div class="stat">
-                                <span class="stat-value" id="profileCompletion">0%</span>
-                                <span class="stat-label">Profile Complete</span>
+                    <div class="user-details">
+                        <h1 id="userDisplayName">Loading...</h1>
+                        <p class="user-email" id="userEmail">Loading...</p>
+                        <div class="user-credits">
+                            <div class="credit-display">
+                                <i class="fas fa-coins"></i>
+                                <span id="headerCreditBalance">0</span>
+                                <span>Credits Available</span>
                             </div>
-                            <div class="stat">
-                                <span class="stat-value" id="creditBalance">0</span>
-                                <span class="stat-label">Credits</span>
-                            </div>
+                            <button class="btn-small-primary" onclick="goToCredits()">
+                                <i class="fas fa-plus"></i> Buy Credits
+                            </button>
                         </div>
                     </div>
-                </div>
-                <div class="profile-actions">
-                    <button class="btn-primary" onclick="saveProfile()">
-                        <i class="fas fa-save"></i> Save Changes
-                    </button>
                 </div>
             </div>
 
-            <!-- Profile Form -->
-            <div class="profile-form-container">
-                <!-- Personal Information -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-user"></i> Personal Information
-                        </h2>
+            <!-- Status Messages -->
+            <div id="statusContainer"></div>
+
+            <!-- Profile Progress -->
+            <div class="profile-progress">
+                <div class="progress-header">
+                    <div class="progress-title">Profile Completion</div>
+                    <div class="progress-percentage" id="completionPercentage">0%</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div class="progress-sections">
+                    <div class="progress-item">
+                        <div class="progress-dot" id="personalDot"></div>
+                        <span>Personal Info</span>
                     </div>
-                    <div class="card-content">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="firstName">First Name *</label>
-                                <input type="text" id="firstName" placeholder="Enter your first name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="lastName">Last Name *</label>
-                                <input type="text" id="lastName" placeholder="Enter your last name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="dateOfBirth">Date of Birth *</label>
-                                <input type="date" id="dateOfBirth" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="gender">Gender</label>
-                                <select id="gender">
-                                    <option value="">Select gender</option>
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                    <option value="other">Other</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" placeholder="+91 98765 43210">
-                            </div>
-                            <div class="form-group">
-                                <label for="address">Address</label>
-                                <textarea id="address" placeholder="Enter your full address" rows="3"></textarea>
-                            </div>
-                        </div>
+                    <div class="progress-item">
+                        <div class="progress-dot" id="taxDot"></div>
+                        <span>Tax Information</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-dot" id="investmentDot"></div>
+                        <span>Investment Preferences</span>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-dot" id="notificationDot"></div>
+                        <span>Notifications</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit Balance Section -->
+            <div class="credit-section" style="display: none;">
+                <div class="credit-amount" id="mainCreditBalance">0</div>
+                <div class="credit-label">Available Credits</div>
+                <button class="btn-outline-small" style="margin-top: 1rem; border-color: white; color: white;" onclick="goToCredits()">
+                    <i class="fas fa-plus"></i> Buy Credits
+                </button>
+            </div>
+
+            <!-- Personal Information Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        Personal Information
+                    </h2>
+                    <div class="completion-badge" id="personalBadge">Incomplete</div>
+                </div>
+
+                <div class="form-container">
+                    <div class="form-field">
+                        <label class="field-label" for="firstName">
+                            <i class="fas fa-user"></i>
+                            First Name *
+                        </label>
+                        <input type="text" id="firstName" class="field-input" placeholder="Enter your first name">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="lastName">
+                            <i class="fas fa-user"></i>
+                            Last Name *
+                        </label>
+                        <input type="text" id="lastName" class="field-input" placeholder="Enter your last name">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email Address *
+                        </label>
+                        <input type="email" id="email" class="field-input" disabled>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="phone">
+                            <i class="fas fa-phone"></i>
+                            Phone Number
+                        </label>
+                        <input type="tel" id="phone" class="field-input" placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="dateOfBirth">
+                            <i class="fas fa-calendar"></i>
+                            Date of Birth
+                        </label>
+                        <input type="date" id="dateOfBirth" class="field-input">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="gender">
+                            <i class="fas fa-venus-mars"></i>
+                            Gender
+                        </label>
+                        <select id="gender" class="field-select">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Address
+                        </label>
+                        <textarea id="address" class="field-input" rows="3" placeholder="Enter your full address"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Information Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        Tax Information
+                    </h2>
+                    <div class="completion-badge" id="taxBadge">Incomplete</div>
+                </div>
+
+                <div class="tax-info-grid">
+                    <div class="form-field">
+                        <label class="field-label" for="annualIncome">
+                            <i class="fas fa-rupee-sign"></i>
+                            Annual Income
+                        </label>
+                        <select id="annualIncome" class="field-select">
+                            <option value="">Select Income Range</option>
+                            <option value="0-2.5L">₹0 - ₹2.5 Lakh</option>
+                            <option value="2.5L-5L">₹2.5 - ₹5 Lakh</option>
+                            <option value="5L-10L">₹5 - ₹10 Lakh</option>
+                            <option value="10L-25L">₹10 - ₹25 Lakh</option>
+                            <option value="25L-50L">₹25 - ₹50 Lakh</option>
+                            <option value="50L-1CR">₹50 Lakh - ₹1 Crore</option>
+                            <option value="1CR+">₹1 Crore+</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="employmentType">
+                            <i class="fas fa-briefcase"></i>
+                            Employment Type
+                        </label>
+                        <select id="employmentType" class="field-select">
+                            <option value="">Select Employment Type</option>
+                            <option value="salaried">Salaried</option>
+                            <option value="self-employed">Self Employed</option>
+                            <option value="business">Business Owner</option>
+                            <option value="freelancer">Freelancer</option>
+                            <option value="retired">Retired</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="filingStatus">
+                            <i class="fas fa-users"></i>
+                            Filing Status
+                        </label>
+                        <select id="filingStatus" class="field-select">
+                            <option value="individual">Individual</option>
+                            <option value="joint">Joint Filing</option>
+                            <option value="huf">HUF (Hindu Undivided Family)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="panNumber">
+                            <i class="fas fa-id-card"></i>
+                            PAN Number
+                        </label>
+                        <input type="text" id="panNumber" class="field-input" placeholder="ABCDE1234F" maxlength="10">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="taxRegime">
+                            <i class="fas fa-balance-scale"></i>
+                            Tax Regime
+                        </label>
+                        <select id="taxRegime" class="field-select">
+                            <option value="">Select Tax Regime</option>
+                            <option value="old">Old Tax Regime</option>
+                            <option value="new">New Tax Regime</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="previousYearFiling">
+                            <i class="fas fa-history"></i>
+                            Previous Year Filing Status
+                        </label>
+                        <select id="previousYearFiling" class="field-select">
+                            <option value="">Select Filing Status</option>
+                            <option value="filed">Filed Return</option>
+                            <option value="not-filed">Not Filed</option>
+                            <option value="first-time">First Time Filer</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Preferences Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        Investment Preferences
+                    </h2>
+                    <div class="completion-badge" id="investmentBadge">Incomplete</div>
+                </div>
+
+                <div class="form-field" style="margin-bottom: 2rem;">
+                    <label class="field-label" for="investmentGoals">
+                        <i class="fas fa-bullseye"></i>
+                        Investment Goals
+                    </label>
+                    <select id="investmentGoals" class="field-select">
+                        <option value="">Select Investment Goal</option>
+                        <option value="wealth-creation">Wealth Creation</option>
+                        <option value="regular-income">Regular Income</option>
+                        <option value="tax-saving">Tax Saving</option>
+                        <option value="capital-protection">Capital Protection</option>
+                        <option value="retirement">Retirement Planning</option>
+                        <option value="child-education">Child Education</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <div class="form-field">
+                        <label class="field-label" for="investmentHorizon">
+                            <i class="fas fa-calendar-alt"></i>
+                            Investment Horizon
+                        </label>
+                        <select id="investmentHorizon" class="field-select">
+                            <option value="">Select Time Period</option>
+                            <option value="short-term">Short Term (1-3 years)</option>
+                            <option value="medium-term">Medium Term (3-7 years)</option>
+                            <option value="long-term">Long Term (7+ years)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label" for="monthlyInvestment">
+                            <i class="fas fa-rupee-sign"></i>
+                            Monthly Investment Capacity
+                        </label>
+                        <select id="monthlyInvestment" class="field-select">
+                            <option value="">Select Amount</option>
+                            <option value="0-5k">₹0 - ₹5,000</option>
+                            <option value="5k-15k">₹5,000 - ₹15,000</option>
+                            <option value="15k-30k">₹15,000 - ₹30,000</option>
+                            <option value="30k-50k">₹30,000 - ₹50,000</option>
+                            <option value="50k+">₹50,000+</option>
+                        </select>
                     </div>
                 </div>
 
-                <!-- Tax Information -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-calculator"></i> Tax Information
-                        </h2>
-                    </div>
-                    <div class="card-content">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="panNumber">PAN Number *</label>
-                                <input type="text" id="panNumber" placeholder="ABCDE1234F" maxlength="10" style="text-transform: uppercase;">
-                            </div>
-                            <div class="form-group">
-                                <label for="annualIncome">Annual Income *</label>
-                                <select id="annualIncome" required>
-                                    <option value="">Select income range</option>
-                                    <option value="0-250000">₹0 - ₹2.5L</option>
-                                    <option value="250000-500000">₹2.5L - ₹5L</option>
-                                    <option value="500000-750000">₹5L - ₹7.5L</option>
-                                    <option value="750000-1000000">₹7.5L - ₹10L</option>
-                                    <option value="1000000-1250000">₹10L - ₹12.5L</option>
-                                    <option value="1250000-1500000">₹12.5L - ₹15L</option>
-                                    <option value="1500000+">₹15L+</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="employmentType">Employment Type *</label>
-                                <select id="employmentType" required>
-                                    <option value="">Select employment type</option>
-                                    <option value="salaried">Salaried</option>
-                                    <option value="business">Business Owner</option>
-                                    <option value="freelancer">Freelancer</option>
-                                    <option value="retired">Retired</option>
-                                    <option value="student">Student</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="filingStatus">Filing Status *</label>
-                                <select id="filingStatus" required>
-                                    <option value="">Select filing status</option>
-                                    <option value="individual">Individual</option>
-                                    <option value="huf">HUF (Hindu Undivided Family)</option>
-                                    <option value="senior-citizen">Senior Citizen</option>
-                                    <option value="super-senior-citizen">Super Senior Citizen</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="previousYearFiling">Previous Year Filing</label>
-                                <select id="previousYearFiling">
-                                    <option value="">Select status</option>
-                                    <option value="filed">Filed</option>
-                                    <option value="not-filed">Not Filed</option>
-                                    <option value="first-time">First Time Filer</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="taxRegime">Preferred Tax Regime</label>
-                                <select id="taxRegime">
-                                    <option value="">Select regime</option>
-                                    <option value="old">Old Tax Regime</option>
-                                    <option value="new">New Tax Regime</option>
-                                </select>
-                            </div>
+                <div class="form-field">
+                    <label class="field-label" for="riskTolerance">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Risk Tolerance
+                    </label>
+                    <div class="investment-options">
+                        <div class="investment-option" data-value="low">
+                            <h4>Conservative</h4>
+                            <p>Prefer safety over high returns</p>
+                        </div>
+                        <div class="investment-option" data-value="medium">
+                            <h4>Moderate</h4>
+                            <p>Balance between risk and return</p>
+                        </div>
+                        <div class="investment-option" data-value="high">
+                            <h4>Aggressive</h4>
+                            <p>Willing to take risks for higher returns</p>
                         </div>
                     </div>
+                    <input type="hidden" id="riskTolerance" value="">
+                </div>
+            </div>
+
+            <!-- Notification Preferences Section -->
+            <div class="profile-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-bell"></i>
+                        Notification Preferences
+                    </h2>
+                    <div class="completion-badge" id="notificationBadge">Incomplete</div>
                 </div>
 
-                <!-- Investment Preferences -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-chart-pie"></i> Investment Preferences
-                        </h2>
-                    </div>
-                    <div class="card-content">
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="riskTolerance">Risk Tolerance</label>
-                                <select id="riskTolerance">
-                                    <option value="">Select risk level</option>
-                                    <option value="conservative">Conservative</option>
-                                    <option value="moderate">Moderate</option>
-                                    <option value="aggressive">Aggressive</option>
-                                </select>
+                <div class="notification-grid">
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <div class="notification-icon">
+                                <i class="fas fa-calendar-times"></i>
                             </div>
-                            <div class="form-group">
-                                <label for="investmentGoals">Investment Goals</label>
-                                <select id="investmentGoals">
-                                    <option value="">Select primary goal</option>
-                                    <option value="tax-saving">Tax Saving</option>
-                                    <option value="wealth-creation">Wealth Creation</option>
-                                    <option value="retirement">Retirement Planning</option>
-                                    <option value="child-education">Child Education</option>
-                                    <option value="home-purchase">Home Purchase</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="investmentHorizon">Investment Horizon</label>
-                                <select id="investmentHorizon">
-                                    <option value="">Select time frame</option>
-                                    <option value="short">Short Term (1-3 years)</option>
-                                    <option value="medium">Medium Term (3-7 years)</option>
-                                    <option value="long">Long Term (7+ years)</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="monthlyInvestment">Monthly Investment Capacity</label>
-                                <select id="monthlyInvestment">
-                                    <option value="">Select amount</option>
-                                    <option value="0-5000">₹0 - ₹5,000</option>
-                                    <option value="5000-10000">₹5,000 - ₹10,000</option>
-                                    <option value="10000-25000">₹10,000 - ₹25,000</option>
-                                    <option value="25000-50000">₹25,000 - ₹50,000</option>
-                                    <option value="50000+">₹50,000+</option>
-                                </select>
+                            <div>
+                                <div style="font-weight: 600;">Tax Deadlines</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Get notified about important tax deadlines</div>
                             </div>
                         </div>
+                        <label class="field-checkbox">
+                            <input type="checkbox" id="notifyDeadlines">
+                            <span class="checkmark"></span>
+                        </label>
                     </div>
-                </div>
 
-                <!-- Notification Preferences -->
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">
-                            <i class="fas fa-bell"></i> Notification Preferences
-                        </h2>
-                    </div>
-                    <div class="card-content">
-                        <div class="notification-settings">
-                            <div class="notification-item">
-                                <div class="notification-info">
-                                    <h4>Tax Deadlines</h4>
-                                    <p>Get notified about important tax filing deadlines</p>
-                                </div>
-                                <label class="toggle-switch">
-                                    <input type="checkbox" id="notifyDeadlines" checked>
-                                    <span class="toggle-slider"></span>
-                                </label>
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <div class="notification-icon">
+                                <i class="fas fa-chart-line"></i>
                             </div>
-                            <div class="notification-item">
-                                <div class="notification-info">
-                                    <h4>Investment Opportunities</h4>
-                                    <p>Receive alerts about new investment options</p>
-                                </div>
-                                <label class="toggle-switch">
-                                    <input type="checkbox" id="notifyInvestments" checked>
-                                    <span class="toggle-slider"></span>
-                                </label>
-                            </div>
-                            <div class="notification-item">
-                                <div class="notification-info">
-                                    <h4>Service Updates</h4>
-                                    <p>Stay updated on new services and features</p>
-                                </div>
-                                <label class="toggle-switch">
-                                    <input type="checkbox" id="notifyServices" checked>
-                                    <span class="toggle-slider"></span>
-                                </label>
-                            </div>
-                            <div class="notification-item">
-                                <div class="notification-info">
-                                    <h4>Referral Rewards</h4>
-                                    <p>Get notified when you earn referral credits</p>
-                                </div>
-                                <label class="toggle-switch">
-                                    <input type="checkbox" id="notifyReferrals" checked>
-                                    <span class="toggle-slider"></span>
-                                </label>
+                            <div>
+                                <div style="font-weight: 600;">Investment Updates</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Receive updates about your investments</div>
                             </div>
                         </div>
+                        <label class="field-checkbox">
+                            <input type="checkbox" id="notifyInvestments">
+                            <span class="checkmark"></span>
+                        </label>
                     </div>
-                </div>
 
-                <!-- Save Button -->
-                <div class="card">
-                    <div class="card-content">
-                        <div class="form-actions">
-                            <button type="button" class="btn-primary" onclick="saveProfileChanges()">
-                                <i class="fas fa-save"></i> Save Changes
-                            </button>
-                            <button type="button" class="btn-outline" onclick="location.reload()">
-                                <i class="fas fa-undo"></i> Reset
-                            </button>
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <div class="notification-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Referral Program</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Updates about referral rewards and programs</div>
+                            </div>
                         </div>
+                        <label class="field-checkbox">
+                            <input type="checkbox" id="notifyReferrals">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <div class="notification-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Service Updates</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Notifications about new services and features</div>
+                            </div>
+                        </div>
+                        <label class="field-checkbox">
+                            <input type="checkbox" id="notifyServices">
+                            <span class="checkmark"></span>
+                        </label>
                     </div>
                 </div>
+            </div>
+
+            <!-- Save Section -->
+            <div class="save-section">
+                <button class="btn-primary" id="saveBtn">
+                    <i class="fas fa-save"></i>
+                    Save Profile Changes
+                </button>
+                <button class="btn-secondary" id="resetBtn" style="margin-left: 1rem;">
+                    <i class="fas fa-undo"></i>
+                    Reset Changes
+                </button>
             </div>
         </main>
     </div>
 
-    <!-- Firebase Scripts -->
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
-    
-    <!-- Firebase Config -->
-    <script src="./js/firebase.js"></script>
-    
-    <!-- Unified API & Profile -->
-    <script src="../shared/js/firebase-api.js"></script>
-    <script src="./js/dashboard-unified.js"></script>
 
     <script>
-        // Profile page functionality using unified API
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+        };
+
+        // Initialize Firebase
+        console.log('🔥 Initializing Firebase for profile page...');
+        try {
+          if (firebase.apps.length === 0) {
+            firebase.initializeApp(firebaseConfig);
+            console.log('✅ Firebase app initialized');
+          } else {
+            console.log('✅ Firebase app already initialized');
+          }
+
+          // Test Firebase services
+          const testAuth = firebase.auth();
+          const testDb = firebase.firestore();
+          console.log('✅ Firebase services initialized:', { auth: !!testAuth, db: !!testDb });
+
+          // Test basic Firestore access (without using 'test' collection)
+          console.log('🔍 Testing Firestore access...');
+          // Just check if db is available, don't make actual calls that might be blocked
+
+        } catch (error) {
+          console.error('❌ Firebase initialization failed:', error);
+        }
+
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        // Profile Page Class
         class ProfilePage {
             constructor() {
-                this.api = window.TaxWiseAPI;
+                this.currentUser = null;
                 this.userProfile = null;
+                this.originalProfile = null;
             }
 
             async init() {
-                if (!this.api.isAuthenticated()) {
-                    window.location.href = 'login.html';
-                    return;
-                }
-
-                await this.loadUserProfile();
-                await this.loadCreditBalance();
-                this.setupEventListeners();
-            }
-
-            async loadUserProfile() {
-                try {
-                    const result = await this.api.getUserProfile();
-                    if (result.success) {
-                        this.userProfile = result.profile;
-                        this.displayProfile();
+                // Auth state change - wait for auth state to be determined
+                auth.onAuthStateChanged(user => {
+                    this.currentUser = user;
+                    if (user) {
+                        // Load user data with retry mechanism for new accounts
+                        this.loadUserDataWithRetry();
                     } else {
-                        this.showEmptyProfile();
+                        // Only redirect if we're sure the user is not authenticated
+                        setTimeout(() => {
+                            if (!auth.currentUser) {
+                                window.location.href = 'login-simple.html';
+                            }
+                        }, 200); // Increased delay to prevent flash
                     }
-                } catch (error) {
-                    console.error('Error loading profile:', error);
-                    this.showEmptyProfile();
-                }
-            }
+                });
 
-            async loadCreditBalance() {
-                try {
-                    const result = await this.api.getCreditBalance();
-                    if (result.success) {
-                        const balanceElement = document.getElementById('creditBalance');
-                        if (balanceElement) {
-                            balanceElement.textContent = result.balance || 0;
-                        }
-                    }
-                } catch (error) {
-                    console.error('Error loading balance:', error);
-                }
-            }
-
-            displayProfile() {
-                const profile = this.userProfile;
-                const currentUser = this.api.getCurrentUser();
-
-                // Personal Information
-                const personalInfo = profile?.personalInfo || {};
-                this.setFormValue('name', personalInfo.name || currentUser?.displayName || '');
-                this.setFormValue('email', personalInfo.email || currentUser?.email || '');
-                this.setFormValue('phone', personalInfo.phone || '');
-
-                // Tax Information
-                const taxInfo = profile?.taxInfo || {};
-                this.setFormValue('income', taxInfo.income || '');
-                this.setFormValue('filingStatus', taxInfo.filingStatus || '');
-                this.setFormValue('employmentType', taxInfo.employmentType || '');
-            }
-
-            showEmptyProfile() {
-                const currentUser = this.api.getCurrentUser();
-                this.setFormValue('email', currentUser?.email || '');
-                this.setFormValue('name', currentUser?.displayName || '');
-            }
-
-            setFormValue(fieldName, value) {
-                const field = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
-                if (field) {
-                    field.value = value;
-                }
-            }
-
-            setupEventListeners() {
-                const profileForm = document.getElementById('profileForm');
-                if (profileForm) {
-                    profileForm.addEventListener('submit', async (e) => {
-                        e.preventDefault();
-                        await this.updateProfile(e);
+                // Logout button
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', () => {
+                        auth.signOut().then(() => {
+                            window.location.href = 'login-simple.html';
+                        });
                     });
                 }
             }
 
-            async updateProfile(event) {
-                const formData = new FormData(event.target);
-                const profileData = {
-                    personalInfo: {
-                        name: formData.get('name'),
-                        email: formData.get('email'),
-                        phone: formData.get('phone')
-                    },
-                    taxInfo: {
-                        income: formData.get('income'),
-                        filingStatus: formData.get('filingStatus'),
-                        employmentType: formData.get('employmentType')
-                    }
-                };
+            // Load user data with retry mechanism for new accounts
+            async loadUserDataWithRetry(retryCount = 0) {
+                const maxRetries = 5;
+                const retryDelay = 1000; // 1 second
 
                 try {
-                    const result = await this.api.updateUserProfile(profileData);
-                    if (result.success) {
-                        this.showMessage('Profile updated successfully!', 'success');
-                        await this.loadUserProfile(); // Refresh profile
-                    } else {
-                        this.showMessage('Failed to update profile', 'error');
-                    }
+                    await this.loadUserInfo();
+                    await this.loadUserProfile();
+                    await this.loadUserStats();
+                    this.setupEventListeners();
                 } catch (error) {
-                    console.error('Error updating profile:', error);
-                    this.showMessage('Error updating profile', 'error');
+                    if (retryCount < maxRetries) {
+                        console.log(`Retrying user data load (attempt ${retryCount + 1}/${maxRetries})...`);
+                        setTimeout(() => {
+                            this.loadUserDataWithRetry(retryCount + 1);
+                        }, retryDelay);
+                    } else {
+                        console.error('Failed to load user data after multiple attempts:', error);
+                        this.showStatus('Error loading profile data. Please refresh the page.', 'error');
+                    }
                 }
             }
 
-            showMessage(message, type = 'info') {
-                const messageContainer = document.getElementById('messageContainer') || document.body;
-                
-                const messageElement = document.createElement('div');
-                messageElement.className = `message message-${type}`;
-                messageElement.textContent = message;
-                messageElement.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
-                    padding: 15px 20px;
-                    border-radius: 5px;
-                    color: white;
-                    z-index: 1000;
-                    background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
-                `;
-                
-                messageContainer.appendChild(messageElement);
-                
-                setTimeout(() => {
-                    messageElement.remove();
-                }, 3000);
+            // Load user info for navbar and profile display
+            loadUserInfo() {
+                if (!this.currentUser) return;
+
+                const userNameElement = document.getElementById('userName');
+                const userAvatarElement = document.getElementById('userAvatar');
+                const userDisplayNameElement = document.getElementById('userDisplayName');
+                const userEmailElement = document.getElementById('userEmail');
+                const userAvatarLargeElement = document.getElementById('userAvatarLarge');
+
+                const profileFirstName = this.userProfile?.firstName || this.userProfile?.personalInfo?.firstName || '';
+                const profileLastName = this.userProfile?.lastName || this.userProfile?.personalInfo?.lastName || '';
+
+                let displayName = `${profileFirstName} ${profileLastName}`.trim();
+                if (!displayName) {
+                    displayName = this.currentUser.displayName || '';
+                }
+                if (!displayName) {
+                    displayName = this.currentUser.email || 'User';
+                }
+
+                if (userNameElement) {
+                    userNameElement.textContent = displayName;
+                }
+
+                if (userDisplayNameElement) {
+                    userDisplayNameElement.textContent = displayName;
+                }
+
+                if (userEmailElement) {
+                    userEmailElement.textContent = this.currentUser.email || 'No email';
+                }
+
+                if (userAvatarElement) {
+                    if (this.currentUser.photoURL) {
+                        userAvatarElement.src = this.currentUser.photoURL;
+                        userAvatarElement.style.display = 'block';
+                    } else {
+                        const initials = displayName.charAt(0).toUpperCase();
+                        userAvatarElement.textContent = initials || 'U';
+                        userAvatarElement.style.display = 'flex';
+                        userAvatarElement.style.alignItems = 'center';
+                        userAvatarElement.style.justifyContent = 'center';
+                        userAvatarElement.style.backgroundColor = '#4a6bff';
+                        userAvatarElement.style.color = 'white';
+                        userAvatarElement.style.borderRadius = '50%';
+                        userAvatarElement.style.fontWeight = 'bold';
+                        userAvatarElement.style.width = '32px';
+                        userAvatarElement.style.height = '32px';
+                    }
+                }
+
+                if (userAvatarLargeElement) {
+                    if (this.currentUser.photoURL) {
+                        userAvatarLargeElement.innerHTML = `<img src="${this.currentUser.photoURL}" alt="User" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`;
+                    } else {
+                        const initials = displayName.charAt(0).toUpperCase() || 'U';
+                        userAvatarLargeElement.innerHTML = `<span style="font-size: 3rem; font-weight: bold;">${initials}</span>`;
+                    }
+                }
             }
-        }
 
-        // Initialize profile page
-        document.addEventListener('DOMContentLoaded', async () => {
-            window.profilePage = new ProfilePage();
-            await window.profilePage.init();
-        });
+            // Load user profile from Firestore
+            async loadUserProfile() {
+                if (!this.currentUser) return;
 
-        // Logout function
-        function logout() {
-            if (window.TaxWiseAPI) {
-                window.TaxWiseAPI.signOut().then(() => {
-                    window.location.href = 'login.html';
+                try {
+                    console.log('Loading user profile for:', this.currentUser.uid);
+
+                    // Show loading state
+                    this.showStatus('Loading profile...', 'info');
+
+                    // Try multiple times to load the profile (for new signups)
+                    let profileDoc = null;
+                    let attempts = 0;
+                    const maxAttempts = 5;
+
+                    while (attempts < maxAttempts) {
+                        attempts++;
+                        console.log(`📍 Profile loading attempt ${attempts}/${maxAttempts}`);
+                        console.log(`🔍 Looking for document: users/${this.currentUser.uid}`);
+                        console.log(`🔍 Current user UID:`, this.currentUser.uid);
+
+                        try {
+                          profileDoc = await db.collection('users').doc(this.currentUser.uid).get();
+                          console.log(`📋 Document exists:`, profileDoc.exists);
+                          console.log(`📋 Document ID:`, profileDoc.id);
+                          console.log(`📋 Document path:`, profileDoc.ref.path);
+
+                          if (profileDoc.exists) {
+                              console.log('✅ Profile found on attempt', attempts);
+                              console.log('📋 Profile data preview:', {
+                                  uid: profileDoc.data().uid,
+                                  email: profileDoc.data().email,
+                                  displayName: profileDoc.data().displayName,
+                                  hasPersonalInfo: !!profileDoc.data().personalInfo,
+                                  hasCreditBalance: 'creditBalance' in profileDoc.data()
+                              });
+                              break;
+                          } else {
+                              console.log('⏳ Profile not found, waiting before retry...');
+                              if (attempts < maxAttempts) {
+                                  await new Promise(resolve => setTimeout(resolve, 1000 * attempts)); // Progressive delay
+                              }
+                          }
+                        } catch (error) {
+                          console.error(`❌ Error during attempt ${attempts}:`, error);
+                          if (attempts < maxAttempts) {
+                              await new Promise(resolve => setTimeout(resolve, 1000));
+                          }
+                        }
+                    }
+
+                    if (profileDoc && profileDoc.exists) {
+                        this.userProfile = profileDoc.data();
+                        this.originalProfile = { ...this.userProfile };
+                        console.log('✅ Profile loaded successfully:', this.userProfile.email);
+                        console.log('📋 Personal info:', this.userProfile.personalInfo);
+                        this.hideStatus();
+                        this.populateFormFields();
+                        this.calculateProfileProgress();
+                    } else {
+                        // Profile doesn't exist after all attempts - create initial document
+                        console.log('🆕 No profile found after all attempts - creating Firestore document for new user');
+                        const initialProfile = this.createInitialProfile();
+                        await db.collection('users').doc(this.currentUser.uid).set(initialProfile, { merge: false });
+                        console.log('✅ Initial profile document created');
+
+                        this.userProfile = initialProfile;
+                        this.originalProfile = { ...this.userProfile };
+                        this.hideStatus();
+                        this.populateFormFields();
+                        this.calculateProfileProgress();
+                    }
+                } catch (error) {
+                    console.error('❌ Error loading user profile:', error);
+                    this.showStatus('Error loading profile data. Please refresh the page.', 'error');
+                    throw error; // Re-throw to trigger retry mechanism
+                }
+            }
+
+            // Create initial profile structure
+            createInitialProfile() {
+                let cachedFirstName = '';
+                let cachedLastName = '';
+
+                try {
+                    const cached = localStorage.getItem('taxwise_signup_name');
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        cachedFirstName = parsed?.firstName || '';
+                        cachedLastName = parsed?.lastName || '';
+
+                        localStorage.removeItem('taxwise_signup_name');
+                    }
+                } catch (cacheError) {
+                    console.warn('⚠️ Unable to read cached signup name data:', cacheError);
+                }
+
+                const displayName = this.currentUser.displayName || '';
+                let derivedFirstName = cachedFirstName;
+                let derivedLastName = cachedLastName;
+
+                if ((!derivedFirstName || !derivedLastName) && displayName.trim()) {
+                    const nameParts = displayName.trim().split(' ');
+                    if (!derivedFirstName) derivedFirstName = nameParts[0] || '';
+                    if (!derivedLastName) derivedLastName = nameParts.slice(1).join(' ');
+                }
+
+                return {
+                    uid: this.currentUser.uid,
+                    email: this.currentUser.email,
+                    displayName: this.currentUser.displayName || '',
+                    firstName: derivedFirstName,
+                    lastName: derivedLastName,
+                    photoURL: this.currentUser.photoURL || '',
+                    role: 'user',
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    creditBalance: 100,
+                    totalCreditsEarned: 100,
+                    totalCreditsSpent: 0,
+                    personalInfo: {
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        firstName: derivedFirstName,
+                        lastName: derivedLastName,
+                        dateOfBirth: '',
+                        gender: '',
+                        phone: '',
+                        address: ''
+                    },
+                    taxInfo: {
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        annualIncome: '',
+                        employmentType: '',
+                        filingStatus: 'individual',
+                        panNumber: '',
+                        taxRegime: '',
+                        previousYearFiling: ''
+                    },
+                    investmentPreferences: {
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        investmentGoals: '',
+                        investmentHorizon: '',
+                        monthlyInvestment: '',
+                        riskTolerance: ''
+                    },
+                    notificationPreferences: {
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        notifyDeadlines: true,
+                        notifyInvestments: true,
+                        notifyReferrals: true,
+                        notifyServices: true
+                    }
+                };
+            }
+
+            // Populate form fields with profile data
+            populateFormFields() {
+                if (!this.userProfile) return;
+
+                // Personal Information
+                const personalInfo = this.userProfile.personalInfo || {};
+                const firstName = personalInfo.firstName || this.userProfile.firstName || '';
+                const lastName = personalInfo.lastName || this.userProfile.lastName || '';
+
+                document.getElementById('firstName').value = firstName;
+                document.getElementById('lastName').value = lastName;
+                document.getElementById('email').value = this.userProfile.email || '';
+                document.getElementById('phone').value = personalInfo.phone || '';
+                document.getElementById('dateOfBirth').value = personalInfo.dateOfBirth || '';
+                document.getElementById('gender').value = personalInfo.gender || '';
+                document.getElementById('address').value = personalInfo.address || '';
+
+                // Tax Information
+                const taxInfo = this.userProfile.taxInfo || {};
+                document.getElementById('annualIncome').value = taxInfo.annualIncome || '';
+                document.getElementById('employmentType').value = taxInfo.employmentType || '';
+                document.getElementById('filingStatus').value = taxInfo.filingStatus || 'individual';
+                document.getElementById('panNumber').value = taxInfo.panNumber || '';
+                document.getElementById('taxRegime').value = taxInfo.taxRegime || '';
+                document.getElementById('previousYearFiling').value = taxInfo.previousYearFiling || '';
+
+                // Investment Preferences
+                const investmentPrefs = this.userProfile.investmentPreferences || {};
+                document.getElementById('investmentGoals').value = investmentPrefs.investmentGoals || '';
+                document.getElementById('investmentHorizon').value = investmentPrefs.investmentHorizon || '';
+                document.getElementById('monthlyInvestment').value = investmentPrefs.monthlyInvestment || '';
+                document.getElementById('riskTolerance').value = investmentPrefs.riskTolerance || '';
+
+                // Select risk tolerance option
+                if (investmentPrefs.riskTolerance) {
+                    const riskOptions = document.querySelectorAll('.investment-option');
+                    riskOptions.forEach(option => {
+                        if (option.dataset.value === investmentPrefs.riskTolerance) {
+                            option.classList.add('selected');
+                        } else {
+                            option.classList.remove('selected');
+                        }
+                    });
+                }
+
+                // Notification Preferences
+                const notifPrefs = this.userProfile.notificationPreferences || {};
+                document.getElementById('notifyDeadlines').checked = notifPrefs.notifyDeadlines !== false;
+                document.getElementById('notifyInvestments').checked = notifPrefs.notifyInvestments !== false;
+                document.getElementById('notifyReferrals').checked = notifPrefs.notifyReferrals !== false;
+                document.getElementById('notifyServices').checked = notifPrefs.notifyServices !== false;
+            }
+
+            // Calculate profile completion progress
+            calculateProfileProgress() {
+                if (!this.userProfile) return;
+
+                let totalFields = 0;
+                let completedFields = 0;
+
+                // Personal Info (7 fields)
+                const personalInfo = this.userProfile.personalInfo || {};
+                const personalFields = ['firstName', 'lastName', 'phone', 'dateOfBirth', 'gender', 'address'];
+                totalFields += personalFields.length;
+
+                personalFields.forEach(field => {
+                    if (personalInfo[field] && personalInfo[field].trim() !== '') {
+                        completedFields++;
+                    }
+                });
+
+                // Tax Info (6 fields)
+                const taxInfo = this.userProfile.taxInfo || {};
+                const taxFields = ['annualIncome', 'employmentType', 'filingStatus', 'panNumber', 'taxRegime', 'previousYearFiling'];
+                totalFields += taxFields.length;
+
+                taxFields.forEach(field => {
+                    if (taxInfo[field] && taxInfo[field].trim() !== '') {
+                        completedFields++;
+                    }
+                });
+
+                // Investment Preferences (4 fields)
+                const investmentPrefs = this.userProfile.investmentPreferences || {};
+                const investmentFields = ['investmentGoals', 'investmentHorizon', 'monthlyInvestment', 'riskTolerance'];
+                totalFields += investmentFields.length;
+
+                investmentFields.forEach(field => {
+                    if (investmentPrefs[field] && investmentPrefs[field].trim() !== '') {
+                        completedFields++;
+                    }
+                });
+
+                // Notifications (4 fields - all are boolean, so count as completed if not default false)
+                const notifPrefs = this.userProfile.notificationPreferences || {};
+                totalFields += 4;
+                if (notifPrefs.notifyDeadlines !== false) completedFields++;
+                if (notifPrefs.notifyInvestments !== false) completedFields++;
+                if (notifPrefs.notifyReferrals !== false) completedFields++;
+                if (notifPrefs.notifyServices !== false) completedFields++;
+
+                const percentage = totalFields > 0 ? Math.round((completedFields / totalFields) * 100) : 0;
+
+                // Update progress display
+                document.getElementById('completionPercentage').textContent = `${percentage}%`;
+                document.getElementById('progressFill').style.width = `${percentage}%`;
+
+                // Update section completion badges and dots
+                this.updateSectionProgress('personal', this.calculateSectionProgress(personalFields, personalInfo));
+                this.updateSectionProgress('tax', this.calculateSectionProgress(taxFields, taxInfo));
+                this.updateSectionProgress('investment', this.calculateSectionProgress(investmentFields, investmentPrefs));
+                this.updateSectionProgress('notification', this.calculateNotificationProgress(notifPrefs));
+            }
+
+            // Calculate progress for a specific section
+            calculateSectionProgress(fields, data) {
+                let completed = 0;
+                fields.forEach(field => {
+                    if (data[field] && data[field].trim() !== '') {
+                        completed++;
+                    }
+                });
+                return completed / fields.length;
+            }
+
+            // Calculate notification progress
+            calculateNotificationProgress(notifPrefs) {
+                let completed = 0;
+                if (notifPrefs.notifyDeadlines !== false) completed++;
+                if (notifPrefs.notifyInvestments !== false) completed++;
+                if (notifPrefs.notifyReferrals !== false) completed++;
+                if (notifPrefs.notifyServices !== false) completed++;
+                return completed / 4;
+            }
+
+            // Update section progress display
+            updateSectionProgress(section, progress) {
+                const badge = document.getElementById(`${section}Badge`);
+                const dot = document.getElementById(`${section}Dot`);
+
+                if (progress === 1) {
+                    badge.textContent = 'Complete';
+                    badge.className = 'completion-badge completion-good';
+                    dot.className = 'progress-dot completed';
+                } else if (progress > 0) {
+                    badge.textContent = `${Math.round(progress * 100)}% Complete`;
+                    badge.className = 'completion-badge completion-fair';
+                    dot.className = 'progress-dot partial';
+                } else {
+                    badge.textContent = 'Incomplete';
+                    badge.className = 'completion-badge completion-poor';
+                    dot.className = 'progress-dot';
+                }
+            }
+
+            // Setup event listeners
+            setupEventListeners() {
+                // Investment option selection
+                const investmentOptions = document.querySelectorAll('.investment-option');
+                investmentOptions.forEach(option => {
+                    option.addEventListener('click', () => {
+                        investmentOptions.forEach(opt => opt.classList.remove('selected'));
+                        option.classList.add('selected');
+                        document.getElementById('riskTolerance').value = option.dataset.value;
+                    });
+                });
+
+                // Form submission
+                document.getElementById('saveBtn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.saveProfile();
+                });
+
+                // Reset button
+                document.getElementById('resetBtn').addEventListener('click', () => {
+                    this.populateFormFields();
+                    this.showStatus('Form reset to saved values', 'info');
                 });
             }
+
+            // Collect form data
+            collectFormData() {
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+
+                return {
+                    firstName,
+                    lastName,
+                    personalInfo: {
+                        firstName,
+                        lastName,
+                        phone: document.getElementById('phone').value,
+                        dateOfBirth: document.getElementById('dateOfBirth').value,
+                        gender: document.getElementById('gender').value,
+                        address: document.getElementById('address').value,
+                        updatedAt: new Date().toISOString()
+                    },
+                    taxInfo: {
+                        annualIncome: document.getElementById('annualIncome').value,
+                        employmentType: document.getElementById('employmentType').value,
+                        filingStatus: document.getElementById('filingStatus').value,
+                        panNumber: document.getElementById('panNumber').value,
+                        taxRegime: document.getElementById('taxRegime').value,
+                        previousYearFiling: document.getElementById('previousYearFiling').value,
+                        updatedAt: new Date().toISOString()
+                    },
+                    investmentPreferences: {
+                        investmentGoals: document.getElementById('investmentGoals').value,
+                        investmentHorizon: document.getElementById('investmentHorizon').value,
+                        monthlyInvestment: document.getElementById('monthlyInvestment').value,
+                        riskTolerance: document.getElementById('riskTolerance').value,
+                        updatedAt: new Date().toISOString()
+                    },
+                    notificationPreferences: {
+                        notifyDeadlines: document.getElementById('notifyDeadlines').checked,
+                        notifyInvestments: document.getElementById('notifyInvestments').checked,
+                        notifyReferrals: document.getElementById('notifyReferrals').checked,
+                        notifyServices: document.getElementById('notifyServices').checked,
+                        updatedAt: new Date().toISOString()
+                    },
+                    updatedAt: new Date().toISOString()
+                };
+            }
+
+            // Save profile to Firestore
+            async saveProfile() {
+                if (!this.currentUser) return;
+
+                let saveBtn;
+                let originalText = '';
+
+                try {
+                    saveBtn = document.getElementById('saveBtn');
+                    if (saveBtn) {
+                        originalText = saveBtn.innerHTML;
+                        saveBtn.disabled = true;
+                        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                    }
+
+                    const formData = this.collectFormData();
+
+                    // Merge with existing profile data
+                    const updatedProfile = {
+                        ...this.userProfile,
+                        ...formData
+                    };
+
+                    // Save to Firestore
+                    await db.collection('users').doc(this.currentUser.uid).set(updatedProfile, { merge: true });
+
+                    // Update local profile data
+                    this.userProfile = updatedProfile;
+                    this.originalProfile = { ...updatedProfile };
+
+                    // Recalculate progress
+                    this.calculateProfileProgress();
+
+                    // Show success message
+                    this.showStatus('Profile updated successfully!', 'success');
+
+                } catch (error) {
+                    console.error('Error saving profile:', error);
+                    this.showStatus('Error saving profile: ' + error.message, 'error');
+                } finally {
+                    const finalSaveBtn = saveBtn || document.getElementById('saveBtn');
+                    if (finalSaveBtn) {
+                        finalSaveBtn.disabled = false;
+                        finalSaveBtn.innerHTML = originalText || 'Save Profile Changes';
+                    }
+                }
+            }
+
+            // Load user stats
+            async loadUserStats() {
+                if (!this.currentUser) return;
+
+                try {
+                    // Load credit balance from users collection
+                    const userDoc = await db.collection('users').doc(this.currentUser.uid).get();
+                    if (userDoc.exists) {
+                        const userData = userDoc.data();
+                        const creditBalance = userData.creditBalance || 0;
+
+                        // Update header credit balance if element exists
+                        const headerCreditElement = document.getElementById('headerCreditBalance');
+                        if (headerCreditElement) {
+                            headerCreditElement.textContent = creditBalance;
+                        }
+
+                        // Update main credit balance if element exists
+                        const mainCreditElement = document.getElementById('mainCreditBalance');
+                        if (mainCreditElement) {
+                            mainCreditElement.textContent = creditBalance;
+                        }
+                    }
+
+                    // Load services purchased count - only if element exists
+                    const servicesElement = document.getElementById('servicesPurchased');
+                    if (servicesElement) {
+                        const purchasesSnapshot = await db.collection('servicePurchases')
+                            .where('userId', '==', this.currentUser.uid)
+                            .get();
+                        servicesElement.textContent = purchasesSnapshot.size;
+                    }
+
+                    // Set member since date - only if element exists
+                    const memberElement = document.getElementById('memberSince');
+                    if (memberElement) {
+                        const memberDate = this.userProfile?.createdAt ?
+                            new Date(this.userProfile.createdAt).toLocaleDateString() : 'Today';
+                        memberElement.textContent = memberDate;
+                    }
+
+                } catch (error) {
+                    console.error('Error loading user stats:', error);
+                }
+            }
+
+            // Show status messages
+            showStatus(message, type) {
+                const container = document.getElementById('statusContainer');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="status-message status-${type}">
+                            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                            ${message}
+                        </div>
+                    `;
+
+                    // Auto-hide after 5 seconds
+                    setTimeout(() => {
+                        this.hideStatus();
+                    }, 5000);
+                }
+            }
+
+            // Hide status messages
+            hideStatus() {
+                const container = document.getElementById('statusContainer');
+                if (container) {
+                    container.innerHTML = '';
+                }
+            }
         }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('📄 DOM loaded, initializing profile page...');
+
+            try {
+                window.profilePage = new ProfilePage();
+                await window.profilePage.init();
+                console.log('✅ Profile page initialized successfully');
+            } catch (error) {
+                console.error('❌ Error initializing profile page:', error);
+            }
+        });
+    </script>

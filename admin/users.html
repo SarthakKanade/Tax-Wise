@@ -291,20 +291,25 @@
                     return;
                 }
 
-                const usersHTML = this.users.map(user => `
+                const usersHTML = this.users.map(user => {
+                    const displayName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Unknown User';
+                    const email = user.email || 'No email';
+
+                    return `
                     <div class="user-card">
                         <div class="user-avatar">
                             <i class="fas fa-user"></i>
                         </div>
                         <div class="user-info">
-                            <h4>${user.name || 'Unknown User'}</h4>
-                            <p>${user.email || 'No email'}</p>
+                            <h4>${displayName}</h4>
+                            <p>${email}</p>
                             <div class="user-stats">
                                 <span><i class="fas fa-calendar"></i> Joined: ${this.formatDate(user.createdAt)}</span>
                             </div>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 container.innerHTML = usersHTML;
             }
@@ -403,20 +408,25 @@
                     return;
                 }
 
-                const usersHTML = users.map(user => `
+                const usersHTML = users.map(user => {
+                    const displayName = user.name || `${user.firstName || ''} ${user.lastName || ''}`.trim() || 'Unknown User';
+                    const email = user.email || 'No email';
+
+                    return `
                     <div class="user-card">
                         <div class="user-avatar">
                             <i class="fas fa-user"></i>
                         </div>
                         <div class="user-info">
-                            <h4>${user.name || 'Unknown User'}</h4>
-                            <p>${user.email || 'No email'}</p>
+                            <h4>${displayName}</h4>
+                            <p>${email}</p>
                             <div class="user-stats">
                                 <span><i class="fas fa-calendar"></i> Joined: ${this.formatDate(user.createdAt)}</span>
                             </div>
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 container.innerHTML = usersHTML;
             }

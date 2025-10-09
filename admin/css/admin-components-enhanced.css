@@ -3583,3 +3583,354 @@
         font-size: 1.5rem;
     }
 }
+
+/* ==========================================================================
+   SERVICE PERFORMANCE CARDS - Enhanced Styling
+   ========================================================================== */
+
+/* Service Performance Container */
+.service-performance {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+/* Individual Service Performance Card */
+.performance-card {
+    background: white;
+    border: 2px solid var(--gray-100);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.performance-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+}
+
+.performance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue);
+}
+
+.performance-card:nth-child(1)::before {
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
+
+.performance-card:nth-child(2)::before {
+    background: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.performance-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+}
+
+.performance-card:nth-child(4)::before {
+    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.performance-card:nth-child(5)::before {
+    background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+}
+
+.performance-card:nth-child(6)::before {
+    background: linear-gradient(90deg, #06b6d4 0%, #67e8f9 100%);
+}
+
+/* Performance Card Header */
+.performance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-md);
+}
+
+.performance-header h4 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0;
+    flex: 1;
+    line-height: 1.3;
+}
+
+/* Performance Rating Section */
+.performance-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-xs);
+    margin-left: var(--spacing-md);
+}
+
+.rating-stars {
+    font-size: 1rem;
+    color: #fbbf24;
+    letter-spacing: 1px;
+}
+
+.rating-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    background: var(--gray-100);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-md);
+    min-width: 50px;
+    text-align: center;
+}
+
+/* Performance Metrics */
+.performance-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.metric-item {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+}
+
+.metric-item:hover {
+    background: white;
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-blue);
+    transform: translateY(-2px);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.2;
+}
+
+/* Special styling for different metric types */
+.metric-item:nth-child(1) .metric-value {
+    color: var(--success);
+}
+
+.metric-item:nth-child(2) .metric-value {
+    color: var(--primary-blue);
+}
+
+.metric-item:nth-child(3) .metric-value {
+    color: var(--warning);
+}
+
+/* No Data Message Enhancement */
+.no-data-message {
+    text-align: center;
+    padding: var(--spacing-2xl);
+    background: linear-gradient(135deg, var(--gray-50) 0%, white 100%);
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius-xl);
+    margin: var(--spacing-xl) 0;
+}
+
+.no-data-message i {
+    font-size: 3rem;
+    color: var(--gray-400);
+    margin-bottom: var(--spacing-lg);
+    display: block;
+}
+
+.no-data-message h3 {
+    color: var(--gray-700);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.no-data-message p {
+    color: var(--gray-500);
+    font-size: 1rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.no-data-message .btn-primary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+    border: none;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-md);
+}
+
+.no-data-message .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Responsive Design for Service Cards */
+@media (max-width: 768px) {
+    .service-performance {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .performance-card {
+        padding: var(--spacing-lg);
+    }
+
+    .performance-header {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        align-items: flex-start;
+    }
+
+    .performance-rating {
+        align-items: flex-start;
+        margin-left: 0;
+    }
+
+    .performance-metrics {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .metric-item {
+        padding: var(--spacing-md);
+    }
+
+    .metric-value {
+        font-size: 1.25rem;
+    }
+}
+
+/* Enhanced Card Animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.performance-card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+.performance-card:nth-child(1) { animation-delay: 0.1s; }
+.performance-card:nth-child(2) { animation-delay: 0.2s; }
+.performance-card:nth-child(3) { animation-delay: 0.3s; }
+.performance-card:nth-child(4) { animation-delay: 0.4s; }
+.performance-card:nth-child(5) { animation-delay: 0.5s; }
+.performance-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* Loading State for Service Cards */
+.performance-card.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.performance-card.loading .metric-value::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--gray-300);
+    border-radius: 50%;
+    border-top-color: var(--primary-blue);
+    animation: spin 1s linear infinite;
+    margin-left: var(--spacing-xs);
+    vertical-align: middle;
+}
+
+/* Enhanced Service Card with Better Visual Hierarchy */
+.performance-card.featured {
+    border-color: var(--primary-blue);
+    box-shadow: var(--shadow-lg);
+}
+
+.performance-card.featured::before {
+    background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
+    height: 6px;
+}
+
+/* Service Card Actions (for future enhancement) */
+.performance-card .card-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--gray-100);
+}
+
+.performance-card .card-actions .btn {
+    flex: 1;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.875rem;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+}
+
+.performance-card .card-actions .btn-primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.performance-card .card-actions .btn-primary:hover {
+    background: var(--primary-blue-dark);
+}
+
+.performance-card .card-actions .btn-secondary {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 1px solid var(--gray-200);
+}
+
+.performance-card .card-actions .btn-secondary:hover {
+    background: var(--gray-200);
+}

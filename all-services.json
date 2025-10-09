@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Personal Tax Consultation",
+    "description": "One-on-one consultation with certified tax experts. Get personalized advice on tax planning, deductions, exemptions, and compliance strategies tailored to your financial situation.",
+    "creditCost": 75,
+    "category": "consultation",
+    "duration": "60 minutes",
+    "features": [
+      "Live video/audio consultation",
+      "Personalized tax advice",
+      "Deduction optimization strategies",
+      "Tax planning roadmap",
+      "Follow-up email summary"
+    ],
+    "isActive": true,
+    "popularity": 88,
+    "totalPurchases": 0,
+    "averageRating": 0,
+    "ratingCount": 0
+  },
+  {
+    "name": "Comprehensive Tax Analysis",
+    "description": "Deep dive analysis of your complete tax profile including income sources, investments, expenses, and potential savings. Receive a detailed report with actionable recommendations.",
+    "creditCost": 120,
+    "category": "analysis",
+    "duration": "3-5 business days",
+    "features": [
+      "Complete financial review",
+      "Tax optimization analysis",
+      "Investment tax implications",
+      "Detailed written report",
+      "Savings projection charts",
+      "Implementation timeline"
+    ],
+    "isActive": true,
+    "popularity": 95,
+    "totalPurchases": 0,
+    "averageRating": 0,
+    "ratingCount": 0
+  },
+  {
+    "name": "Complete Tax Return Filing",
+    "description": "End-to-end tax return preparation and filing service. Our experts handle document collection, form preparation, review, and e-filing with government portals.",
+    "creditCost": 150,
+    "category": "filing",
+    "duration": "7-10 business days",
+    "features": [
+      "Document collection assistance",
+      "Professional tax return preparation",
+      "Multiple review checkpoints",
+      "E-filing with IT department",
+      "Filing confirmation receipt",
+      "Post-filing support for 6 months"
+    ],
+    "isActive": true,
+    "popularity": 92,
+    "totalPurchases": 0,
+    "averageRating": 0,
+    "ratingCount": 0
+  },
+  {
+    "name": "Strategic Tax Planning",
+    "description": "Long-term tax planning strategy development for individuals and families. Focus on multi-year tax optimization, retirement planning, and wealth preservation strategies.",
+    "creditCost": 200,
+    "category": "planning",
+    "duration": "2-3 weeks",
+    "features": [
+      "Multi-year tax projections",
+      "Investment strategy alignment",
+      "Retirement tax planning",
+      "Estate planning considerations",
+      "Quarterly review sessions",
+      "Annual strategy updates"
+    ],
+    "isActive": true,
+    "popularity": 78,
+    "totalPurchases": 0,
+    "averageRating": 0,
+    "ratingCount": 0
+  }
+]

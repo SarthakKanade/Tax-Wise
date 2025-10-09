@@ -30,10 +30,11 @@ service cloud.firestore {
       allow update, delete: if isAdmin() || request.auth.token.email == 'admin@taxwise.com';
     }
 
-    // Users collection - core user profiles
+    // Users collection - core user profiles (basic auth info)
     match /users/{userId} {
       allow create: if isSignedIn() && request.auth.uid == userId;
-      allow read, update: if isOwner(userId) || isAdmin();
+      allow read: if isOwner(userId) || isAdmin();
+      allow update: if isOwner(userId) || isAdmin();
       allow delete: if isAdmin();
     }
     
@@ -133,11 +134,59 @@ service cloud.firestore {
     }
 
     // Tax returns collection
+    // Available Services - public read, admin write
+    match /avaliableservices/{serviceId} {
+      allow read: if true;  // Anyone can view services
+      allow create, update, delete: if isAdmin();
+
+      // Allow authenticated users to increment purchase count
+      allow update: if isSignedIn() && request.auth != null;
+    }
+
+    // Correctly spelled collection name used by user portal
+    match /availableServices/{serviceId} {
+      allow read: if true;  // Anyone can view services
+      allow create, update, delete: if isAdmin();
+
+      // Allow authenticated users to increment purchase count
+      allow update: if isSignedIn() && request.auth != null;
+    }
+    
+    // Service Purchases - user specific access
+    match /servicePurchases/{purchaseId} {
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+    
     match /taxReturns/{returnId} {
       allow read, write: if isSignedIn() && 
         (resource.data.userId == request.auth.uid || isAdmin());
       allow create: if isSignedIn();
       allow delete: if isAdmin();
+      
+    // Feedback collection - allow users to submit feedback, admins to read
+    match /feedback/{feedbackId} {
+      // Debug logging
+      function debug() {
+        return request.resource.data;
+      }
+      
+      // Allow creation if user is authenticated
+      allow create: if isSignedIn() && 
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.userEmail is string &&
+        request.resource.data.subject is string &&
+        request.resource.data.message is string &&
+        (request.resource.data.rating is number || request.resource.data.rating == null);
+        
+      // Allow read if admin or the feedback owner
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      
+      // Only allow admins to update or delete
+      allow update, delete: if isAdmin();
+    }
     }
 
     // System collections - admin and function access only
@@ -232,6 +281,11 @@ service cloud.firestore {
     // Allow admins to read entire creditTransactions collection for analytics
     match /creditTransactions {
       allow read: if isAdmin();
+    }
+
+    // Test collection for debugging
+    match /test/{document=**} {
+      allow read, write: if true;
     }
 
     // Default deny rule for any other collections

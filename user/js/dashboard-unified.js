@@ -72,18 +72,59 @@ class UserDashboard {
      */
     async loadUserProfile() {
         try {
+            console.log('Fetching user profile from Firestore...');
             const result = await this.api.getUserProfile();
+            console.log('Profile fetch result:', result);
             
-            if (result.success) {
+            if (result && result.success) {
+                console.log('Profile data received:', result.profile);
                 this.userProfile = result.profile;
                 this.displayUserProfile();
             } else {
-                console.log('No profile found, showing welcome message');
-                this.showWelcomeMessage();
+                console.log('No profile found, creating default profile');
+                // Try to create a default profile
+                await this.createDefaultProfile();
             }
         } catch (error) {
             console.error('Error loading profile:', error);
-            this.showWelcomeMessage();
+            // Show a user-friendly error message
+            this.showError('Failed to load profile. Please try again later.');
+        }
+    }
+
+    /**
+     * Create a default user profile
+     */
+    async createDefaultProfile() {
+        try {
+            if (!this.currentUser) {
+                console.error('Cannot create profile: No current user');
+                return;
+            }
+            
+            const defaultProfile = {
+                uid: this.currentUser.uid,
+                email: this.currentUser.email || '',
+                displayName: this.currentUser.displayName || this.currentUser.email.split('@')[0],
+                photoURL: this.currentUser.photoURL || '',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+                isDefaultProfile: true  // Add a flag to identify default profiles
+            };
+            
+            console.log('Creating default profile:', defaultProfile);
+            
+            // Save the default profile
+            await this.api.firestore.collection('users').doc(this.currentUser.uid).set(defaultProfile);
+            console.log('Default profile saved to Firestore');
+            
+            // Update the local profile
+            this.userProfile = defaultProfile;
+            this.displayUserProfile();
+            
+        } catch (error) {
+            console.error('Error creating default profile:', error);
+            this.showError('Failed to create profile. Please try again.');
         }
     }
 
@@ -91,18 +132,47 @@ class UserDashboard {
      * Display user profile
      */
     displayUserProfile() {
+        if (!this.userProfile) {
+            console.log('No profile data to display');
+            return;
+        }
+        
         const profile = this.userProfile;
+        console.log('Displaying profile data:', JSON.stringify(profile, null, 2));
         
         // Update profile display
         const nameElement = document.getElementById('userName');
         const emailElement = document.getElementById('userEmail');
+        const avatarElement = document.getElementById('userAvatar');
         
+        // Update name
         if (nameElement) {
-            nameElement.textContent = profile?.personalInfo?.name || profile?.name || 'User';
+            nameElement.textContent = profile.displayName || 'User';
         }
         
+        // Update email
         if (emailElement) {
-            emailElement.textContent = profile?.personalInfo?.email || this.currentUser?.email || 'No email';
+            emailElement.textContent = profile.email || '';
+        }
+        
+        // Update avatar if available
+        if (avatarElement) {
+            if (profile.photoURL) {
+                avatarElement.src = profile.photoURL;
+                avatarElement.style.display = 'block';
+            } else {
+                // Show initials if no photo
+                const name = profile.displayName || profile.email || 'U';
+                const initials = name.charAt(0).toUpperCase();
+                avatarElement.textContent = initials;
+                avatarElement.style.display = 'flex';
+                avatarElement.style.alignItems = 'center';
+                avatarElement.style.justifyContent = 'center';
+                avatarElement.style.backgroundColor = '#4a6bff';
+                avatarElement.style.color = 'white';
+                avatarElement.style.borderRadius = '50%';
+                avatarElement.style.fontWeight = 'bold';
+            }
         }
 
         // Update profile completion

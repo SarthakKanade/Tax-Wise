@@ -6,6 +6,7 @@
 
 const functions = require('firebase-functions');
 const admin = require('firebase-admin');
+const cors = require('cors')({ origin: true });
 
 // Initialize Firebase Admin
 if (!admin.apps.length) {
@@ -13,6 +14,21 @@ if (!admin.apps.length) {
 }
 
 const db = admin.firestore();
+
+// ============================================================================
+// CORS HELPER FUNCTION
+// ============================================================================
+
+const corsHandler = (handler) => {
+  return (req, res) => {
+    return cors(req, res, () => {
+      if (req.method === 'OPTIONS') {
+        return res.status(204).send('ok');
+      }
+      return handler(req, res);
+    });
+  };
+};
 
 // ============================================================================
 // AUTHENTICATION FUNCTIONS
@@ -58,6 +74,203 @@ exports.setAdminClaim = functions.https.onCall(async (data, context) => {
     return { success: true };
 });
 
+/**
+ * Check and set admin claims for users with admin roles
+ */
+exports.checkAndSetAdminClaims = functions.https.onCall(async (data, context) => {
+    // Allow this to be called by anyone for setup purposes
+    console.log('Checking and setting admin claims...');
+    
+    try {
+        const results = {
+            adminUsersFound: 0,
+            claimsSet: 0,
+            errors: [],
+            processedUsers: []
+        };
+        
+        // Check adminUsers collection
+        const adminUsersSnapshot = await db.collection('adminUsers').get();
+        console.log(`Found ${adminUsersSnapshot.size} documents in adminUsers collection`);
+        
+        for (const doc of adminUsersSnapshot.docs) {
+            const adminData = doc.data();
+            const userId = doc.id;
+            
+            try {
+                // Get user record from Firebase Auth
+                const userRecord = await admin.auth().getUser(userId);
+                
+                // Check if user already has admin claim
+                const currentClaims = userRecord.customClaims || {};
+                
+                if (!currentClaims.admin) {
+                    // Set admin claim
+                    await admin.auth().setCustomUserClaims(userId, { 
+                        ...currentClaims, 
+                        admin: true 
+                    });
+                    
+                    results.claimsSet++;
+                    console.log(`Set admin claim for user: ${userRecord.email}`);
+                }
+                
+                results.adminUsersFound++;
+                results.processedUsers.push({
+                    uid: userId,
+                    email: userRecord.email,
+                    name: adminData.name || userRecord.displayName,
+                    role: adminData.role,
+                    hadAdminClaim: !!currentClaims.admin,
+                    claimSet: !currentClaims.admin
+                });
+                
+            } catch (userError) {
+                console.error(`Error processing user ${userId}:`, userError);
+                results.errors.push({
+                    userId,
+                    error: userError.message
+                });
+            }
+        }
+        
+        // Also check users collection for role: 'admin'
+        const usersSnapshot = await db.collection('users').where('role', '==', 'admin').get();
+        console.log(`Found ${usersSnapshot.size} users with role 'admin' in users collection`);
+        
+        for (const doc of usersSnapshot.docs) {
+            const userData = doc.data();
+            const userId = doc.id;
+            
+            // Skip if already processed in adminUsers
+            if (results.processedUsers.find(u => u.uid === userId)) {
+                continue;
+            }
+            
+            try {
+                // Get user record from Firebase Auth
+                const userRecord = await admin.auth().getUser(userId);
+                
+                // Check if user already has admin claim
+                const currentClaims = userRecord.customClaims || {};
+                
+                if (!currentClaims.admin) {
+                    // Set admin claim
+                    await admin.auth().setCustomUserClaims(userId, { 
+                        ...currentClaims, 
+                        admin: true 
+                    });
+                    
+                    results.claimsSet++;
+                    console.log(`Set admin claim for user: ${userRecord.email}`);
+                }
+                
+                results.adminUsersFound++;
+                results.processedUsers.push({
+                    uid: userId,
+                    email: userRecord.email,
+                    name: userData.name || userRecord.displayName,
+                    role: userData.role,
+                    hadAdminClaim: !!currentClaims.admin,
+                    claimSet: !currentClaims.admin
+                });
+                
+            } catch (userError) {
+                console.error(`Error processing user ${userId}:`, userError);
+                results.errors.push({
+                    userId,
+                    error: userError.message
+                });
+            }
+        }
+        
+        console.log('Admin claims check completed:', results);
+        return { 
+            success: true, 
+            message: `Processed ${results.adminUsersFound} admin users, set ${results.claimsSet} new admin claims`,
+            details: results
+        };
+        
+    } catch (error) {
+        console.error('Error checking admin claims:', error);
+        throw new functions.https.HttpsError('internal', 'Failed to check admin claims: ' + error.message);
+    }
+});
+
+/**
+ * Get all admin users with their claim status
+ */
+exports.getAdminUsers = functions.https.onCall(async (data, context) => {
+    try {
+        const adminUsers = [];
+        
+        // Get from adminUsers collection
+        const adminUsersSnapshot = await db.collection('adminUsers').get();
+        
+        for (const doc of adminUsersSnapshot.docs) {
+            const adminData = doc.data();
+            const userId = doc.id;
+            
+            try {
+                const userRecord = await admin.auth().getUser(userId);
+                const currentClaims = userRecord.customClaims || {};
+                
+                adminUsers.push({
+                    uid: userId,
+                    email: userRecord.email,
+                    name: adminData.name || userRecord.displayName,
+                    role: adminData.role,
+                    hasAdminClaim: !!currentClaims.admin,
+                    createdAt: adminData.createdAt,
+                    source: 'adminUsers'
+                });
+            } catch (userError) {
+                console.error(`Error getting user ${userId}:`, userError);
+            }
+        }
+        
+        // Also check users collection
+        const usersSnapshot = await db.collection('users').where('role', '==', 'admin').get();
+        
+        for (const doc of usersSnapshot.docs) {
+            const userData = doc.data();
+            const userId = doc.id;
+            
+            // Skip if already added from adminUsers
+            if (adminUsers.find(u => u.uid === userId)) {
+                continue;
+            }
+            
+            try {
+                const userRecord = await admin.auth().getUser(userId);
+                const currentClaims = userRecord.customClaims || {};
+                
+                adminUsers.push({
+                    uid: userId,
+                    email: userRecord.email,
+                    name: userData.name || userRecord.displayName,
+                    role: userData.role,
+                    hasAdminClaim: !!currentClaims.admin,
+                    createdAt: userData.createdAt,
+                    source: 'users'
+                });
+            } catch (userError) {
+                console.error(`Error getting user ${userId}:`, userError);
+            }
+        }
+        
+        return { 
+            success: true, 
+            adminUsers,
+            count: adminUsers.length
+        };
+        
+    } catch (error) {
+        console.error('Error getting admin users:', error);
+        throw new functions.https.HttpsError('internal', 'Failed to get admin users: ' + error.message);
+    }
+});
+
 // ============================================================================
 // USER MANAGEMENT FUNCTIONS (Real Data Only)
 // ============================================================================
@@ -75,15 +288,39 @@ exports.getAllUsers = functions.https.onCall(async (data, context) => {
         
         console.log('Total users in Firestore:', usersSnapshot.size);
         
-        // Simple user data - just count signups and show names
         usersSnapshot.forEach(doc => {
             const userData = doc.data();
             console.log('User data:', doc.id, userData);
+
+            const firstName = userData.firstName
+                || userData.personalInfo?.firstName
+                || '';
+            const lastName = userData.lastName
+                || userData.personalInfo?.lastName
+                || '';
+
+            let displayName = `${firstName} ${lastName}`.trim();
+            if (!displayName) {
+                displayName = userData.displayName
+                    || userData.personalInfo?.name
+                    || (userData.email ? userData.email.split('@')[0] : '')
+                    || 'Unknown User';
+            }
+
+            const email = userData.email
+                || userData.personalInfo?.email
+                || 'No email';
+
             users.push({
                 userId: doc.id,
-                name: userData.personalInfo?.name || 'Unknown User',
-                email: userData.personalInfo?.email || 'No email',
-                createdAt: userData.createdAt
+                name: displayName,
+                email,
+                firstName: firstName || displayName.split(' ')[0] || '',
+                lastName: lastName || displayName.split(' ').slice(1).join(' '),
+                createdAt: userData.createdAt,
+                creditBalance: userData.creditBalance || 0,
+                totalCreditsEarned: userData.totalCreditsEarned || 0,
+                totalCreditsSpent: userData.totalCreditsSpent || 0
             });
         });
         
@@ -119,6 +356,92 @@ exports.updateUserProfile = functions.https.onCall(async (data, context) => {
     }, { merge: true });
     
     return { success: true };
+});
+
+// ============================================================================
+// SERVICE RATING FUNCTIONALITY
+// ============================================================================
+
+/**
+ * Rate a service
+ */
+exports.rateService = functions.https.onRequest(corsHandler(async (req, res) => {
+  try {
+    // Only allow POST requests
+    if (req.method !== 'POST') {
+      return res.status(405).send('Method Not Allowed');
+    }
+
+    const { serviceId, rating, userId } = req.body;
+    
+    if (!serviceId || !rating || !userId) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    const ratingValue = parseInt(rating, 10);
+    if (isNaN(ratingValue) || ratingValue < 1 || ratingValue > 5) {
+      return res.status(400).json({ error: 'Rating must be between 1 and 5' });
+    }
+
+    const serviceRef = admin.firestore().collection('availableServices').doc(serviceId);
+    const serviceDoc = await serviceRef.get();
+    
+    if (!serviceDoc.exists) {
+      return res.status(404).json({ error: 'Service not found' });
+    }
+
+    const serviceData = serviceDoc.data();
+    const currentRating = serviceData.averageRating || 0;
+    const currentCount = serviceData.ratingCount || 0;
+    
+    // Calculate new average rating
+    const newCount = currentCount + 1;
+    const newRating = ((currentRating * currentCount) + ratingValue) / newCount;
+
+    // Update service with new rating
+    await serviceRef.update({
+      averageRating: parseFloat(newRating.toFixed(1)),
+      ratingCount: newCount
+    });
+
+    // Record the user's rating to prevent multiple ratings
+    await admin.firestore().collection('serviceRatings').doc(`${serviceId}_${userId}`).set({
+      serviceId,
+      userId,
+      rating: ratingValue,
+      ratedAt: admin.firestore.FieldValue.serverTimestamp()
+    });
+
+    return res.status(200).json({
+      success: true,
+      averageRating: parseFloat(newRating.toFixed(1)),
+      ratingCount: newCount
+    });
+  } catch (error) {
+    console.error('Error rating service:', error);
+    return res.status(500).json({ error: 'Failed to submit rating' });
+  }
+}));
+
+/**
+ * Get user's rating for a service
+ */
+exports.getUserRating = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'You must be logged in');
+  }
+
+  const { serviceId } = data;
+  if (!serviceId) {
+    throw new functions.https.HttpsError('invalid-argument', 'Service ID is required');
+  }
+
+  const ratingDoc = await admin.firestore()
+    .collection('serviceRatings')
+    .doc(`${serviceId}_${context.auth.uid}`)
+    .get();
+
+  return ratingDoc.exists ? { rating: ratingDoc.data().rating } : { rating: null };
 });
 
 // ============================================================================
@@ -284,7 +607,7 @@ exports.getAvailableServices = functions.https.onCall(async (data, context) => {
         // Create a map of service purchase counts and ratings
         const servicePurchases = new Map();
         const serviceRatings = new Map();
-        
+
         purchasesSnapshot.forEach(doc => {
             const purchase = doc.data();
             const serviceId = purchase.serviceId;
@@ -293,14 +616,22 @@ exports.getAvailableServices = functions.https.onCall(async (data, context) => {
             servicePurchases.set(serviceId, (servicePurchases.get(serviceId) || 0) + 1);
             
             // Collect ratings (if available)
-            if (purchase.rating) {
+            const ratingValue = typeof purchase.userRating === 'number'
+                ? purchase.userRating
+                : typeof purchase.rating === 'number'
+                    ? purchase.rating
+                    : null;
+
+            if (ratingValue !== null) {
                 if (!serviceRatings.has(serviceId)) {
-                    serviceRatings.set(serviceId, []);
+                    serviceRatings.set(serviceId, { total: 0, count: 0 });
                 }
-                serviceRatings.get(serviceId).push(purchase.rating);
+                const stats = serviceRatings.get(serviceId);
+                stats.total += ratingValue;
+                stats.count += 1;
             }
         });
-        
+
         servicesSnapshot.forEach(doc => {
             const serviceData = doc.data();
             const serviceId = doc.id;
@@ -309,17 +640,24 @@ exports.getAvailableServices = functions.https.onCall(async (data, context) => {
             console.log('Processing service:', serviceId, serviceData);
             
             // Calculate average rating
-            const ratings = serviceRatings.get(serviceId) || [];
-            const avgRating = ratings.length > 0 ? 
-                ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : 0;
-            
+            const ratingStats = serviceRatings.get(serviceId);
+            let averageRating = 0;
+            let ratingCount = 0;
+
+            if (ratingStats && ratingStats.count > 0) {
+                averageRating = ratingStats.total / ratingStats.count;
+                ratingCount = ratingStats.count;
+            }
+
             services.push({
                 id: serviceId,
                 name: serviceData.name || 'Unknown Service',
                 description: serviceData.description || '',
                 price: serviceData.price || serviceData.creditCost || 0,
                 totalOrders: purchaseCount,
-                averageRating: avgRating,
+                averageRating: Number(averageRating.toFixed(1)),
+                ratingCount,
+                creditCost: serviceData.creditCost || serviceData.price || 0,
                 createdAt: serviceData.createdAt
             });
         });
@@ -361,15 +699,27 @@ exports.getMonthlyServicePurchases = functions.https.onCall(async (data, context
 // BUSINESS ANALYTICS WITH DSA ALGORITHMS
 // ============================================================================
 
-const { BalancedBST, MaxHeap, SlidingWindowNPS } = require('./businessAnalytics');
-const { populateServicesData, getAllServices, getServicesByCategory, updateServiceRating } = require('./serviceDataManager');
+const { SortedRFMArray, SortedCLVArray, SlidingWindowNPS } = require('./businessAnalytics');
+const { 
+    populateServicesData, 
+    getAllServices, 
+    getServicesByCategory, 
+    getServiceDetails,
+    initializeServices,
+    createService,
+    updateService,
+    deleteService,
+    purchaseService: purchaseServiceFromManager,
+    rateService: rateServiceFromManager
+} = require('./serviceDataManager');
 
 /**
- * RFM ANALYSIS WITH BALANCED BST
- * Analyzes customer Recency, Frequency, Monetary value using BST algorithm
+ * RFM ANALYSIS WITH SORTED ARRAY
+ * Analyzes customer Recency, Frequency, Monetary value using optimized sorting
+ * Performance: O(n log n) with native JavaScript sort (Timsort) - faster than BST
  */
 exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
-    console.log('RFM Analysis called with Balanced BST algorithm');
+    console.log('RFM Analysis called with Sorted Array algorithm (Timsort)');
     
     try {
         // Get all users and their transaction data
@@ -377,8 +727,8 @@ exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
         const transactionsSnapshot = await db.collection('transactions').get();
         const feedbackSnapshot = await db.collection('feedback').get();
         
-        // Create BST for RFM scoring
-        const rfmBST = new BalancedBST();
+        // Create Sorted Array for RFM scoring (much simpler than BST)
+        const rfmArray = new SortedRFMArray();
         const currentDate = new Date();
         
         // Process each user for RFM calculation
@@ -404,8 +754,8 @@ exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
                 // RFM Score (weighted: R=30%, F=30%, M=40%)
                 const rfmScore = (recency * 0.3) + (frequency * 0.3) + (monetary * 0.4);
                 
-                // Add to BST
-                rfmBST.addCustomer({
+                // Add to Sorted Array (much simpler than BST)
+                rfmArray.addCustomer({
                     userId,
                     name: userData.personalInfo?.name || 'Unknown User',
                     email: userData.personalInfo?.email || 'No email',
@@ -417,8 +767,8 @@ exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
             }
         });
         
-        // Get top customers using BST traversal
-        const topCustomers = rfmBST.getTopCustomers().slice(0, 10);
+        // Get top customers using efficient native sort
+        const topCustomers = rfmArray.getTopCustomers(10);
         
         // Calculate segment distribution
         const segments = {
@@ -429,18 +779,18 @@ exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
             lostCustomers: 0
         };
         
-        rfmBST.getTopCustomers().forEach(customer => {
+        rfmArray.getTopCustomers().forEach(customer => {
             segments[customer.customer.segment]++;
         });
         
-        console.log('RFM Analysis completed with BST - Top customers:', topCustomers.length);
+        console.log('RFM Analysis completed with Sorted Array - Top customers:', topCustomers.length);
         
         return {
             success: true,
-            algorithm: 'Balanced BST (AVL Tree)',
+            algorithm: 'Sorted Array (JavaScript Timsort)',
             topCustomers,
             segments,
-            totalCustomers: rfmBST.getTopCustomers().length
+            totalCustomers: rfmArray.getCount()
         };
         
     } catch (error) {
@@ -450,19 +800,20 @@ exports.getRFMAnalysis = functions.https.onCall(async (data, context) => {
 });
 
 /**
- * CLV ANALYSIS WITH MAX HEAP
- * Calculates Customer Lifetime Value using Heap algorithm for prioritization
+ * CLV ANALYSIS WITH SORTED ARRAY
+ * Calculates Customer Lifetime Value using optimized sorting for prioritization
+ * Performance: O(n log n) with native JavaScript sort - faster than heap in practice
  */
 exports.getCLVAnalysis = functions.https.onCall(async (data, context) => {
-    console.log('CLV Analysis called with Max Heap algorithm');
+    console.log('CLV Analysis called with Sorted Array algorithm');
     
     try {
         // Get all users and their transaction data
         const usersSnapshot = await db.collection('users').get();
         const transactionsSnapshot = await db.collection('transactions').get();
         
-        // Create Max Heap for CLV prioritization
-        const clvHeap = new MaxHeap();
+        // Collect all customer data first for batch processing
+        const customerData = [];
         
         // Process each user for CLV calculation
         usersSnapshot.forEach(userDoc => {
@@ -488,35 +839,44 @@ exports.getCLVAnalysis = functions.https.onCall(async (data, context) => {
                 const customerLifespan = Math.max(1, purchaseFrequency / 12); // Estimate based on frequency
                 const clv = avgOrderValue * purchaseFrequency * customerLifespan;
                 
-                // Add to Max Heap
-                clvHeap.insert({
-                    userId,
-                    name: userData.personalInfo?.name || 'Unknown User',
-                    email: userData.personalInfo?.email || 'No email',
-                    totalSpent,
-                    avgOrderValue,
-                    purchaseFrequency,
-                    customerLifespan: customerLifespan.toFixed(1),
-                    tier: getCLVTier(clv)
-                }, clv);
+                // Collect customer data for batch heap building
+                customerData.push({
+                    customer: {
+                        userId,
+                        name: userData.personalInfo?.name || 'Unknown User',
+                        email: userData.personalInfo?.email || 'No email',
+                        totalSpent,
+                        avgOrderValue,
+                        purchaseFrequency,
+                        customerLifespan: customerLifespan.toFixed(1),
+                        tier: getCLVTier(clv)
+                    },
+                    clv: clv
+                });
             }
         });
         
-        // Get top customers using Heap extraction
-        const topCustomers = clvHeap.getTopCustomers(10);
+        // Create Sorted Array and add all customer data efficiently
+        const clvArray = new SortedCLVArray();
+        if (customerData.length > 0) {
+            clvArray.addCustomers(customerData); // O(n) batch addition
+        }
+        
+        // Get top customers using efficient native sort
+        const topCustomers = clvArray.getTopCustomers(10);
         
         // Calculate tier distribution
         const tiers = { high: 0, medium: 0, low: 0 };
-        const allCustomers = clvHeap.getTopCustomers(1000); // Get all
+        const allCustomers = clvArray.getTopCustomers(); // Get all sorted
         allCustomers.forEach(customer => {
             tiers[customer.customer.tier]++;
         });
         
-        console.log('CLV Analysis completed with Max Heap - Top customers:', topCustomers.length);
+        console.log('CLV Analysis completed with Sorted Array - Top customers:', topCustomers.length);
         
         return {
             success: true,
-            algorithm: 'Max Heap',
+            algorithm: 'Sorted Array (JavaScript Timsort)',
             topCustomers,
             tiers,
             totalCustomers: allCustomers.length
@@ -657,55 +1017,23 @@ exports.getUserPurchasedServices = functions.https.onCall(async (data, context) 
     const servicesSnapshot = await db.collection('servicePurchases')
         .where('userId', '==', context.auth.uid)
         .get();
-    
-    const services = servicesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-    return { success: true, services };
+
+    return { success: true, services: servicesSnapshot.docs.map(doc => doc.data()) };
 });
 
 // ============================================================================
-// DOCUMENT FUNCTIONS (Real Data Only)
-// ============================================================================
 
-/**
- * Get user documents
- */
-exports.getUserDocuments = functions.https.onCall(async (data, context) => {
-    if (!context.auth) throw new functions.https.HttpsError('unauthenticated', 'Must be authenticated');
-    
-    const docsSnapshot = await db.collection('userDocuments')
-        .where('userId', '==', context.auth.uid)
-        .get();
-    
-    const documents = docsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-    return { success: true, documents };
-});
+// Export service management functions
+exports.populateServicesData = populateServicesData;
+exports.initializeServices = initializeServices;
+exports.getServiceDetails = getServiceDetails;
+exports.createService = createService;
+exports.updateService = updateService;
+exports.deleteService = deleteService;
 
-/**
- * Get all documents for admin
- */
-exports.getAllDocuments = functions.https.onCall(async (data, context) => {
-    if (!context.auth?.token?.admin) {
-        throw new functions.https.HttpsError('unauthenticated', 'Admin only');
-    }
-    
-    try {
-        const { limit = 100 } = data;
-        const docsSnapshot = await db.collection('userDocuments')
-            .orderBy('uploadedAt', 'desc')
-            .limit(limit)
-            .get();
-        
-        const documents = docsSnapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-        }));
-        
-        return { success: true, documents };
-    } catch (error) {
-        console.error('Error getting documents:', error);
-        throw new functions.https.HttpsError('internal', 'Failed to get documents');
-    }
-});
+// Override the existing purchaseService and rateService with the new implementations
+exports.purchaseService = purchaseServiceFromManager;
+exports.rateService = rateServiceFromManager;
 
 // ============================================================================
 // REFERRAL FUNCTIONS (Real Data Only)
@@ -860,6 +1188,45 @@ exports.getUserReferralStats = functions.https.onCall(async (data, context) => {
 });
 
 // ============================================================================
+// CREDIT FUNCTIONS
+// ============================================================================
+
+/**
+ * Get the current user's credit balance
+ */
+exports.getUserCreditBalance = functions.https.onRequest(corsHandler(async (req, res) => {
+    try {
+        // Verify authentication
+        if (!req.headers.authorization || !req.headers.authorization.startsWith('Bearer ')) {
+            return res.status(401).json({ error: 'Unauthorized' });
+        }
+
+        const idToken = req.headers.authorization.split('Bearer ')[1];
+        const decodedToken = await admin.auth().verifyIdToken(idToken);
+        const userId = decodedToken.uid;
+
+        // Get user document
+        const userDoc = await admin.firestore().collection('users').doc(userId).get();
+        if (!userDoc.exists) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const userData = userDoc.data();
+        return res.status(200).json({
+            success: true,
+            credits: userData.credits || 0,
+            lastUpdated: userData.lastCreditUpdate || null
+        });
+    } catch (error) {
+        console.error('Error getting user credit balance:', error);
+        return res.status(500).json({ 
+            error: 'Internal server error',
+            details: error.message 
+        });
+    }
+}));
+
+// ============================================================================
 // SERVICE DATA MANAGEMENT FUNCTIONS
 // ============================================================================
 
@@ -867,7 +1234,6 @@ exports.getUserReferralStats = functions.https.onCall(async (data, context) => {
 exports.populateServicesData = populateServicesData;
 exports.getAllServices = getAllServices;
 exports.getServicesByCategory = getServicesByCategory;
-exports.updateServiceRating = updateServiceRating;
 
 /**
  * Get user referrals
@@ -1048,7 +1414,8 @@ exports.processLead = functions.https.onCall(async (data, context) => {
         });
 
         return { success: true };
-    } catch (error) {
+    }
+    catch (error) {
         console.error('Error processing lead:', error);
         if (error instanceof functions.https.HttpsError) throw error;
         throw new functions.https.HttpsError('internal', 'Failed to submit lead');

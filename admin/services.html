@@ -76,16 +76,6 @@
                         <p class="metric-label">Available services from Firestore</p>
                     </div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-icon analysis">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <div class="metric-content">
-                        <h3>Orders This Month</h3>
-                        <div class="metric-value" id="totalOrders">0</div>
-                        <p class="metric-label">Services purchased this month</p>
-                    </div>
-                </div>
             </div>
 
 
@@ -162,9 +152,16 @@
                     if (servicesResult.success) {
                         this.services = servicesResult.services || [];
                         console.log('✅ Real data loaded - Services:', this.services.length);
-                        this.displayServices();
-                        this.updateMetrics();
-                        console.log('✅ Services loaded with unified Firebase backend');
+                        
+                        // If no services found, try to initialize them
+                        if (this.services.length === 0) {
+                            console.log('🚀 No services found, attempting initialization...');
+                            await this.initializeServicesIfEmpty();
+                        } else {
+                            this.displayServices();
+                            this.updateMetrics();
+                            console.log('✅ Services loaded with unified Firebase backend');
+                        }
                     } else {
                         console.log('❌ Backend returned unsuccessful, showing empty data');
                         this.services = [];
@@ -183,6 +180,24 @@
                 }
             }
 
+            async initializeServicesIfEmpty() {
+                try {
+                    console.log('🔄 Checking if services need initialization...');
+                    const initResult = await this.api.initializeServices();
+                    console.log('Initialize result:', initResult);
+
+                    if (initResult.success && initResult.count > 0) {
+                        console.log('✅ Services initialized, reloading services...');
+                        // Reload services after initialization
+                        await this.loadServices();
+                    } else {
+                        console.log('ℹ️ Services already exist or initialization not needed');
+                    }
+                } catch (error) {
+                    console.error('❌ Error initializing services:', error);
+                }
+            }
+
             displayServices() {
                 const container = document.getElementById('servicePerformance');
                 if (!container) return;
@@ -193,13 +208,16 @@
                             <i class="fas fa-shopping-cart"></i>
                             <h3>No Services Found</h3>
                             <p>No services have been created yet</p>
+                            <button class="btn-primary" onclick="window.adminServicesPage.initializeServicesIfEmpty()" style="margin-top: 1rem;">
+                                <i class="fas fa-plus"></i> Initialize Default Services
+                            </button>
                         </div>
                     `;
                     return;
                 }
 
-                const servicesHTML = this.services.map(service => `
-                    <div class="performance-card">
+                const servicesHTML = this.services.map((service, index) => `
+                    <div class="performance-card" data-service-id="${service.id || index}">
                         <div class="performance-header">
                             <h4>${service.name || 'Service'}</h4>
                             <div class="performance-rating">
@@ -210,16 +228,28 @@
                         <div class="performance-metrics">
                             <div class="metric-item">
                                 <span class="metric-label">Price</span>
-                                <span class="metric-value">₹${service.price || 0}</span>
+                                <span class="metric-value">₹${service.price || service.creditCost || 0}</span>
                             </div>
                             <div class="metric-item">
                                 <span class="metric-label">Times Purchased</span>
-                                <span class="metric-value">${service.totalOrders || 0}</span>
+                                <span class="metric-value">${service.totalOrders || service.totalPurchases || 0}</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Ratings Received</span>
+                                <span class="metric-value">${service.ratingCount || 0}</span>
                             </div>
                             <div class="metric-item">
                                 <span class="metric-label">Avg Rating</span>
                                 <span class="metric-value">${(service.averageRating || 0).toFixed(1)}/5</span>
                             </div>
+                        </div>
+                        <div class="card-actions" style="display: none;">
+                            <button class="btn btn-primary" onclick="window.adminServicesPage.editService('${service.id || index}')">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-secondary" onclick="window.adminServicesPage.viewServiceDetails('${service.id || index}')">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
                         </div>
                     </div>
                 `).join('');

@@ -54,13 +54,91 @@
 
     // Enable offline persistence for Firestore if available
     if (db && db.enablePersistence) {
-        db.enablePersistence({ synchronizeTabs: true }).catch(function(err) {
-            console.warn('Firestore persistence not enabled:', err && err.code);
-        });
+        console.log('Attempting to enable Firestore persistence...');
+        db.enablePersistence({synchronizeTabs: true})
+            .then(() => {
+                console.log('Firestore persistence enabled successfully');
+            })
+            .catch((err) => {
+                console.warn('Firestore persistence not enabled:', {
+                    code: err.code,
+                    message: err.message,
+                    name: err.name,
+                    stack: err.stack
+                });
+                
+                // If persistence fails, try with the new settings API
+                if (db.settings) {
+                    console.log('Trying with new Firestore settings API...');
+                    db.settings({
+                        cache: {
+                            kind: 'persistent'
+                        }
+                    });
+                    console.log('Firestore settings updated to use persistent cache');
+                }
+            });
     }
 
     // Expose a stable global used across scripts
-    window.fb = { auth, db, functions, storage, rtdb };
+    window.fb = { 
+        auth, 
+        db, 
+        functions, 
+        storage, 
+        rtdb,
+        // Add a helper function to manually create a profile
+        createProfile: async function() {
+            try {
+                console.log('Attempting to manually create profile...');
+                const user = auth.currentUser;
+                if (!user) {
+                    console.error('No user is currently signed in');
+                    return { success: false, error: 'No user signed in' };
+                }
+                
+                const profileData = {
+                    uid: user.uid,
+                    email: user.email,
+                    displayName: user.displayName || user.email.split('@')[0] || 'User',
+                    photoURL: user.photoURL || '',
+                    personalInfo: {
+                        name: user.displayName || user.email.split('@')[0] || 'User',
+                        email: user.email,
+                        phone: ''
+                    },
+                    taxInfo: {
+                        income: '',
+                        filingStatus: '',
+                        employmentType: ''
+                    },
+                    notificationPreferences: {
+                        email: true,
+                        sms: false,
+                        push: true
+                    },
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+                
+                console.log('Creating profile with data:', profileData);
+                
+                // Try direct Firestore access
+                const result = await db.collection('userProfiles').doc(user.uid).set(profileData);
+                console.log('Profile creation result:', result);
+                
+                return { success: true, profile: profileData };
+            } catch (error) {
+                console.error('Error in createProfile:', {
+                    code: error.code,
+                    message: error.message,
+                    name: error.name,
+                    stack: error.stack
+                });
+                return { success: false, error: error.message };
+            }
+        }
+    };
 })();
 
 

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Services to Firestore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover { background: #2563eb; }
+        .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+        
+        .status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fee2e2; color: #dc2626; }
+        .info { background: #dbeafe; color: #1e40af; }
+        
+        .progress {
+            margin: 1rem 0;
+            background: #f3f4f6;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 20px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #3b82f6;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .service-preview {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        pre {
+            margin: 0;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Import Services to Firestore</h1>
+        
+        <div class="info">
+            <strong>This will import all 4 services from your JSON file to Firestore.</strong>
+            <br>The services will be added to the 'availableServices' collection.
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <button id="importBtn" class="btn">📥 Import All Services to Firestore</button>
+            <button id="checkBtn" class="btn">👀 Check Existing Services</button>
+            <button id="clearBtn" class="btn" style="background: #ef4444;">🗑️ Clear All Services</button>
+        </div>
+
+        <div class="progress" id="progressContainer" style="display: none;">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="statusContainer"></div>
+        
+        <div class="service-preview">
+            <h3>📋 Services to Import:</h3>
+            <pre id="servicesPreview"></pre>
+        </div>
+        
+        <div id="resultsContainer"></div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de",
+            measurementId: "G-WRFQWV6MXR"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+    </script>
+
+    <script>
+        // Services data from your JSON file
+        const SERVICES_DATA = [
+          {
+            "name": "Personal Tax Consultation",
+            "description": "One-on-one consultation with certified tax experts. Get personalized advice on tax planning, deductions, exemptions, and compliance strategies tailored to your financial situation.",
+            "creditCost": 75,
+            "category": "consultation",
+            "duration": "60 minutes",
+            "features": [
+              "Live video/audio consultation",
+              "Personalized tax advice",
+              "Deduction optimization strategies",
+              "Tax planning roadmap",
+              "Follow-up email summary"
+            ],
+            "isActive": true,
+            "popularity": 88,
+            "totalPurchases": 0,
+            "averageRating": 0,
+            "ratingCount": 0
+          },
+          {
+            "name": "Comprehensive Tax Analysis",
+            "description": "Deep dive analysis of your complete tax profile including income sources, investments, expenses, and potential savings. Receive a detailed report with actionable recommendations.",
+            "creditCost": 120,
+            "category": "analysis",
+            "duration": "3-5 business days",
+            "features": [
+              "Complete financial review",
+              "Tax optimization analysis",
+              "Investment tax implications",
+              "Detailed written report",
+              "Savings projection charts",
+              "Implementation timeline"
+            ],
+            "isActive": true,
+            "popularity": 95,
+            "totalPurchases": 0,
+            "averageRating": 0,
+            "ratingCount": 0
+          },
+          {
+            "name": "Complete Tax Return Filing",
+            "description": "End-to-end tax return preparation and filing service. Our experts handle document collection, form preparation, review, and e-filing with government portals.",
+            "creditCost": 150,
+            "category": "filing",
+            "duration": "7-10 business days",
+            "features": [
+              "Document collection assistance",
+              "Professional tax return preparation",
+              "Multiple review checkpoints",
+              "E-filing with IT department",
+              "Filing confirmation receipt",
+              "Post-filing support for 6 months"
+            ],
+            "isActive": true,
+            "popularity": 92,
+            "totalPurchases": 0,
+            "averageRating": 0,
+            "ratingCount": 0
+          },
+          {
+            "name": "Strategic Tax Planning",
+            "description": "Long-term tax planning strategy development for individuals and families. Focus on multi-year tax optimization, retirement planning, and wealth preservation strategies.",
+            "creditCost": 200,
+            "category": "planning",
+            "duration": "2-3 weeks",
+            "features": [
+              "Multi-year tax projections",
+              "Investment strategy alignment",
+              "Retirement tax planning",
+              "Estate planning considerations",
+              "Quarterly review sessions",
+              "Annual strategy updates"
+            ],
+            "isActive": true,
+            "popularity": 78,
+            "totalPurchases": 0,
+            "averageRating": 0,
+            "ratingCount": 0
+          }
+        ];
+
+        class ServiceImporter {
+            constructor() {
+                this.db = firebase.firestore();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.displayServicesPreview();
+            }
+
+            setupEventListeners() {
+                document.getElementById('importBtn').addEventListener('click', () => this.importServices());
+                document.getElementById('checkBtn').addEventListener('click', () => this.checkServices());
+                document.getElementById('clearBtn').addEventListener('click', () => this.clearServices());
+            }
+
+            displayServicesPreview() {
+                const preview = SERVICES_DATA.map(service => 
+                    `${service.name} (${service.category}) - ${service.creditCost} credits`
+                ).join('\n');
+                
+                document.getElementById('servicesPreview').textContent = preview;
+            }
+
+            async importServices() {
+                try {
+                    this.showStatus('🚀 Starting import...', 'info');
+                    this.showProgress(0);
+                    
+                    const batch = this.db.batch();
+                    
+                    SERVICES_DATA.forEach((service, index) => {
+                        const docRef = this.db.collection('availableServices').doc();
+                        batch.set(docRef, {
+                            ...service,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        
+                        // Update progress
+                        const progress = ((index + 1) / SERVICES_DATA.length) * 100;
+                        this.showProgress(progress);
+                    });
+                    
+                    this.showStatus('💾 Writing to Firestore...', 'info');
+                    await batch.commit();
+                    
+                    this.showProgress(100);
+                    this.showStatus(`🎉 Successfully imported ${SERVICES_DATA.length} services to Firestore!`, 'success');
+                    
+                    // Auto-check services after import
+                    setTimeout(() => this.checkServices(), 1000);
+                    
+                } catch (error) {
+                    console.error('Import error:', error);
+                    this.showStatus('❌ Import failed: ' + error.message, 'error');
+                    this.hideProgress();
+                }
+            }
+
+            async checkServices() {
+                try {
+                    this.showStatus('🔍 Checking services in Firestore...', 'info');
+                    
+                    const snapshot = await this.db.collection('availableServices').get();
+                    const services = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    
+                    this.displayResults(services);
+                    this.showStatus(`📊 Found ${services.length} services in Firestore`, 'success');
+                } catch (error) {
+                    console.error('Check error:', error);
+                    this.showStatus('❌ Error checking services: ' + error.message, 'error');
+                }
+            }
+
+            async clearServices() {
+                if (!confirm('⚠️ Are you sure you want to delete ALL services? This cannot be undone!')) {
+                    return;
+                }
+
+                try {
+                    this.showStatus('🗑️ Clearing all services...', 'info');
+                    
+                    const snapshot = await this.db.collection('availableServices').get();
+                    const batch = this.db.batch();
+                    
+                    snapshot.docs.forEach(doc => {
+                        batch.delete(doc.ref);
+                    });
+
+                    await batch.commit();
+                    this.showStatus(`✅ Successfully deleted ${snapshot.docs.length} services!`, 'success');
+                    
+                    // Clear results
+                    document.getElementById('resultsContainer').innerHTML = '';
+                } catch (error) {
+                    console.error('Clear error:', error);
+                    this.showStatus('❌ Error clearing services: ' + error.message, 'error');
+                }
+            }
+
+            displayResults(services) {
+                const container = document.getElementById('resultsContainer');
+                
+                if (services.length === 0) {
+                    container.innerHTML = '<div class="info">No services found in Firestore.</div>';
+                    return;
+                }
+
+                const servicesHTML = `
+                    <div style="background: #f9fafb; padding: 1rem; border-radius: 4px; margin-top: 1rem;">
+                        <h3>📋 Services in Firestore (${services.length})</h3>
+                        ${services.map(service => `
+                            <div style="padding: 0.5rem 0; border-bottom: 1px solid #e5e7eb;">
+                                <strong>${service.name}</strong><br>
+                                <small>Category: ${service.category} | Credits: ${service.creditCost} | Active: ${service.isActive ? '✅' : '❌'}</small>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                container.innerHTML = servicesHTML;
+            }
+
+            showStatus(message, type) {
+                const container = document.getElementById('statusContainer');
+                container.innerHTML = `<div class="status ${type}">${message}</div>`;
+            }
+
+            showProgress(percent) {
+                const container = document.getElementById('progressContainer');
+                const bar = document.getElementById('progressBar');
+                container.style.display = 'block';
+                bar.style.width = percent + '%';
+            }
+
+            hideProgress() {
+                document.getElementById('progressContainer').style.display = 'none';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const importer = new ServiceImporter();
+            importer.init();
+        });
+    </script>
+</body>
+</html>

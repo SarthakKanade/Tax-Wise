@@ -12,36 +12,596 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4a6bff;
+            --primary-light: #eef1ff;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --border-radius: 16px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Override external CSS conflicts - ensure navbar matches profile exactly */
+        .dashboard-nav {
+            background: var(--white) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            z-index: 1000 !important;
+        }
+
+        .nav-content {
+            max-width: 1200px !important;
+            margin: 0 auto !important;
+            padding: 0 20px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            height: 70px !important;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+            background: var(--primary-light) !important;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: var(--transition);
+            border-radius: var(--border-radius);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-outline-small {
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-outline-small:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .dashboard-container {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            justify-content: center;
+        }
+
+        .dashboard-main {
+            flex: 1;
+            margin-left: 0;
+            padding: 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Container for services */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e1e4e8;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .credit-badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-header {
+            padding: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .service-category {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .service-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 12px 0 8px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .service-duration {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-duration i {
+            color: #10b981;
+        }
+
+        .service-popularity {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .service-popularity i {
+            color: #f59e0b;
+        }
+
+        .service-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+
+        .service-rating i {
+            color: #fbbf24;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        .star.filled {
+            color: #fbbf24;
+        }
+
+        .service-description {
+            padding: 20px;
+            color: var(--gray);
+            line-height: 1.6;
+            flex: 1;
+        }
+
+        .service-features {
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .service-features-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .service-features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-features-list li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .service-features-list li i {
+            color: #10b981;
+            margin-right: 10px;
+            width: 14px;
+        }
+
+        .service-footer {
+            padding: 20px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fafbfc;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .service-price .unit {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            min-width: 120px;
+        }
+
+        .btn-primary:hover {
+            background: #3a5bd9;
+            transform: translateY(-2px);
+        }
+
+        /* Purchased Services Section */
+        .purchased-services {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: var(--box-shadow);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .purchases-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .purchase-item {
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid #e9ecef;
+        }
+
+        .purchase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .purchase-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .purchase-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .purchase-cost {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(74, 107, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 0;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e1e4e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e1e4e8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .purchase-details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+        }
+
+        .purchase-details p {
+            margin: 0.5rem 0;
+            color: var(--gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .nav-user {
+                gap: 10px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .dashboard-main {
+                padding: 1rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .purchased-services {
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+    </style>
 </head>
 <body class="dashboard-body">
     <!-- Navigation -->
     <nav class="dashboard-nav">
         <div class="nav-content">
-            <div class="nav-left">
-                <div class="logo">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Tax Wise Advisor</span>
-                </div>
-                <div class="nav-menu">
-                    <a href="dashboard.html" class="nav-link">
-                        <i class="fas fa-home"></i> Dashboard
-                    </a>
-                    <a href="profile.html" class="nav-link">
-                        <i class="fas fa-user"></i> Profile
-                    </a>
-                    <a href="services.html" class="nav-link active">
-                        <i class="fas fa-shopping-cart"></i> Services
-                    </a>
-                    <a href="documents.html" class="nav-link">
-                        <i class="fas fa-folder"></i> Documents
-                    </a>
-                    <a href="transactions.html" class="nav-link">
-                        <i class="fas fa-credit-card"></i> Credits
-                    </a>
-                    <a href="referrals.html" class="nav-link">
-                        <i class="fas fa-users"></i> Referrals
-                    </a>
-                </div>
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Tax Wise</span>
+            </div>
+            <div class="nav-menu">
+                <a href="profile.html" class="nav-link">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                <a href="services.html" class="nav-link active">
+                    <i class="fas fa-shopping-cart"></i> Services
+                </a>
+                <a href="documents.html" class="nav-link">
+                    <i class="fas fa-folder"></i> Documents
+                </a>
+                <a href="credits.html" class="nav-link">
+                    <i class="fas fa-credit-card"></i> Credits
+                </a>
+                <a href="feedback.html" class="nav-link">
+                    <i class="fas fa-comment"></i> Feedback
+                </a>
             </div>
             <div class="nav-user">
                 <div class="user-info">
@@ -55,326 +615,657 @@
         </div>
     </nav>
 
-    <!-- Main Services Content -->
-    <div class="dashboard-container single-page">
+    <!-- Main Content -->
+    <div class="dashboard-container">
         <main class="dashboard-main">
-            <!-- Services Header -->
-            <div class="services-header">
-                <div class="header-content">
-                    <h1>Tax Services Marketplace</h1>
-                    <p>Professional tax services powered by credits. Choose what you need, when you need it.</p>
-                </div>
-                <div class="credit-display">
-                    <div class="credit-balance">
-                        <i class="fas fa-coins"></i>
-                        <span class="balance-label">Available Credits</span>
-                        <span class="balance-amount" id="creditBalance">0</span>
-                    </div>
-                    <button class="btn-primary" onclick="window.location.href='transactions.html'">
-                        <i class="fas fa-plus"></i> Buy Credits
-                    </button>
-                </div>
+        <header class="page-header">
+            <h1 class="page-title">Tax Services</h1>
+            <div class="credit-badge">
+                <i class="fas fa-coins"></i>
+                <span id="creditBalance">0</span> Credits
             </div>
+        </header>
 
-            <!-- Service Categories -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">
-                        <i class="fas fa-th-large"></i> Service Categories
-                    </h2>
-                </div>
-                <div class="card-content">
-                    <div class="category-grid">
-                        <div class="category-card" onclick="filterServices('consultation')">
-                            <div class="category-icon consultation">
-                                <i class="fas fa-user-tie"></i>
-                            </div>
-                            <h3>Tax Consultation</h3>
-                            <p>Expert advice from certified tax professionals</p>
-                            <span class="service-count" id="consultationCount">0 services</span>
-                        </div>
-                        <div class="category-card" onclick="filterServices('analysis')">
-                            <div class="category-icon analysis">
-                                <i class="fas fa-chart-bar"></i>
-                            </div>
-                            <h3>Tax Analysis</h3>
-                            <p>Comprehensive tax optimization reports</p>
-                            <span class="service-count" id="analysisCount">0 services</span>
-                        </div>
-                        <div class="category-card" onclick="filterServices('filing')">
-                            <div class="category-icon filing">
-                                <i class="fas fa-file-invoice"></i>
-                            </div>
-                            <h3>Tax Filing</h3>
-                            <p>Complete tax return preparation and submission</p>
-                            <span class="service-count" id="filingCount">0 services</span>
-                        </div>
-                        <div class="category-card" onclick="filterServices('planning')">
-                            <div class="category-icon planning">
-                                <i class="fas fa-calendar-alt"></i>
-                            </div>
-                            <h3>Tax Planning</h3>
-                            <p>Strategic planning for future tax optimization</p>
-                            <span class="service-count" id="planningCount">0 services</span>
-                        </div>
-                    </div>
-                </div>
+        <div id="servicesContainer" class="services-grid">
+            <div class="loading">
+                <div class="spinner"></div>
             </div>
+        </div>
 
-            <!-- Service Filters -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">
-                        <i class="fas fa-shopping-cart"></i> Available Services
-                    </h2>
-                    <div class="service-filters">
-                        <button class="filter-btn active" onclick="filterServices('all')">All Services</button>
-                        <button class="filter-btn" onclick="filterServices('consultation')">Consultation</button>
-                        <button class="filter-btn" onclick="filterServices('analysis')">Analysis</button>
-                        <button class="filter-btn" onclick="filterServices('filing')">Filing</button>
-                        <button class="filter-btn" onclick="filterServices('planning')">Planning</button>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="services-grid" id="servicesGrid">
-                        <!-- Services will be loaded here -->
-                    </div>
+        <section class="purchased-services">
+            <h2 class="section-title">My Purchased Services</h2>
+            <div id="purchasedServices" class="purchases-list">
+                <div class="loading">
+                    <div class="spinner"></div>
                 </div>
             </div>
-
-            <!-- My Purchased Services -->
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title">
-                        <i class="fas fa-check-circle"></i> My Purchased Services
-                    </h2>
-                </div>
-                <div class="card-content">
-                    <div class="purchased-services" id="purchasedServices">
-                        <div class="empty-state">
-                            <i class="fas fa-shopping-bag"></i>
-                            <h3>No services purchased yet</h3>
-                            <p>Browse our marketplace and purchase services to get started</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        </section>
         </main>
     </div>
 
-    <!-- Service Purchase Modal -->
+    <!-- Purchase Confirmation Modal -->
     <div id="purchaseModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Confirm Service Purchase</h2>
-                <button class="modal-close" onclick="closePurchaseModal()">
-                    <i class="fas fa-times"></i>
-                </button>
+                <h3 id="modalTitle">Confirm Purchase</h3>
+                <button class="close-modal">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="service-preview" id="servicePreview">
-                    <!-- Service details will be loaded here -->
+                <p id="modalMessage">Are you sure you want to purchase this service?</p>
+                <div class="purchase-details">
+                    <p><strong>Service:</strong> <span id="purchaseServiceName"></span></p>
+                    <p><strong>Cost:</strong> <span id="purchaseCost"></span> credits</p>
+                    <p><strong>Your balance:</strong> <span id="currentBalance"></span> credits</p>
                 </div>
-                <div class="purchase-summary">
-                    <div class="summary-row">
-                        <span>Service Cost:</span>
-                        <span class="cost-amount" id="serviceCost">0 Credits</span>
-                    </div>
-                    <div class="summary-row">
-                        <span>Current Balance:</span>
-                        <span class="balance-amount" id="currentBalance">0 Credits</span>
-                    </div>
-                    <div class="summary-row total">
-                        <span>Balance After Purchase:</span>
-                        <span class="remaining-amount" id="remainingBalance">0 Credits</span>
-                    </div>
-                </div>
-                <div class="purchase-actions">
-                    <button class="btn-secondary" onclick="closePurchaseModal()">Cancel</button>
-                    <button class="btn-primary" id="confirmPurchaseBtn" onclick="confirmPurchase()">
-                        <i class="fas fa-shopping-cart"></i> Confirm Purchase
-                    </button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelPurchase" class="btn">Cancel</button>
+                <button id="confirmPurchase" class="btn btn-primary">Confirm Purchase</button>
             </div>
         </div>
     </div>
 
-    <!-- Service Details Modal -->
-    <div id="serviceModal" class="modal">
-        <div class="modal-content modal-large">
-            <div class="modal-header">
-                <h2 id="serviceModalTitle">Service Details</h2>
-                <button class="modal-close" onclick="closeServiceModal()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="service-details" id="serviceDetails">
-                    <!-- Service details will be loaded here -->
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Rating Modal -->
-    <div id="ratingModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Rate Service</h2>
-                <button class="modal-close" onclick="closeRatingModal()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="rating-service-info" id="ratingServiceInfo">
-                    <!-- Service info will be loaded here -->
-                </div>
-                <div class="rating-section">
-                    <h3>How would you rate this service?</h3>
-                    <div class="star-rating" id="starRating">
-                        <i class="far fa-star" data-rating="1"></i>
-                        <i class="far fa-star" data-rating="2"></i>
-                        <i class="far fa-star" data-rating="3"></i>
-                        <i class="far fa-star" data-rating="4"></i>
-                        <i class="far fa-star" data-rating="5"></i>
-                    </div>
-                    <div class="rating-text" id="ratingText">Click stars to rate</div>
-                </div>
-                <div class="feedback-section">
-                    <h3>Additional Feedback (Optional)</h3>
-                    <textarea id="feedbackText" placeholder="Share your experience with this service..." rows="4"></textarea>
-                </div>
-                <div class="rating-actions">
-                    <button class="btn-secondary" onclick="closeRatingModal()">Cancel</button>
-                    <button class="btn-primary" id="submitRatingBtn" onclick="submitRating()" disabled>
-                        <i class="fas fa-star"></i> Submit Rating
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Firebase Scripts -->
+    <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-functions-compat.js"></script>
-    
-    <!-- Firebase Config -->
-    <script src="./js/firebase.js"></script>
-    
-    <!-- Unified API & Services -->
-    <script src="../shared/js/firebase-api.js"></script>
-    <script src="./js/dashboard-unified.js"></script>
-
     <script>
-        // Services page functionality using unified API
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
+            authDomain: "taxwise-964ef.firebaseapp.com",
+            projectId: "taxwise-964ef",
+            storageBucket: "taxwise-964ef.appspot.com",
+            messagingSenderId: "186815207803",
+            appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+        };
+
+        // Initialize Firebase
+        console.log('🔥 Initializing Firebase for services page...');
+        console.log('🌐 Network status:', navigator.onLine ? 'Online' : 'Offline');
+
+        try {
+          if (firebase.apps.length === 0) {
+            firebase.initializeApp(firebaseConfig);
+            console.log('✅ Firebase app initialized');
+          } else {
+            console.log('✅ Firebase app already initialized');
+          }
+
+          // Test Firebase services
+          const testAuth = firebase.auth();
+          const testDb = firebase.firestore();
+          console.log('✅ Firebase services initialized:', {
+            auth: !!testAuth,
+            db: !!testDb
+          });
+
+          fetch('https://www.google.com/favicon.ico', {
+            method: 'HEAD',
+            mode: 'no-cors',
+            cache: 'no-cache'
+          })
+            .then(() => console.log('✅ Basic network connectivity OK'))
+            .catch((networkError) => console.error('❌ Network connectivity issue:', networkError));
+
+        } catch (error) {
+          console.error('❌ Firebase initialization failed:', error);
+        }
+
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const functions = firebase.app().functions('us-central1');
+
+        // Services Page Class
         class ServicesPage {
             constructor() {
-                this.api = window.TaxWiseAPI;
-                this.services = [];
+                this.currentUser = null;
                 this.userBalance = 0;
+                this.currentPurchase = null;
+                this.userProfile = null;
+
+                // DOM Elements
+                this.servicesContainer = document.getElementById('servicesContainer');
+                this.purchasedServices = document.getElementById('purchasedServices');
+                this.creditBalance = document.getElementById('creditBalance');
+
+                // Modal Elements
+                this.modal = document.getElementById('purchaseModal');
+                this.modalTitle = document.getElementById('modalTitle');
+                this.modalMessage = document.getElementById('modalMessage');
+                this.purchaseServiceName = document.getElementById('purchaseServiceName');
+                this.purchaseCost = document.getElementById('purchaseCost');
+                this.currentBalance = document.getElementById('currentBalance');
+
+                // Initialize the page
+                this.init();
             }
 
             async init() {
-                if (!this.api.isAuthenticated()) {
-                    window.location.href = 'login.html';
-                    return;
-                }
-
-                await this.loadServices();
-                await this.loadCreditBalance();
-            }
-
-            async loadServices() {
-                try {
-                    const result = await this.api.getAvailableServices();
-                    if (result.success) {
-                        this.services = result.services;
-                        this.displayServices();
+                // Auth state change
+                auth.onAuthStateChanged(user => {
+                    this.currentUser = user;
+                    if (user) {
+                        this.loadUserInfo();
+                        this.loadServices();
+                        this.loadPurchasedServices();
+                        this.loadCreditBalance();
+                    } else {
+                        // Redirect to login if not authenticated
+                        window.location.href = 'login-simple.html';
                     }
-                } catch (error) {
-                    console.error('Error loading services:', error);
+                });
+
+                // Modal close handlers
+                document.querySelector('.close-modal').addEventListener('click', () => this.closeModal());
+                document.getElementById('cancelPurchase').addEventListener('click', () => this.closeModal());
+                document.getElementById('confirmPurchase').addEventListener('click', () => this.confirmPurchase());
+
+                // Close modal when clicking outside
+                window.addEventListener('click', (e) => {
+                    if (e.target === this.modal) {
+                        this.closeModal();
+                    }
+                });
+
+                // Logout button
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', () => {
+                        auth.signOut().then(() => {
+                            window.location.href = 'login-simple.html';
+                        });
+                    });
                 }
             }
 
-            async loadCreditBalance() {
+            // Load user info for navbar
+            async loadUserInfo() {
+                if (!this.currentUser) return;
+
+                const userNameElement = document.getElementById('userName');
+                const userAvatarElement = document.getElementById('userAvatar');
+
+                let displayName = this.currentUser.displayName || '';
+
                 try {
-                    const result = await this.api.getCreditBalance();
-                    if (result.success) {
-                        this.userBalance = result.balance;
-                        const balanceElement = document.getElementById('creditBalance');
-                        if (balanceElement) {
-                            balanceElement.textContent = this.userBalance;
+                    const profileDoc = await db.collection('users').doc(this.currentUser.uid).get();
+                    if (profileDoc.exists) {
+                        this.userProfile = profileDoc.data();
+                        const firstName = this.userProfile.firstName || this.userProfile.personalInfo?.firstName || '';
+                        const lastName = this.userProfile.lastName || this.userProfile.personalInfo?.lastName || '';
+                        const combined = `${firstName} ${lastName}`.trim();
+                        if (combined) {
+                            displayName = combined;
                         }
                     }
-                } catch (error) {
-                    console.error('Error loading balance:', error);
+                } catch (profileError) {
+                    console.warn('⚠️ Unable to load profile info for header:', profileError);
+                }
+
+                if (!displayName) {
+                    displayName = this.currentUser.email || 'User';
+                }
+
+                if (userNameElement) {
+                    userNameElement.textContent = displayName;
+                }
+
+                if (userAvatarElement) {
+                    if (this.currentUser.photoURL) {
+                        userAvatarElement.src = this.currentUser.photoURL;
+                        userAvatarElement.style.display = 'block';
+                    } else {
+                        const initials = displayName.charAt(0).toUpperCase() || 'U';
+                        userAvatarElement.textContent = initials;
+                        userAvatarElement.style.display = 'flex';
+                        userAvatarElement.style.alignItems = 'center';
+                        userAvatarElement.style.justifyContent = 'center';
+                        userAvatarElement.style.backgroundColor = '#4a6bff';
+                        userAvatarElement.style.color = 'white';
+                        userAvatarElement.style.borderRadius = '50%';
+                        userAvatarElement.style.fontWeight = 'bold';
+                        userAvatarElement.style.width = '32px';
+                        userAvatarElement.style.height = '32px';
+                    }
                 }
             }
 
-            displayServices() {
-                const container = document.getElementById('servicesContainer');
-                if (!container) return;
-
-                if (this.services.length === 0) {
-                    container.innerHTML = '<p>No services available at the moment.</p>';
-                    return;
-                }
-
-                const servicesHTML = this.services.map(service => `
-                    <div class="service-card">
-                        <h3>${service.name || 'Service'}</h3>
-                        <p>${service.description || 'Professional service'}</p>
-                        <div class="service-price">${service.creditCost || 50} Credits</div>
-                        <button onclick="servicesPage.purchaseService('${service.id}', '${service.name}', ${service.creditCost || 50})" 
-                                class="btn btn-primary">
-                            Purchase Service
-                        </button>
-                    </div>
-                `).join('');
-
-                container.innerHTML = servicesHTML;
-            }
-
-            async purchaseService(serviceId, serviceName, creditCost) {
-                if (this.userBalance < creditCost) {
-                    alert('Insufficient credits. Please purchase more credits.');
-                    return;
-                }
-
+            // Load available services from Firebase function
+            async loadServices() {
                 try {
-                    const result = await this.api.purchaseService({
-                        serviceId,
-                        serviceName,
-                        creditCost
+                    console.log('Starting to load services...');
+
+                    const snapshot = await db.collection('availableServices')
+                        .where('isActive', '==', true)
+                        .get();
+
+                    const services = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                    services.sort((a, b) => {
+                        const popA = typeof a.popularity === 'number' ? a.popularity : 0;
+                        const popB = typeof b.popularity === 'number' ? b.popularity : 0;
+                        return popB - popA;
                     });
 
-                    if (result.success) {
-                        alert('Service purchased successfully!');
-                        await this.loadCreditBalance(); // Refresh balance
-                    } else {
-                        alert('Failed to purchase service.');
+                    if (services.length === 0) {
+                        console.log('No services returned from function');
+                        this.servicesContainer.innerHTML = '<p>No services available at the moment.</p>';
+                        return;
+                    }
+
+                    console.log('Services loaded from Firestore:', services.length);
+
+                    // Generate HTML for the services (already sorted by the function)
+                    let servicesHTML = '';
+                    services.forEach(service => {
+                        servicesHTML += this.createServiceCard(service);
+                    });
+
+                    this.servicesContainer.innerHTML = servicesHTML;
+
+                    // Add event listeners to purchase buttons
+                    const purchaseButtons = document.querySelectorAll('.purchase-btn');
+                    purchaseButtons.forEach(btn => {
+                        btn.addEventListener('click', (e) => this.handlePurchaseClick(e));
+                    });
+                } catch (error) {
+                    console.error('Error loading services:', error);
+                    this.servicesContainer.innerHTML = `
+                        <div class="error-message">
+                            <p>Error loading services. Please try again later.</p>
+                            <p>${error.message}</p>
+                        </div>
+                    `;
+                }
+            }
+
+            // Create HTML for a service card
+            createServiceCard(service) {
+                // Generate star rating HTML
+                const averageRating = typeof service.averageRating === 'number' ? service.averageRating : 0;
+                const ratingCount = typeof service.ratingCount === 'number' ? service.ratingCount : 0;
+                const popularity = service.popularity || 0;
+
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    const isFilled = i <= Math.round(averageRating);
+                    starsHTML += `<span class="star ${isFilled ? 'filled' : ''}"><i class="fas fa-star"></i></span>`;
+                }
+
+                // Generate features HTML
+                const features = service.features || [];
+                let featuresHTML = '';
+                features.forEach(feature => {
+                    featuresHTML += `<li><i class="fas fa-check"></i>${feature}</li>`;
+                });
+
+                return `
+                    <div class="service-card">
+                        <div class="service-header">
+                            <div class="service-category">${service.category || 'General'}</div>
+                            <h3 class="service-title">${service.name}</h3>
+                            <div class="service-meta">
+                                <div class="service-duration">
+                                    <i class="fas fa-clock"></i>
+                                    <span>${service.duration || 'N/A'}</span>
+                                </div>
+                                <div class="service-popularity">
+                                    <i class="fas fa-fire"></i>
+                                    <span>${popularity}% popular</span>
+                                </div>
+                            </div>
+                            <div class="service-rating ${averageRating > 0 ? '' : 'no-ratings'}">
+                                <div class="star-rating">${starsHTML}</div>
+                                <span>${averageRating > 0 ? `${averageRating.toFixed(1)} (${ratingCount} review${ratingCount === 1 ? '' : 's'})` : 'Not rated yet'}</span>
+                            </div>
+                        </div>
+
+                        <div class="service-description">
+                            ${service.description || 'Professional tax service'}
+                        </div>
+
+                        ${features.length > 0 ? `
+                            <div class="service-features">
+                                <div class="service-features-title">What's Included:</div>
+                                <ul class="service-features-list">
+                                    ${featuresHTML}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                        <div class="service-footer">
+                            <div class="service-price">
+                                ${service.creditCost || '0'}
+                                <span class="unit">credits</span>
+                            </div>
+                            <button class="btn btn-primary purchase-btn"
+                                    data-service-id="${service.id}"
+                                    data-service-name="${service.name}"
+                                    data-credit-cost="${service.creditCost || '0'}">
+                                <i class="fas fa-shopping-cart"></i>
+                                Purchase
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Handle purchase button click
+            handlePurchaseClick(event) {
+                const button = event.currentTarget;
+                const serviceId = button.dataset.serviceId;
+                const serviceName = button.dataset.serviceName;
+                const creditCost = parseInt(button.dataset.creditCost, 10);
+
+                // Find the service data
+                const serviceCard = button.closest('.service-card');
+                const serviceData = {
+                    name: serviceCard.querySelector('.service-title').textContent,
+                    category: serviceCard.querySelector('.service-category').textContent,
+                    description: serviceCard.querySelector('.service-description').textContent
+                };
+
+                this.currentPurchase = { serviceId, serviceName, creditCost, serviceData };
+                this.showPurchaseModal();
+            }
+
+            // Show purchase confirmation modal
+            showPurchaseModal() {
+                if (!this.currentPurchase) return;
+
+                this.purchaseServiceName.textContent = this.currentPurchase.serviceName;
+                this.purchaseCost.textContent = this.currentPurchase.creditCost;
+                this.currentBalance.textContent = this.userBalance;
+
+                if (this.userBalance < this.currentPurchase.creditCost) {
+                    this.modalTitle.textContent = 'Insufficient Credits';
+                    this.modalMessage.textContent = 'You do not have enough credits to purchase this service.';
+                    document.getElementById('confirmPurchase').style.display = 'none';
+                } else {
+                    this.modalTitle.textContent = 'Confirm Purchase';
+                    this.modalMessage.textContent = 'Are you sure you want to purchase this service?';
+                    document.getElementById('confirmPurchase').style.display = 'inline-flex';
+                }
+
+                this.modal.style.display = 'flex';
+            }
+
+            // Close modal
+            closeModal() {
+                this.modal.style.display = 'none';
+                this.currentPurchase = null;
+            }
+
+            // Confirm purchase and process payment
+            async confirmPurchase() {
+                if (!this.currentUser || !this.currentPurchase) return;
+
+                const { serviceId, serviceName, creditCost, serviceData } = this.currentPurchase;
+
+                try {
+                    // Start a Firestore transaction
+                    await db.runTransaction(async (transaction) => {
+                        // Get user document
+                        const userRef = db.collection('users').doc(this.currentUser.uid);
+                        const userDoc = await transaction.get(userRef);
+
+                        if (!userDoc.exists) {
+                            throw new Error('User not found');
+                        }
+
+                        const userData = userDoc.data();
+                        const currentBalance = userData.creditBalance || 0;
+
+                        // Check if user has enough credits
+                        if (currentBalance < creditCost) {
+                            throw new Error('Insufficient credits');
+                        }
+
+                        // Update user's credit balance
+                        transaction.update(userRef, {
+                            creditBalance: firebase.firestore.FieldValue.increment(-creditCost),
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+
+                        // Create purchase record
+                        const purchaseRef = db.collection('servicePurchases').doc();
+                        transaction.set(purchaseRef, {
+                            serviceId,
+                            serviceName,
+                            userId: this.currentUser.uid,
+                            userEmail: this.currentUser.email,
+                            creditCost,
+                            status: 'completed',
+                            purchasedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            // Store service data for rating purposes
+                            serviceData: serviceData
+                        });
+                    });
+
+                    // Update service purchase count (outside transaction to avoid permission issues)
+                    try {
+                        const serviceRef = db.collection('availableServices').doc(serviceId);
+                        const serviceDoc = await serviceRef.get();
+
+                        if (serviceDoc.exists) {
+                            const currentPurchases = serviceDoc.data().totalPurchases || 0;
+                            await serviceRef.update({
+                                totalPurchases: currentPurchases + 1,
+                                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                            console.log('Service purchase count updated successfully');
+                        }
+                    } catch (error) {
+                        console.error('Error updating service purchase count:', error);
+                        // Don't throw error - purchase was successful, just log the issue
+                    }
+
+                    // Update UI
+                    this.userBalance -= creditCost;
+                    this.creditBalance.textContent = this.userBalance;
+                    this.closeModal();
+
+                    // Show success message
+                    alert(`Successfully purchased ${serviceName}!`);
+
+                    // Reload purchased services
+                    this.loadPurchasedServices();
+
+                } catch (error) {
+                    console.error('Error processing purchase:', error);
+                    alert(`Error: ${error.message}`);
+                    this.closeModal();
+                }
+            }
+
+            // Load user's purchased services
+            async loadPurchasedServices() {
+                if (!this.currentUser) return;
+
+                try {
+                    // First get all purchases for the user
+                    const snapshot = await db.collection('servicePurchases')
+                        .where('userId', '==', this.currentUser.uid)
+                        .get();
+
+                    if (snapshot.empty) {
+                        this.purchasedServices.innerHTML = '<p>You have not purchased any services yet.</p>';
+                        return;
+                    }
+
+                    // Sort the results by purchasedAt in memory
+                    const purchases = [];
+                    snapshot.forEach(doc => {
+                        purchases.push({
+                            id: doc.id,
+                            ...doc.data()
+                        });
+                    });
+
+                    // Sort by purchasedAt in descending order (newest first)
+                    purchases.sort((a, b) => {
+                        const dateA = a.purchasedAt ? a.purchasedAt.toDate() : new Date(0);
+                        const dateB = b.purchasedAt ? b.purchasedAt.toDate() : new Date(0);
+                        return dateB - dateA;
+                    });
+
+                    // Generate HTML for the sorted purchases
+                    let purchasesHTML = '';
+                    purchases.forEach(purchase => {
+                        purchasesHTML += this.createPurchaseItem(purchase);
+                    });
+
+                    this.purchasedServices.innerHTML = purchasesHTML;
+
+                } catch (error) {
+                    console.error('Error loading purchased services:', error);
+                    this.purchasedServices.innerHTML = '<p>Error loading your purchases. Please try again later.</p>';
+                }
+            }
+
+            // Create HTML for a purchased service item
+            createPurchaseItem(purchase) {
+                const date = purchase.purchasedAt ?
+                    purchase.purchasedAt.toDate().toLocaleDateString() : 'N/A';
+
+                // Generate star rating HTML for display
+                const currentRating = purchase.userRating || 0;
+                let starsHTML = '';
+                for (let i = 1; i <= 5; i++) {
+                    const selectedClass = i <= currentRating ? 'selected' : '';
+                    const clickHandler = currentRating > 0 ? '' : `onclick=\"ratePurchase('${purchase.id}', ${i})\"`;
+                    starsHTML += `<span class="star ${selectedClass}" ${clickHandler}><i class="fas fa-star"></i></span>`;
+                }
+
+                return `
+                    <div class="purchase-item">
+                        <div class="purchase-info">
+                            <h4>${purchase.serviceName}</h4>
+                            <div class="purchase-date">Purchased on ${date}</div>
+                            <div class="purchase-rating ${currentRating > 0 ? 'has-rating' : 'needs-rating'}">
+                                <span class="rating-text">${currentRating > 0 ? `Your rating: ${currentRating}/5` : 'Rate this service:'}</span>
+                                <div class="rating-stars">${starsHTML}</div>
+                            </div>
+                        </div>
+                        <div class="purchase-actions">
+                            <div class="purchase-amount">-${purchase.creditCost} credits</div>
+                            <button class="btn btn-small btn-outline" onclick="viewServiceDetails('${purchase.serviceId}')">
+                                <i class="fas fa-info-circle"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Load user's credit balance
+            async loadCreditBalance() {
+                if (!this.currentUser) return;
+
+                try {
+                    const userDoc = await db.collection('users').doc(this.currentUser.uid).get();
+
+                    if (userDoc.exists) {
+                        this.userBalance = userDoc.data().creditBalance || 0;
+                        this.creditBalance.textContent = this.userBalance;
                     }
                 } catch (error) {
-                    console.error('Error purchasing service:', error);
-                    alert('Error purchasing service.');
+                    console.error('Error loading credit balance:', error);
                 }
             }
         }
 
-        // Initialize services page
-        document.addEventListener('DOMContentLoaded', async () => {
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
             window.servicesPage = new ServicesPage();
-            await window.servicesPage.init();
         });
 
-        // Logout function
-        function logout() {
-            if (window.TaxWiseAPI) {
-                window.TaxWiseAPI.signOut().then(() => {
-                    window.location.href = 'login.html';
+        // Global function to rate a purchased service
+        async function ratePurchase(purchaseId, rating) {
+            try {
+                const user = firebase.auth().currentUser;
+                if (!user) {
+                    alert('Please log in to rate services');
+                    return;
+                }
+
+                // Update the purchase record with the rating
+                await db.collection('servicePurchases').doc(purchaseId).update({
+                    userRating: rating,
+                    ratedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+
+                // Get the purchase to find the service ID
+                const purchaseDoc = await db.collection('servicePurchases').doc(purchaseId).get();
+                if (purchaseDoc.exists) {
+                    const purchaseData = purchaseDoc.data();
+                    const serviceId = purchaseData.serviceId;
+
+                    // Update the service's average rating using callable function
+                    try {
+                        const rateServiceCallable = functions.httpsCallable('rateService');
+                        await rateServiceCallable({ serviceId, rating });
+                    } catch (callableError) {
+                        console.warn('⚠️ Unable to update aggregated rating via Cloud Function:', callableError);
+                    }
+
+                    // Reload the purchased services to show the new rating
+                    if (window.servicesPage) {
+                        await window.servicesPage.loadPurchasedServices();
+                        await window.servicesPage.loadServices();
+                    }
+
+                    alert('Thank you for your rating!');
+                }
+
+            } catch (error) {
+                console.error('Error rating service:', error);
+                alert('Error submitting rating: ' + error.message);
+            }
+        }
+
+        // Function to update service average rating
+        async function updateServiceAverageRating() {
+            // No-op: average ratings are calculated server-side and reflected on reload
+            return true;
+        }
+
+        // Function to view service details
+        async function viewServiceDetails(serviceId) {
+            try {
+                const serviceDoc = await db.collection('availableServices').doc(serviceId).get();
+                if (serviceDoc.exists) {
+                    const serviceData = serviceDoc.data();
+
+                    const detailsHTML = `
+                        <div style="padding: 20px; max-width: 600px;">
+                            <h3>${serviceData.name}</h3>
+                            <p><strong>Category:</strong> ${serviceData.category || 'General'}</p>
+                            <p><strong>Duration:</strong> ${serviceData.duration || 'N/A'}</p>
+                            <p><strong>Description:</strong> ${serviceData.description || 'No description available'}</p>
+                            ${serviceData.features && serviceData.features.length > 0 ? `
+                                <p><strong>Features:</strong></p>
+                                <ul>
+                                    ${serviceData.features.map(feature => `<li>${feature}</li>`).join('')}
+                                </ul>
+                            ` : ''}
+                            <p><strong>Credit Cost:</strong> ${serviceData.creditCost || 0} credits</p>
+                            <p><strong>Total Purchases:</strong> ${serviceData.totalPurchases || 0}</p>
+                            ${serviceData.averageRating > 0 ? `
+                                <p><strong>Rating:</strong> ${serviceData.averageRating}/5 (${serviceData.ratingCount || 0} reviews)</p>
+                            ` : ''}
+                        </div>
+                    `;
+
+                    // You could show this in a modal or alert
+                    alert(detailsHTML.replace(/<[^>]*>/g, '')); // Simple text version for now
+                }
+            } catch (error) {
+                console.error('Error loading service details:', error);
+                alert('Error loading service details');
             }
         }
     </script>

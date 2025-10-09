@@ -50,27 +50,52 @@
                 
                 // Create user document
                 await app.db.collection('users').doc(cred.user.uid).set({
-                    personalInfo: { 
-                        name: '', 
-                        email: email, 
-                        phone: '' 
+                    uid: cred.user.uid,
+                    email: email,
+                    displayName: '',
+                    photoURL: cred.user.photoURL || '',
+                    role: 'user',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    creditBalance: 100,
+                    totalCreditsEarned: 100,
+                    totalCreditsSpent: 0,
+                    personalInfo: {
+                        firstName: '',
+                        lastName: '',
+                        phone: '',
+                        dateOfBirth: '',
+                        gender: '',
+                        address: '',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     },
-                    taxProfile: { 
-                        annualIncome: 0, 
-                        filingStatus: 'single' 
+                    taxInfo: {
+                        annualIncome: '',
+                        employmentType: '',
+                        filingStatus: 'individual',
+                        panNumber: '',
+                        taxRegime: '',
+                        previousYearFiling: '',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     },
-                    businessMetrics: { 
-                        rfmScore: { recency: 0, frequency: 0, monetary: 0 }, 
-                        clv: 0, 
-                        npsScore: 0, 
-                        engagementScore: 0 
+                    investmentPreferences: {
+                        investmentGoals: '',
+                        investmentHorizon: '',
+                        monthlyInvestment: '',
+                        riskTolerance: '',
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                     },
-                    journeyStatus: 'prospect',
-                    aiInsights: { 
-                        riskScore: 'low', 
-                        nextBestAction: '' 
-                    },
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    notificationPreferences: {
+                        notifyDeadlines: true,
+                        notifyInvestments: true,
+                        notifyReferrals: true,
+                        notifyServices: true,
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }
                 }, { merge: true });
             } else {
                 throw e;

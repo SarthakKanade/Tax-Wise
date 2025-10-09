@@ -1,6 +1,8 @@
 {
   "name": "tax-wise-functions",
-  "engines": { "node": "18" },
+  "engines": {
+    "node": "18"
+  },
   "main": "index.js",
   "type": "commonjs",
   "scripts": {
@@ -13,10 +15,10 @@
     "deploy:both": "../deploy-both.sh"
   },
   "dependencies": {
-    "firebase-admin": "^12.6.0",
-    "firebase-functions": "^5.0.1",
+    "@google-cloud/firestore": "^7.9.1",
+    "cors": "^2.8.5",
+    "firebase-admin": "^11.11.1",
+    "firebase-functions": "^4.7.0",
     "openai": "^4.57.2"
   }
 }
-
-

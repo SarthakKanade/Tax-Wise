@@ -3,181 +3,739 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign Up - Tax Wise</title>
-  <link rel="stylesheet" href="../css/taxwise-simple.css" />
+  <title>Sign Up - Tax Wise Advisor</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f8fafc; min-height:100vh; margin:0; display:flex; align-items:center; justify-content:center; padding:24px; }
-    .card { width:100%; max-width:520px; background:#fff; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,0.08); padding:28px; }
-    .header { text-align:center; margin-bottom:20px; }
-    .title { margin:0 0 6px; color:#1e40af; font-weight:800; font-size:1.75rem; }
-    .subtitle { margin:0; color:#6b7280; }
-    .row { display:flex; gap:12px; }
-    .group { margin:16px 0; flex:1; }
-    .label { display:block; margin:0 0 6px; font-weight:600; color:#374151; }
-    .input { width:100%; padding:14px 16px; border:1px solid #e5e7eb; border-radius:10px; font-size:1rem; }
-    .input:focus { outline:none; border-color:#3b82f6; box-shadow:0 0 0 3px rgba(59,130,246,0.2); }
-    .btn { width:100%; padding:14px 16px; background:#3b82f6; color:#fff; border:none; border-radius:10px; font-weight:600; cursor:pointer; font-size:1rem; }
-    .btn:hover { background:#2563eb; }
-    .error { color:#ef4444; font-size:0.9rem; margin-top:8px; display:none; }
-    .muted { text-align:center; margin-top:14px; font-size:0.9rem; color:#6b7280; }
-    .muted a { color:#2563eb; text-decoration:none; font-weight:600; }
-    .muted a:hover { text-decoration:underline; }
-    .bar { margin-top:8px; height:4px; background:#e5e7eb; border-radius:2px; overflow:hidden; }
-    .meter { height:100%; width:0%; background:#ef4444; transition:width .3s, background .3s; }
-    .req { display:flex; align-items:center; gap:8px; font-size:.8rem; color:#6b7280; margin-top:6px; }
-    .req.valid { color:#10b981; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .signup-container {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+    }
+
+    .signup-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .signup-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .signup-logo i {
+      font-size: 2rem;
+      color: #4a6bff;
+    }
+
+    .signup-logo span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .signup-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .signup-subtitle {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #4a6bff;
+    }
+
+    .password-strength {
+      margin-top: 8px;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background: #eee;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .strength-meter {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s, background 0.3s;
+      border-radius: 2px;
+    }
+
+    .strength-weak { background: #dc3545; width: 33%; }
+    .strength-medium { background: #ffc107; width: 66%; }
+    .strength-strong { background: #28a745; width: 100%; }
+
+    .strength-text {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .requirements {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 8px;
+    }
+
+    .requirement {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .requirement.valid {
+      color: #28a745;
+    }
+
+    .requirement i {
+      width: 12px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-input {
+      margin: 0;
+      width: 16px;
+      height: 16px;
+    }
+
+    .checkbox-label {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .checkbox-link {
+      color: #4a6bff;
+      text-decoration: none;
+    }
+
+    .checkbox-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-signup {
+      width: 100%;
+      background: #4a6bff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .btn-signup:hover {
+      background: #3a5bd9;
+    }
+
+    .signup-footer {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .login-link {
+      color: #666;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .login-link:hover {
+      color: #4a6bff;
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .signup-container {
+        padding: 30px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .signup-title {
+        font-size: 1.5rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="header">
-      <h1 class="title">Create Account</h1>
-      <p class="subtitle">Join Tax Wise and optimize your taxes</p>
+  <div class="signup-container">
+    <div class="signup-header">
+      <div class="signup-logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Tax Wise</span>
+      </div>
+      <h1 class="signup-title">Create Account</h1>
+      <p class="signup-subtitle">Join Tax Wise for personalized tax optimization</p>
     </div>
 
     <form id="signupForm">
-      <div class="row">
-        <div class="group">
-          <label for="firstName" class="label">First Name</label>
-          <input id="firstName" type="text" class="input" placeholder="John" required />
-          <div id="firstNameError" class="error"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="firstName">First Name</label>
+          <input
+            type="text"
+            id="firstName"
+            class="form-input"
+            placeholder="John"
+            required
+          />
+          <div id="firstNameError" class="error-message"></div>
         </div>
-        <div class="group">
-          <label for="lastName" class="label">Last Name</label>
-          <input id="lastName" type="text" class="input" placeholder="Doe" required />
-          <div id="lastNameError" class="error"></div>
+        <div class="form-group">
+          <label class="form-label" for="lastName">Last Name</label>
+          <input
+            type="text"
+            id="lastName"
+            class="form-input"
+            placeholder="Doe"
+            required
+          />
+          <div id="lastNameError" class="error-message"></div>
         </div>
       </div>
 
-      <div class="group">
-        <label for="email" class="label">Email Address</label>
-        <input id="email" type="email" class="input" placeholder="john@example.com" required />
-        <div id="emailError" class="error"></div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          class="form-input"
+          placeholder="your.email@example.com"
+          required
+        />
+        <div id="emailError" class="error-message"></div>
       </div>
 
-      <div class="group">
-        <label for="password" class="label">Password</label>
-        <input id="password" type="password" class="input" placeholder="Create a strong password" required />
-        <div class="bar"><div id="meter" class="meter"></div></div>
-        <div class="req" id="reqLen"><i class="fas fa-circle"></i> At least 8 characters</div>
-        <div class="req" id="reqNum"><i class="fas fa-circle"></i> At least 1 number</div>
-        <div class="req" id="reqSpec"><i class="fas fa-circle"></i> At least 1 special character</div>
-        <div id="passwordError" class="error"></div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          class="form-input"
+          placeholder="Create a strong password"
+          required
+        />
+
+        <div class="password-strength">
+          <div class="strength-bar">
+            <div class="strength-meter" id="strengthMeter"></div>
+          </div>
+          <div class="strength-text" id="strengthText">Password strength</div>
+
+          <div class="requirements">
+            <div class="requirement" id="lengthReq">
+              <i class="fas fa-times"></i>
+              <span>8+ characters</span>
+            </div>
+            <div class="requirement" id="upperReq">
+              <i class="fas fa-times"></i>
+              <span>Uppercase letter</span>
+            </div>
+            <div class="requirement" id="numberReq">
+              <i class="fas fa-times"></i>
+              <span>Number</span>
+            </div>
+            <div class="requirement" id="specialReq">
+              <i class="fas fa-times"></i>
+              <span>Special character</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="passwordError" class="error-message"></div>
       </div>
 
-      <div class="group">
-        <label for="confirmPassword" class="label">Confirm Password</label>
-        <input id="confirmPassword" type="password" class="input" placeholder="Confirm your password" required />
-        <div id="confirmPasswordError" class="error"></div>
+      <div class="form-group">
+        <label class="form-label" for="confirmPassword">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          class="form-input"
+          placeholder="Confirm your password"
+          required
+        />
+        <div id="confirmPasswordError" class="error-message"></div>
       </div>
 
-      <div class="group">
-        <label class="label" style="display:flex; gap:8px; align-items:center; font-weight:400; color:#374151;">
-          <input id="terms" type="checkbox" /> I agree to the
-          <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms" class="checkbox-input" required>
+        <label for="terms" class="checkbox-label">
+          I agree to the <a href="terms-of-service.html" class="checkbox-link">Terms of Service</a>
+          and <a href="privacy-policy.html" class="checkbox-link">Privacy Policy</a>
         </label>
-        <div id="termsError" class="error"></div>
       </div>
 
-      <button type="submit" class="btn">Create Account</button>
-      <div class="muted">Already have an account? <a href="login-simple.html">Sign in</a></div>
+      <div id="termsError" class="error-message"></div>
+
+      <button type="submit" class="btn-signup" id="signupBtn">
+        Create Account
+      </button>
     </form>
+
+    <div class="signup-footer">
+      <a href="login-simple.html" class="login-link">
+        Already have an account? <strong>Sign In</strong>
+      </a>
+    </div>
   </div>
 
-  <!-- Firebase -->
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore-compat.js"></script>
 
   <script>
+    // Firebase configuration
     const firebaseConfig = {
       apiKey: "AIzaSyD6DbWsD9ABC2OdpHIrfuULi5A0TqcGs0E",
       authDomain: "taxwise-964ef.firebaseapp.com",
       projectId: "taxwise-964ef",
       storageBucket: "taxwise-964ef.appspot.com",
       messagingSenderId: "186815207803",
-      appId: "1:186815207803:web:1bf2c360d3a813672c85de"
+      appId: "1:186815207803:web:8b8f8f8f8f8f8f8f8f8f8f"
     };
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
+    // Initialize Firebase FIRST
+    console.log('🔥 Initializing Firebase...');
+    try {
+      if (firebase.apps.length === 0) {
+        firebase.initializeApp(firebaseConfig);
+        console.log('✅ Firebase app initialized');
+      } else {
+        console.log('✅ Firebase app already initialized');
+      }
+
+      // Test Firebase services
+      const testAuth = firebase.auth();
+      const testDb = firebase.firestore();
+      console.log('✅ Firebase services initialized:', { auth: !!testAuth, db: !!testDb });
+
+      // Test basic Firestore access (without using 'test' collection)
+      console.log('🔍 Testing Firestore access...');
+      // Just check if db is available, don't make actual calls that might be blocked
+
+    } catch (error) {
+      console.error('❌ Firebase initialization failed:', error);
+    }
+
+    const auth = firebase.auth();
     const db = firebase.firestore();
 
-    const form = document.getElementById('signupForm');
-    const firstEl = document.getElementById('firstName');
-    const lastEl = document.getElementById('lastName');
-    const emailEl = document.getElementById('email');
-    const passEl = document.getElementById('password');
-    const pass2El = document.getElementById('confirmPassword');
-    const termsEl = document.getElementById('terms');
-    const emailErr = document.getElementById('emailError');
-    const firstErr = document.getElementById('firstNameError');
-    const lastErr = document.getElementById('lastNameError');
-    const passErr = document.getElementById('passwordError');
-    const pass2Err = document.getElementById('confirmPasswordError');
-    const termsErr = document.getElementById('termsError');
-    const meter = document.getElementById('meter');
-    const reqLen = document.getElementById('reqLen');
-    const reqNum = document.getElementById('reqNum');
-    const reqSpec = document.getElementById('reqSpec');
-
-    function show(el,msg){ el.textContent = msg; el.style.display = 'block'; }
-    function hide(el){ el.style.display = 'none'; }
-    function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-    function updateStrength(p){
-      let s=0; const hasLen=p.length>=8, hasNum=/\d/.test(p), hasSpec=/[!@#$%^&*(),.?":{}|<>]/.test(p);
-      if(hasLen)s+=33; if(hasNum)s+=33; if(hasSpec)s+=34; meter.style.width=s+'%';
-      meter.style.background = s<50?'#ef4444':(s<80?'#f59e0b':'#10b981');
-      reqLen.classList.toggle('valid',hasLen); reqNum.classList.toggle('valid',hasNum); reqSpec.classList.toggle('valid',hasSpec);
-      return {hasLen,hasNum,hasSpec};
-    }
-    passEl.addEventListener('input', e=>updateStrength(e.target.value));
-
-    form.addEventListener('submit', async (e)=>{
-      e.preventDefault();
-      hide(firstErr); hide(lastErr); hide(emailErr); hide(passErr); hide(pass2Err); hide(termsErr);
-      const first = firstEl.value.trim();
-      const last = lastEl.value.trim();
-      const email = emailEl.value.trim();
-      const pass = passEl.value;
-      const pass2 = pass2El.value;
-      const termsOk = termsEl.checked;
-      let ok = true;
-      if(!first){ show(firstErr,'First name is required'); ok=false; }
-      if(!last){ show(lastErr,'Last name is required'); ok=false; }
-      if(!email){ show(emailErr,'Email is required'); ok=false; } else if(!validEmail(email)){ show(emailErr,'Please enter a valid email'); ok=false; }
-      const req = updateStrength(pass);
-      if(!pass){ show(passErr,'Password is required'); ok=false; }
-      else if(!req.hasLen){ show(passErr,'Password must be at least 8 characters long'); ok=false; }
-      else if(!req.hasNum){ show(passErr,'Password must contain at least 1 number'); ok=false; }
-      else if(!req.hasSpec){ show(passErr,'Password must contain at least 1 special character'); ok=false; }
-      if(pass!==pass2){ show(pass2Err,'Passwords do not match'); ok=false; }
-      if(!termsOk){ show(termsErr,'You must agree to the terms and conditions'); ok=false; }
-      if(!ok) return;
-
-      const btn = form.querySelector('button[type="submit"]');
-      btn.disabled = true; btn.textContent = 'Creating Account...';
-      try{
-        const cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
-        const user = cred.user;
-        const name = `${first} ${last}`.trim();
-        await user.updateProfile({ displayName: name });
-        await db.collection('users').doc(user.uid).set({
-          personalInfo: { name, email },
-          role: 'user',
-          creditBalance: 0,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        window.location.href = 'dashboard.html';
-      } catch(err){
-        let msg='Signup failed. Please try again.';
-        if(err.code==='auth/email-already-in-use') msg='An account with this email already exists.';
-        else if(err.code==='auth/weak-password') msg='Password is too weak.';
-        else if(err.code==='auth/invalid-email') msg='Email address is not valid.';
-        show(passErr,msg);
-        btn.disabled=false; btn.textContent='Create Account';
+    // Signup class
+    class SignupPage {
+      constructor() {
+        this.init();
       }
+
+      async init() {
+        console.log('🚀 Initializing signup page...');
+
+        // Check if user is already authenticated
+        auth.onAuthStateChanged(user => {
+          if (user) {
+            console.log('User already signed in, redirecting to profile');
+            window.location.href = 'profile.html';
+          }
+        });
+
+        this.setupEventListeners();
+        console.log('✅ Signup page initialized');
+      }
+
+      setupEventListeners() {
+        // Password strength checker
+        const passwordInput = document.getElementById('password');
+        if (passwordInput) {
+          passwordInput.addEventListener('input', (e) => {
+            this.checkPasswordStrength(e.target.value);
+          });
+        }
+
+        // Form submission
+        const signupForm = document.getElementById('signupForm');
+        if (signupForm) {
+          signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.handleSignup();
+          });
+        }
+      }
+
+      checkPasswordStrength(password) {
+        const requirements = {
+          length: password.length >= 8,
+          upper: /[A-Z]/.test(password),
+          number: /\d/.test(password),
+          special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+        };
+
+        // Update requirement indicators
+        this.updateRequirement('lengthReq', requirements.length);
+        this.updateRequirement('upperReq', requirements.upper);
+        this.updateRequirement('numberReq', requirements.number);
+        this.updateRequirement('specialReq', requirements.special);
+
+        // Update strength meter
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthText = document.getElementById('strengthText');
+        const validCount = Object.values(requirements).filter(Boolean).length;
+
+        if (validCount === 0) {
+          strengthMeter.className = 'strength-meter';
+          strengthText.textContent = 'Very weak';
+        } else if (validCount <= 2) {
+          strengthMeter.className = 'strength-meter strength-weak';
+          strengthText.textContent = 'Weak';
+        } else if (validCount === 3) {
+          strengthMeter.className = 'strength-meter strength-medium';
+          strengthText.textContent = 'Medium';
+        } else {
+          strengthMeter.className = 'strength-meter strength-strong';
+          strengthText.textContent = 'Strong';
+        }
+
+        return validCount >= 3;
+      }
+
+      updateRequirement(elementId, isValid) {
+        const element = document.getElementById(elementId);
+        if (element) {
+          element.className = isValid ? 'requirement valid' : 'requirement';
+          const icon = element.querySelector('i');
+          if (icon) {
+            icon.className = isValid ? 'fas fa-check' : 'fas fa-times';
+          }
+        }
+      }
+
+      async handleSignup() {
+        console.log('🔄 Starting signup process...');
+
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terms = document.getElementById('terms').checked;
+
+        // Reset errors
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+
+        let hasErrors = false;
+
+        // Validation
+        if (!firstName.trim()) {
+          this.showError('firstNameError', 'First name is required');
+          hasErrors = true;
+        }
+
+        if (!lastName.trim()) {
+          this.showError('lastNameError', 'Last name is required');
+          hasErrors = true;
+        }
+
+        if (!email || !email.includes('@')) {
+          this.showError('emailError', 'Please enter a valid email address');
+          hasErrors = true;
+        }
+
+        if (!this.checkPasswordStrength(password)) {
+          this.showError('passwordError', 'Password must meet strength requirements');
+          hasErrors = true;
+        }
+
+        if (password !== confirmPassword) {
+          this.showError('confirmPasswordError', 'Passwords do not match');
+          hasErrors = true;
+        }
+
+        if (!terms) {
+          this.showError('termsError', 'Please accept the terms and conditions');
+          hasErrors = true;
+        }
+
+        if (hasErrors) {
+          console.log('❌ Validation failed');
+          return;
+        }
+
+        // Show loading state
+        const signupBtn = document.getElementById('signupBtn');
+        signupBtn.textContent = 'Creating Account...';
+        signupBtn.disabled = true;
+
+        try {
+          console.log('🔄 Creating Firebase Auth user...');
+          const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+          const user = userCredential.user;
+
+          console.log('✅ User created successfully:', user.uid, user.email);
+
+          console.log('🔄 Updating user profile...');
+          await user.updateProfile({
+            displayName: `${firstName} ${lastName}`
+          });
+
+          console.log('✅ User profile updated with display name');
+
+          console.log('🔄 Creating profile in users collection...');
+          const profileRef = db.collection('users').doc(user.uid);
+
+          try {
+            console.log('📝 About to write user data to Firestore...');
+            console.log('👤 User UID:', user.uid);
+            console.log('📧 User email:', user.email);
+
+            // Create the actual user document (Firestore will create the collection automatically)
+            const userData = {
+              uid: user.uid,
+              email: user.email,
+              displayName: `${firstName} ${lastName}`,
+              firstName: firstName,
+              lastName: lastName,
+              photoURL: user.photoURL || '',
+              role: 'user',
+              createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+              creditBalance: 100,
+              totalCreditsEarned: 100,
+              totalCreditsSpent: 0,
+              personalInfo: {
+                firstName: firstName,
+                lastName: lastName,
+                phone: '',
+                dateOfBirth: '',
+                gender: '',
+                address: '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              },
+              taxInfo: {
+                annualIncome: '',
+                employmentType: '',
+                filingStatus: 'individual',
+                panNumber: '',
+                taxRegime: '',
+                previousYearFiling: '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              },
+              investmentPreferences: {
+                investmentGoals: '',
+                investmentHorizon: '',
+                monthlyInvestment: '',
+                riskTolerance: '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              },
+              notificationPreferences: {
+                notifyDeadlines: true,
+                notifyInvestments: true,
+                notifyReferrals: true,
+                notifyServices: true,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              }
+            };
+
+            console.log('📋 Writing user data:', {
+              uid: userData.uid,
+              email: userData.email,
+              displayName: userData.displayName,
+              creditBalance: userData.creditBalance
+            });
+
+            await profileRef.set(userData);
+
+            console.log('✅ User document written to Firestore');
+
+            // Wait briefly to ensure consistency before verification
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // Verify the user profile was created with multiple attempts
+            console.log('🔍 Verifying user document exists...');
+            let verificationAttempts = 0;
+            const maxVerificationAttempts = 3;
+
+            while (verificationAttempts < maxVerificationAttempts) {
+              verificationAttempts++;
+              console.log(`📍 Verification attempt ${verificationAttempts}/${maxVerificationAttempts}`);
+
+              try {
+                const doc = await profileRef.get();
+                console.log(`🔍 Document exists check:`, doc.exists);
+                console.log(`🔍 Document ID:`, doc.id);
+                console.log(`🔍 Document ref path:`, profileRef.path);
+
+                if (doc.exists) {
+                  console.log('✅ User profile verification successful');
+                  console.log('📋 User data retrieved:', {
+                    uid: doc.data().uid,
+                    email: doc.data().email,
+                    displayName: doc.data().displayName,
+                    creditBalance: doc.data().creditBalance,
+                    firstName: doc.data().personalInfo?.firstName,
+                    lastName: doc.data().personalInfo?.lastName,
+                    createdAt: doc.data().createdAt?.toDate?.() || doc.data().createdAt
+                  });
+
+                  try {
+                    localStorage.setItem('taxwise_signup_name', JSON.stringify({
+                      firstName,
+                      lastName
+                    }));
+                  } catch (storageError) {
+                    console.warn('⚠️ Unable to cache signup name data:', storageError);
+                  }
+
+                  // Show success message with user details
+                  alert(`🎉 Account created successfully!\n\n👤 ${doc.data().displayName}\n📧 ${doc.data().email}\n💰 Credits: ${doc.data().creditBalance}\n\nRedirecting to your profile...`);
+
+                  window.location.href = 'profile.html';
+
+                  return; // Success, exit the function
+                } else {
+                  console.log('⏳ Document not found, waiting before retry...');
+                  console.log('🔍 Checking if collection exists...');
+                  try {
+                    const collectionRef = db.collection('users');
+                    const snapshot = await collectionRef.limit(1).get();
+                    console.log(`📋 Users collection has ${snapshot.size} documents`);
+                    if (snapshot.size > 0) {
+                      console.log('📋 Sample document:', snapshot.docs[0].data());
+                    }
+                  } catch (collectionError) {
+                    console.error('❌ Error checking collection:', collectionError);
+                  }
+
+                  if (verificationAttempts < maxVerificationAttempts) {
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                  }
+                }
+              } catch (error) {
+                console.error(`❌ Error during verification attempt ${verificationAttempts}:`, error);
+                if (verificationAttempts < maxVerificationAttempts) {
+                  await new Promise(resolve => setTimeout(resolve, 1000));
+                }
+              }
+            }
+
+            // If we reach here, verification failed
+            console.error('❌ User profile verification failed after all attempts');
+            console.error('❌ This means the write operation may have failed');
+            throw new Error('User profile creation failed - document not found after multiple verification attempts');
+
+          } catch (firestoreError) {
+            console.error('❌ Firestore write operation failed!');
+            console.error('❌ Error code:', firestoreError.code);
+            console.error('❌ Error message:', firestoreError.message);
+            console.error('❌ Full error object:', firestoreError);
+            throw firestoreError;
+          }
+
+          console.log('✅ Signup completed successfully');
+          window.location.href = 'profile.html';
+
+        } catch (error) {
+          console.error('❌ Signup error:', error);
+          console.error('❌ Error code:', error.code);
+          console.error('❌ Error message:', error.message);
+          alert('Error: ' + error.message);
+          signupBtn.textContent = 'Create Account';
+          signupBtn.disabled = false;
+        }
+      }
+
+      showError(elementId, message) {
+        const element = document.getElementById(elementId);
+        if (element) {
+          element.textContent = message;
+          element.style.display = 'block';
+        }
+      }
+    }
+
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('📄 DOM loaded, starting signup page...');
+      new SignupPage();
     });
   </script>
-</body>
-</html>

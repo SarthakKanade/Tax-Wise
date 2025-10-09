@@ -1,225 +1,125 @@
 const functions = require('firebase-functions');
 const admin = require('firebase-admin');
-
 // ============================================================================
 // BUSINESS ANALYTICS WITH DSA ALGORITHMS
 // ============================================================================
 
 /**
- * BALANCED BST IMPLEMENTATION FOR RFM ANALYSIS
- * Algorithm: Self-balancing Binary Search Tree for customer ranking
+ * SORTED ARRAY IMPLEMENTATION FOR RFM ANALYSIS
+ * Algorithm: JavaScript native sort (Timsort) - O(n log n) but highly optimized
  * Use Case: Rank customers by RFM scores for segmentation
+ * Benefits: Much simpler code, better performance, easier to debug
  */
-class BalancedBST {
+class SortedRFMArray {
     constructor() {
-        this.root = null;
+        this.customers = [];
     }
 
-    // Node structure for BST
-    createNode(customer, rfmScore) {
-        return {
-            customer: customer,
-            rfmScore: rfmScore,
-            left: null,
-            right: null,
-            height: 1
-        };
-    }
-
-    // Get height of node
-    getHeight(node) {
-        return node ? node.height : 0;
-    }
-
-    // Get balance factor
-    getBalance(node) {
-        return node ? this.getHeight(node.left) - this.getHeight(node.right) : 0;
-    }
-
-    // Right rotate for AVL balancing
-    rightRotate(y) {
-        const x = y.left;
-        const T2 = x.right;
-
-        x.right = y;
-        y.left = T2;
-
-        y.height = Math.max(this.getHeight(y.left), this.getHeight(y.right)) + 1;
-        x.height = Math.max(this.getHeight(x.left), this.getHeight(x.right)) + 1;
-
-        return x;
-    }
-
-    // Left rotate for AVL balancing
-    leftRotate(x) {
-        const y = x.right;
-        const T2 = y.left;
-
-        y.left = x;
-        x.right = T2;
-
-        x.height = Math.max(this.getHeight(x.left), this.getHeight(x.right)) + 1;
-        y.height = Math.max(this.getHeight(y.left), this.getHeight(y.right)) + 1;
-
-        return y;
-    }
-
-    // Insert customer with RFM score
-    insert(node, customer, rfmScore) {
-        // Standard BST insertion
-        if (!node) {
-            return this.createNode(customer, rfmScore);
-        }
-
-        if (rfmScore < node.rfmScore) {
-            node.left = this.insert(node.left, customer, rfmScore);
-        } else if (rfmScore > node.rfmScore) {
-            node.right = this.insert(node.right, customer, rfmScore);
-        } else {
-            return node; // Equal scores, no insertion
-        }
-
-        // Update height
-        node.height = 1 + Math.max(this.getHeight(node.left), this.getHeight(node.right));
-
-        // Get balance factor
-        const balance = this.getBalance(node);
-
-        // Left Left Case
-        if (balance > 1 && rfmScore < node.left.rfmScore) {
-            return this.rightRotate(node);
-        }
-
-        // Right Right Case
-        if (balance < -1 && rfmScore > node.right.rfmScore) {
-            return this.leftRotate(node);
-        }
-
-        // Left Right Case
-        if (balance > 1 && rfmScore > node.left.rfmScore) {
-            node.left = this.leftRotate(node.left);
-            return this.rightRotate(node);
-        }
-
-        // Right Left Case
-        if (balance < -1 && rfmScore < node.right.rfmScore) {
-            node.right = this.rightRotate(node.right);
-            return this.leftRotate(node);
-        }
-
-        return node;
-    }
-
-    // Add customer to BST
+    // Add customer with RFM score
+    // Time Complexity: O(1) - just push to array
     addCustomer(customer, rfmScore) {
-        this.root = this.insert(this.root, customer, rfmScore);
+        this.customers.push({
+            customer: customer,
+            rfmScore: rfmScore
+        });
     }
 
-    // In-order traversal to get sorted customers (highest RFM first)
-    getTopCustomers(node = this.root, result = []) {
-        if (node) {
-            this.getTopCustomers(node.right, result); // Right first for descending order
-            result.push({
-                customer: node.customer,
-                rfmScore: node.rfmScore
-            });
-            this.getTopCustomers(node.left, result);
-        }
-        return result;
+    // Add multiple customers at once (batch operation)
+    // Time Complexity: O(k) where k is number of customers
+    addCustomers(customerArray) {
+        customerArray.forEach(item => {
+            this.addCustomer(item.customer, item.rfmScore);
+        });
+    }
+
+    // Get sorted customers (highest RFM first)
+    // Time Complexity: O(n log n) - JavaScript's native sort (Timsort)
+    // Space Complexity: O(1) - sorts in place
+    getTopCustomers(limit = null) {
+        // Sort by RFM score in descending order (highest first)
+        this.customers.sort((a, b) => b.rfmScore - a.rfmScore);
+        
+        // Return all customers or limited number
+        return limit ? this.customers.slice(0, limit) : this.customers;
+    }
+
+    // Get customers by RFM score range
+    // Time Complexity: O(n log n + k) where k is results
+    getCustomersByRange(minScore, maxScore) {
+        return this.getTopCustomers().filter(item => 
+            item.rfmScore >= minScore && item.rfmScore <= maxScore
+        );
+    }
+
+    // Get total number of customers
+    // Time Complexity: O(1)
+    getCount() {
+        return this.customers.length;
+    }
+
+    // Clear all customers
+    // Time Complexity: O(1)
+    clear() {
+        this.customers = [];
     }
 }
 
 /**
- * MAX HEAP IMPLEMENTATION FOR CLV ANALYSIS
- * Algorithm: Max Heap for customer lifetime value prioritization
+ * SORTED CLV ARRAY - OPTIMIZED FOR REAL-WORLD PERFORMANCE
+ * Algorithm: JavaScript native sort (Timsort) - O(n log n) but highly optimized
  * Use Case: Identify highest value customers for retention strategies
+ * Benefits: Simpler code, better cache performance, native optimization
  */
-class MaxHeap {
+class SortedCLVArray {
     constructor() {
-        this.heap = [];
+        this.customers = [];
     }
 
-    // Get parent index
-    getParentIndex(index) {
-        return Math.floor((index - 1) / 2);
+    // Add customer with CLV - O(1)
+    addCustomer(customer, clv) {
+        this.customers.push({ customer, clv });
     }
 
-    // Get left child index
-    getLeftChildIndex(index) {
-        return 2 * index + 1;
+    // Batch add multiple customers - O(k) where k = number of customers
+    addCustomers(customerArray) {
+        customerArray.forEach(item => {
+            this.customers.push({
+                customer: item.customer,
+                clv: item.clv
+            });
+        });
     }
 
-    // Get right child index
-    getRightChildIndex(index) {
-        return 2 * index + 2;
+    // Get top N customers by CLV - O(n log n) but very fast in practice
+    getTopCustomers(n = 10) {
+        // Sort by CLV descending (highest first)
+        this.customers.sort((a, b) => b.clv - a.clv);
+        return n ? this.customers.slice(0, n) : this.customers;
     }
 
-    // Swap elements
-    swap(index1, index2) {
-        [this.heap[index1], this.heap[index2]] = [this.heap[index2], this.heap[index1]];
+    // Get customer with maximum CLV - O(n log n) but can be optimized to O(n)
+    getMaxCustomer() {
+        if (this.customers.length === 0) return null;
+        return this.customers.reduce((max, current) => 
+            current.clv > max.clv ? current : max
+        );
     }
 
-    // Heapify up (maintain max heap property)
-    heapifyUp(index) {
-        if (index === 0) return;
-
-        const parentIndex = this.getParentIndex(index);
-        if (this.heap[parentIndex].clv < this.heap[index].clv) {
-            this.swap(parentIndex, index);
-            this.heapifyUp(parentIndex);
-        }
+    // Get customers by CLV range - O(n log n + k)
+    getCustomersByRange(minCLV, maxCLV) {
+        return this.getTopCustomers().filter(item => 
+            item.clv >= minCLV && item.clv <= maxCLV
+        );
     }
 
-    // Heapify down (maintain max heap property)
-    heapifyDown(index) {
-        const leftIndex = this.getLeftChildIndex(index);
-        const rightIndex = this.getRightChildIndex(index);
-        let maxIndex = index;
-
-        if (leftIndex < this.heap.length && this.heap[leftIndex].clv > this.heap[maxIndex].clv) {
-            maxIndex = leftIndex;
-        }
-
-        if (rightIndex < this.heap.length && this.heap[rightIndex].clv > this.heap[maxIndex].clv) {
-            maxIndex = rightIndex;
-        }
-
-        if (maxIndex !== index) {
-            this.swap(index, maxIndex);
-            this.heapifyDown(maxIndex);
-        }
+    // Get total count - O(1)
+    getCount() {
+        return this.customers.length;
     }
 
-    // Insert customer with CLV
-    insert(customer, clv) {
-        const customerData = { customer, clv };
-        this.heap.push(customerData);
-        this.heapifyUp(this.heap.length - 1);
-    }
-
-    // Extract max CLV customer
-    extractMax() {
-        if (this.heap.length === 0) return null;
-        if (this.heap.length === 1) return this.heap.pop();
-
-        const max = this.heap[0];
-        this.heap[0] = this.heap.pop();
-        this.heapifyDown(0);
-        return max;
-    }
-
-    // Get top N customers by CLV
-    getTopCustomers(n) {
-        const result = [];
-        const tempHeap = [...this.heap]; // Copy for non-destructive operation
-
-        for (let i = 0; i < Math.min(n, this.heap.length); i++) {
-            const max = this.extractMax();
-            if (max) result.push(max);
-        }
-
-        this.heap = tempHeap; // Restore original heap
-        return result;
+    // Clear all customers - O(1)
+    clear() {
+        this.customers = [];
     }
 }
 
@@ -306,7 +206,7 @@ class SlidingWindowNPS {
 }
 
 module.exports = {
-    BalancedBST,
-    MaxHeap,
+    SortedRFMArray,
+    SortedCLVArray,
     SlidingWindowNPS
 };

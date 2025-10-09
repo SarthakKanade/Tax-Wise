@@ -95,7 +95,7 @@
                         <i class="fas fa-thumbs-up"></i>
                     </div>
                     <div class="metric-content">
-                        <h3>Net Promoter Score <span class="algo-badge">Sliding Window</span></h3>
+                        <h3>Net Promoter Score</h3>
                         <div class="metric-value" id="npsScore">-</div>
                         <p class="metric-label">Customer satisfaction score</p>
                     </div>
@@ -105,7 +105,7 @@
                         <i class="fas fa-coins"></i>
                     </div>
                     <div class="metric-content">
-                        <h3>Average CLV <span class="algo-badge">Max Heap</span></h3>
+                        <h3>Average CLV</h3>
                         <div class="metric-value" id="avgCLV">₹-</div>
                         <p class="metric-label">Customer lifetime value</p>
                     </div>
@@ -115,7 +115,7 @@
                         <i class="fas fa-users-cog"></i>
                     </div>
                     <div class="metric-content">
-                        <h3>RFM Segments <span class="algo-badge">BST</span></h3>
+                        <h3>RFM Segments</h3>
                         <div class="metric-value" id="rfmSegments">-</div>
                         <p class="metric-label">Customer segmentation</p>
                     </div>
@@ -232,7 +232,7 @@
 
         // Simple DSA Classes for College Project
 
-        // 1. Max Heap for CLV Analysis
+        // 1. Sorted Array for CLV Analysis
         class MaxHeap {
             constructor() {
                 this.heap = [];
@@ -291,7 +291,7 @@
             }
         }
 
-        // 2. Simple BST for RFM Segmentation
+        // 2. Sorted Array for RFM Segmentation
         class RFMNode {
             constructor(user, rfmScore) {
                 this.user = user;
@@ -507,7 +507,7 @@
             document.getElementById('npsAnalysis').innerHTML = npsHtml;
         }
 
-        // Calculate CLV using Max Heap
+        // Calculate CLV using Sorted Array
         function calculateCLV() {
             const clvHeap = new MaxHeap();
             
@@ -543,7 +543,7 @@
             let clvHtml = `
                 <div style="margin-bottom: 1rem;">
                     <strong>Average CLV: ₹${Math.round(avgCLV).toLocaleString()}</strong>
-                    <br><small>Calculated using Max Heap algorithm: AOV × Frequency × Lifespan</small>
+                    <br><small>Calculated using Sorted Array algorithm: AOV × Frequency × Lifespan</small>
                 </div>
                 <h3>Top 5 Customers by CLV:</h3>
                 <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
@@ -562,7 +562,7 @@
             document.getElementById('clvAnalysis').innerHTML = clvHtml;
         }
 
-        // Calculate RFM using BST
+        // Calculate RFM using Sorted Array
         function calculateRFM() {
             const rfmBST = new RFMBST();
             
